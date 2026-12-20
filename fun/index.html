@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Tools | Himanshu Tyagi</title>
+<style>
+  :root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--accent2:#1f6feb;--radius:12px;}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent)} .wrap{max-width:1100px;margin:0 auto;padding:32px 20px}
+  .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  h1{margin:0 0 6px} .lead{color:var(--muted);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+  .card h2{margin:0 0 8px;font-size:1.1rem} .card p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0f141b;color:var(--text);font:inherit}
+  button{background:var(--accent2);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+  button.secondary{background:#21262d;border:1px solid var(--border);color:var(--text)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .out{margin-top:10px;padding:10px;background:#0f141b;border:1px solid var(--border);border-radius:8px;min-height:42px;color:var(--muted);white-space:pre-wrap}
+  .big{font-size:1.6rem;font-weight:700;color:var(--text);text-align:center}
+  canvas#wheel{max-width:100%;height:auto;display:block;margin:0 auto}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#21262d;border:1px solid var(--border);color:var(--muted);font-size:.85rem}
+  .checklist label{display:block;margin:8px 0;color:var(--muted);cursor:pointer}
+  .checklist input{width:auto;margin-right:8px}
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:999;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← Back to Portfolio</a>
+    <a href="../games/index.html">Games →</a>
+  </div>
+  <h1>🧰 Fun Tools</h1>
+  <p class="lead">All tools run in your browser. No data is sent anywhere.</p>
+
+  <div class="grid">
+    <div class="card" id="quote">
+      <h2>💬 Random Quote</h2>
+      <p>Get a quick dose of motivation.</p>
+      <div class="out" id="quoteOut">Click the button for a quote.</div>
+      <div class="row"><button onclick="newQuote()">New Quote</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🎲 Dice Roller</h2>
+      <p>Roll a 6-sided die.</p>
+      <div class="out big" id="diceOut">🎲</div>
+      <div class="row"><button onclick="rollDice()">Roll Dice</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🪙 Coin Flip</h2>
+      <p>Heads or tails?</p>
+      <div class="out big" id="coinOut">🪙</div>
+      <div class="row"><button onclick="flipCoin()">Flip Coin</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🔢 Random Number</h2>
+      <p>Pick a random number in a range.</p>
+      <div class="row"><input id="minN" type="number" value="1" style="max-width:120px"><input id="maxN" type="number" value="100" style="max-width:120px"></div>
+      <div class="out big" id="numOut">-</div>
+      <div class="row"><button onclick="randNum()">Generate</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🎡 Spin the Wheel</h2>
+      <p>Add options (one per line) and spin.</p>
+      <textarea id="wheelItems" rows="4">Tea break
+Walk
+Music
+Read
+Stretch</textarea>
+      <div class="row"><button onclick="drawWheel()">Update Wheel</button><button class="secondary" onclick="spinWheel()">Spin</button></div>
+      <canvas id="wheel" width="280" height="280"></canvas>
+      <div class="out" id="wheelOut">Result will appear here.</div>
+    </div>
+
+    <div class="card">
+      <h2>🤔 Decision Maker</h2>
+      <p>Can't decide? Let the tool pick.</p>
+      <input id="decisionQ" placeholder="Should I take a break?">
+      <div class="out big" id="decisionOut">-</div>
+      <div class="row"><button onclick="decide()">Decide</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🔐 Password Generator</h2>
+      <p>Generate a random password.</p>
+      <div class="row"><label class="pill">Length <input id="passLen" type="number" value="14" min="6" max="40" style="width:70px;margin-left:6px"></label></div>
+      <div class="out" id="passOut">Click generate.</div>
+      <div class="row"><button onclick="genPass()">Generate</button><button class="secondary" onclick="copyText('passOut')">Copy</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🎨 Random Color</h2>
+      <p>Generate a random color with hex code.</p>
+      <div id="colorBox" style="height:90px;border-radius:10px;border:1px solid var(--border);background:#58a6ff;margin-bottom:10px"></div>
+      <div class="out" id="colorOut">#58a6ff</div>
+      <div class="row"><button onclick="randColor()">Generate Color</button><button class="secondary" onclick="copyText('colorOut')">Copy Hex</button></div>
+    </div>
+
+    <div class="card" id="pomodoro">
+      <h2>⏱️ Pomodoro Timer</h2>
+      <p>Focus for 25 minutes, then take a break.</p>
+      <div class="out big" id="timerOut">25:00</div>
+      <div class="row">
+        <button onclick="startTimer(25)">25 min</button>
+        <button class="secondary" onclick="startTimer(5)">5 min break</button>
+        <button class="secondary" onclick="pauseTimer()">Pause</button>
+        <button class="secondary" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📛 Random Name Picker</h2>
+      <p>Enter names (one per line) and pick one.</p>
+      <textarea id="names" rows="4">Amit
+Priya
+Rahul
+Neha</textarea>
+      <div class="out" id="nameOut">Winner appears here.</div>
+      <div class="row"><button onclick="pickName()">Pick Random</button></div>
+    </div>
+
+    <div class="card">
+      <h2>📅 Days Until</h2>
+      <p>Count days until a date.</p>
+      <input id="dateIn" type="date">
+      <div class="out" id="daysOut">Pick a date.</div>
+      <div class="row"><button onclick="daysUntil()">Calculate</button></div>
+    </div>
+
+    <div class="card" id="quiz">
+      <h2>🧠 GMP Quick Quiz</h2>
+      <p>Test your quality basics.</p>
+      <div id="quizBox"></div>
+      <div class="out" id="quizOut">Score: 0 / 0</div>
+      <div class="row"><button onclick="nextQuestion()">Next Question</button><button class="secondary" onclick="resetQuiz()">Reset</button></div>
+    </div>
+
+    <div class="card">
+      <h2>✅ Audit Readiness Checklist</h2>
+      <p>Track basic readiness (saved in your browser).</p>
+      <div class="checklist" id="checklist"></div>
+      <div class="out" id="checkOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎉 Confetti</h2>
+      <p>Because every small win deserves confetti.</p>
+      <div class="row"><button onclick="confetti(120)">Launch Confetti</button></div>
+      <p style="margin-top:12px;color:var(--muted);font-size:.85rem">Tip: On the main portfolio, click the avatar or type the Konami code.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Quotes
+const quotes=[
+  "Quality is not an act, it is a habit.",
+  "Small improvements every day lead to big results.",
+  "Do it right the first time.",
+  "If you can't measure it, you can't improve it.",
+  "Audit readiness is a daily practice, not a last-minute event.",
+  "Good documentation is good quality."
+];
+function newQuote(){ document.getElementById('quoteOut').textContent=quotes[Math.floor(Math.random()*quotes.length)]; }
+newQuote();
+
+// Dice & coin
+function rollDice(){ const v=Math.floor(Math.random()*6)+1; document.getElementById('diceOut').textContent='🎲 '+v; }
+function flipCoin(){ document.getElementById('coinOut').textContent=Math.random()<0.5?'🪙 Heads':'🪙 Tails'; }
+function randNum(){ const min=+document.getElementById('minN').value; const max=+document.getElementById('maxN').value; if(max<min){document.getElementById('numOut').textContent='Max must be >= min';return;} document.getElementById('numOut').textContent=Math.floor(Math.random()*(max-min+1))+min; }
+
+// Wheel
+const wheelCanvas=document.getElementById('wheel'); const wctx=wheelCanvas.getContext('2d'); let wheelItems=[], wheelAngle=0, spinning=false;
+function getWheelItems(){ return document.getElementById('wheelItems').value.split('\n').map(s=>s.trim()).filter(Boolean); }
+function drawWheel(){ wheelItems=getWheelItems(); const n=wheelItems.length||1; const arc=Math.PI*2/n; wctx.clearRect(0,0,280,280); for(let i=0;i<n;i++){ wctx.beginPath(); wctx.moveTo(140,140); wctx.arc(140,140,135,wheelAngle+i*arc,wheelAngle+(i+1)*arc); wctx.fillStyle=`hsl(${i*(360/n)},65%,55%)`; wctx.fill(); wctx.save(); wctx.translate(140,140); wctx.rotate(wheelAngle+i*arc+arc/2); wctx.fillStyle='#fff'; wctx.font='12px system-ui'; wctx.textAlign='right'; wctx.fillText((wheelItems[i]||'').slice(0,14),125,4); wctx.restore(); } wctx.fillStyle='#fff'; wctx.beginPath(); wctx.moveTo(140,5); wctx.lineTo(130,25); wctx.lineTo(150,25); wctx.fill(); }
+function spinWheel(){ if(spinning) return; wheelItems=getWheelItems(); if(!wheelItems.length) return; spinning=true; let vel=0.25+Math.random()*0.25; const friction=0.985; function anim(){ wheelAngle+=vel; vel*=friction; drawWheel(); if(vel>0.002){ requestAnimationFrame(anim); } else { spinning=false; const n=wheelItems.length; const arc=Math.PI*2/n; const index=(n - Math.floor(((wheelAngle+Math.PI/2)%(Math.PI*2))/arc) - 1 + n)%n; document.getElementById('wheelOut').textContent='Result: '+wheelItems[index]; confetti(40); } } anim(); }
+drawWheel();
+
+// Decision
+function decide(){ const answers=['Yes ✅','No ❌','Maybe 🤔','Ask again later','Go for it!','Better not now']; document.getElementById('decisionOut').textContent=answers[Math.floor(Math.random()*answers.length)]; }
+
+// Password
+function genPass(){ const len=Math.max(6,Math.min(40,+document.getElementById('passLen').value||14)); const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*?'; let out=''; for(let i=0;i<len;i++) out+=chars[Math.floor(Math.random()*chars.length)]; document.getElementById('passOut').textContent=out; }
+
+// Color
+function randColor(){ const hex='#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0'); document.getElementById('colorOut').textContent=hex; document.getElementById('colorBox').style.background=hex; }
+
+// Copy
+async function copyText(id){ const text=document.getElementById(id).textContent; try{ await navigator.clipboard.writeText(text); alert('Copied: '+text); }catch(e){ alert('Copy failed. Please copy manually.'); } }
+
+// Pomodoro
+let timerTotal=25*60, timerLeft=25*60, timerInt=null;
+function renderTimer(){ const m=String(Math.floor(timerLeft/60)).padStart(2,'0'); const s=String(timerLeft%60).padStart(2,'0'); document.getElementById('timerOut').textContent=m+':'+s; }
+function startTimer(min){ clearInterval(timerInt); timerTotal=min*60; timerLeft=timerTotal; renderTimer(); timerInt=setInterval(()=>{ timerLeft--; renderTimer(); if(timerLeft<=0){ clearInterval(timerInt); timerInt=null; document.getElementById('timerOut').textContent='Time\'s up!'; confetti(60); try{ new AudioContext(); }catch(e){} alert("Time's up!"); } },1000); }
+function pauseTimer(){ if(timerInt){ clearInterval(timerInt); timerInt=null; } else if(timerLeft>0 && timerLeft<timerTotal){ timerInt=setInterval(()=>{ timerLeft--; renderTimer(); if(timerLeft<=0){ clearInterval(timerInt); timerInt=null; document.getElementById('timerOut').textContent='Time\'s up!'; confetti(60); alert("Time's up!"); } },1000); } }
+function resetTimer(){ clearInterval(timerInt); timerInt=null; timerLeft=timerTotal; renderTimer(); }
+renderTimer();
+
+// Name picker
+function pickName(){ const names=document.getElementById('names').value.split('\n').map(s=>s.trim()).filter(Boolean); if(!names.length){ document.getElementById('nameOut').textContent='Add some names first.'; return; } document.getElementById('nameOut').textContent='Picked: '+names[Math.floor(Math.random()*names.length)]; }
+
+// Days until
+function daysUntil(){ const v=document.getElementById('dateIn').value; if(!v){ document.getElementById('daysOut').textContent='Pick a date.'; return; } const target=new Date(v+'T00:00:00'); const today=new Date(); today.setHours(0,0,0,0); const diff=Math.ceil((target-today)/(1000*60*60*24)); document.getElementById('daysOut').textContent = diff===0 ? 'That is today!' : (diff>0 ? diff+' day(s) remaining.' : Math.abs(diff)+' day(s) ago.'); }
+
+// Quiz
+const quizData=[
+  {q:'What does CAPA stand for?', opts:['Corrective and Preventive Action','Control and Process Audit','Compliance and Product Approval'], a:0},
+  {q:'Which principle ensures data is Attributable, Legible, Contemporaneous, Original, and Accurate?', opts:['GMP','ALCOA+','RCA'], a:1},
+  {q:'What is the main purpose of Process Validation?', opts:['To reduce employee training','To ensure a process consistently produces quality product','To replace SOPs'], a:1},
+  {q:'RCA is used to:', opts:['Find root cause of a problem','Approve vendors only','Calculate batch yield'], a:0},
+  {q:'A deviation should be:', opts:['Ignored if minor','Documented and investigated','Deleted after production'], a:1}
+];
+let qi=0, score=0, answered=0;
+function renderQuestion(){ const q=quizData[qi]; const box=document.getElementById('quizBox'); box.innerHTML='<p style="margin:0 0 10px"><strong>Q'+(qi+1)+'.</strong> '+q.q+'</p>'+q.opts.map((o,i)=>`<label style="display:block;margin:6px 0;color:#9da7b3;cursor:pointer"><input type="radio" name="q" value="${i}" style="width:auto;margin-right:8px">${o}</label>`).join('')+'<div class="row"><button onclick="submitAnswer()">Submit</button></div>'; }
+function submitAnswer(){ const sel=document.querySelector('input[name="q"]:checked'); if(!sel) return; const q=quizData[qi]; answered++; if(+sel.value===q.a) score++; document.getElementById('quizOut').textContent='Score: '+score+' / '+answered + ( +sel.value===q.a ? ' (Correct!)' : ' (Correct answer: '+q.opts[q.a]+')'); }
+function nextQuestion(){ qi=(qi+1)%quizData.length; renderQuestion(); }
+function resetQuiz(){ qi=0;score=0;answered=0; document.getElementById('quizOut').textContent='Score: 0 / 0'; renderQuestion(); }
+renderQuestion();
+
+// Checklist
+const checkItems=['SOPs reviewed and current','Training records up to date','Deviations/CAPA closed or tracked','Equipment calibration verified','Batch records complete','Cleaning/HTS records available','Audit trail reviewed'];
+const checkWrap=document.getElementById('checklist');
+function loadChecks(){ let saved=[]; try{ saved=JSON.parse(localStorage.getItem('auditChecklist')||'[]'); }catch(e){} checkWrap.innerHTML=''; checkItems.forEach((item,i)=>{ const id='c'+i; const checked=saved.includes(i); const label=document.createElement('label'); label.innerHTML=`<input type="checkbox" id="${id}" ${checked?'checked':''}>${item}`; label.querySelector('input').addEventListener('change',saveChecks); checkWrap.appendChild(label); }); saveChecks(false); }
+function saveChecks(persist=true){ const selected=[...checkWrap.querySelectorAll('input')].map((el,i)=>el.checked?i:null).filter(v=>v!==null); if(persist) localStorage.setItem('auditChecklist',JSON.stringify(selected)); const pct=Math.round((selected.length/checkItems.length)*100); document.getElementById('checkOut').textContent=`Readiness: ${selected.length}/${checkItems.length} (${pct}%)`; }
+loadChecks();
+
+// Confetti
+function confetti(count=80){ const colors=['#58a6ff','#3fb950','#d29922','#f85149','#bc8cff','#ff7b72']; for(let i=0;i<count;i++){ const el=document.createElement('div'); el.className='confetti'; el.style.left=Math.random()*100+'vw'; el.style.background=colors[Math.floor(Math.random()*colors.length)]; el.style.animationDuration=(2+Math.random()*2)+'s'; el.style.width=(6+Math.random()*8)+'px'; el.style.height=(8+Math.random()*10)+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),4000); } }
+</script>
+</body>
+</html>
