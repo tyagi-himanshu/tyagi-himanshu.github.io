@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games | Himanshu Tyagi</title>
+  <style>
+    :root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--radius:12px;}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:var(--accent);text-decoration:none} .wrap{max-width:1000px;margin:0 auto;padding:32px 20px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+    .btn{display:inline-block;padding:10px 16px;border:1px solid var(--border);border-radius:8px;color:var(--text)}
+    .btn:hover{border-color:var(--accent);text-decoration:none}
+    h1{margin:0 0 6px} p.lead{color:var(--muted);margin:0 0 28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:.15s}
+    .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+    .icon{font-size:2rem;margin-bottom:8px} h3{margin:0 0 6px} .card p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div><a href="../index.html">← Back to Portfolio</a></div>
+      <a class="btn" href="../fun/index.html">Fun Tools →</a>
+    </div>
+    <h1>🎮 Game Zone</h1>
+    <p class="lead">A small collection of browser games. All run locally in your browser.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">♟️</div><h3>Chess</h3><p>Play against a simple computer opponent.</p><a class="btn" href="chess.html">Play</a></div>
+      <div class="card"><div class="icon">🐍</div><h3>Snake</h3><p>Classic snake. Eat, grow, don't crash.</p><a class="btn" href="snake.html">Play</a></div>
+      <div class="card"><div class="icon">🧱</div><h3>Tetris</h3><p>Stack blocks, clear lines, level up.</p><a class="btn" href="tetris.html">Play</a></div>
+      <div class="card"><div class="icon">⚡</div><h3>Reaction Test</h3><p>How fast are your reflexes?</p><a class="btn" href="reaction.html">Play</a></div>
+      <div class="card"><div class="icon">🐞</div><h3>Whack-a-Bug</h3><p>QA-themed bug squashing game.</p><a class="btn" href="whack-a-bug.html">Play</a></div>
+      <div class="card"><div class="icon">✊</div><h3>Rock Paper Scissors</h3><p>Play against the computer.</p><a class="btn" href="rps.html">Play</a></div>
+      <div class="card"><div class="icon">🃏</div><h3>Memory Match</h3><p>Flip cards and find matching pairs.</p><a class="btn" href="memory.html">Play</a></div>
+    </div>
+  </div>
+</body>
+</html>

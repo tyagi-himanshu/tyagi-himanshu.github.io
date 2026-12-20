@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Test | Games</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;padding:20px}
+  a{color:#58a6ff} .box{width:min(520px,92vw);height:280px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:1.4rem;font-weight:700;cursor:pointer;user-select:none;margin:20px 0;background:#21262d;border:1px solid #30363d}
+  .box.waiting{background:#b08800;color:#fff} .box.ready{background:#238636;color:#fff} .box.tooSoon{background:#da3633;color:#fff}
+  .stats{color:#9da7b3} button{background:#1f6feb;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+  <a href="index.html">← Back to Games</a>
+  <h1>⚡ Reaction Time Test</h1>
+  <p style="color:#9da7b3;margin-top:0">Wait for green, then click as fast as you can.</p>
+  <div id="box" class="box">Click to start</div>
+  <div class="stats">Last: <span id="last">-</span> ms | Best: <span id="best">-</span> ms</div>
+  <div style="margin-top:14px"><button onclick="resetBest()">Reset Best</button></div>
+<script>
+const box=document.getElementById('box'); const lastEl=document.getElementById('last'); const bestEl=document.getElementById('best');
+let state='idle', timeout, startTime, best=localStorage.getItem('reactionBest');
+if(best) bestEl.textContent=best;
+function setState(s,text){ state=s; box.className='box '+(s==='waiting'?'waiting':s==='ready'?'ready':s==='tooSoon'?'tooSoon':''); box.textContent=text; }
+box.addEventListener('click',()=>{
+  if(state==='idle'||state==='result'||state==='tooSoon'){ setState('waiting','Wait for green...'); timeout=setTimeout(()=>{ setState('ready','CLICK!'); startTime=performance.now(); }, 1000+Math.random()*3000); }
+  else if(state==='waiting'){ clearTimeout(timeout); setState('tooSoon','Too soon! Click to try again.'); }
+  else if(state==='ready'){ const time=Math.round(performance.now()-startTime); lastEl.textContent=time; if(!best||time<best){ best=time; localStorage.setItem('reactionBest',best); bestEl.textContent=best; } setState('result', time+' ms — Click to try again'); }
+});
+function resetBest(){ best=null; localStorage.removeItem('reactionBest'); bestEl.textContent='-'; }
+</script>
+</body>
+</html>

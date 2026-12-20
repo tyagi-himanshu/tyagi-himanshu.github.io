@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess | Games</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#9da7b3;--light:#e7edf5;--dark:#6b7f99;--sel:#ffd86b;--accent:#58a6ff;}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding:16px}
+  .app{width:min(1000px,96vw);display:grid;grid-template-columns:1fr 300px;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+  h1{margin:0;font-size:1.2rem} .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  button{background:#21262d;color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+  button:hover{border-color:var(--accent)}
+  .board-wrap{width:min(72vmin,640px);aspect-ratio:1/1}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+  .sq{display:grid;place-items:center;font-size:clamp(24px,5vmin,46px);cursor:pointer;user-select:none;position:relative}
+  .light{background:var(--light);color:#222} .dark{background:var(--dark);color:#fff}
+  .sq.selected{outline:3px solid var(--sel);outline-offset:-3px}
+  .sq.legal::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(88,166,255,.35);box-shadow:0 0 0 2px rgba(88,166,255,.35) inset}
+  .sq.capture::after{width:80%;height:80%;background:transparent;border:4px solid rgba(248,81,73,.45)}
+  .sq.last{box-shadow:inset 0 0 0 4px rgba(88,166,255,.35)}
+  .status{margin-bottom:12px;padding:12px;border-radius:10px;background:#0f141b;border:1px solid var(--border)}
+  .history{height:260px;overflow:auto;background:#0f141b;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.9rem}
+  .history ol{margin:0;padding-left:20px}
+  a{color:#58a6ff}
+  @media(max-width:900px){.app{grid-template-columns:1fr}.board-wrap{width:100%;max-width:92vw}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card">
+    <div style="margin-bottom:8px"><a href="index.html">← Back to Games</a></div>
+    <div class="top">
+      <div>
+        <h1>♟️ Chess — You (White) vs Computer (Black)</h1>
+        <div class="sub">Click a piece, then a highlighted square. Promotion is automatic to Queen.</div>
+      </div>
+      <div class="controls">
+        <button id="newBtn">New Game</button>
+        <button id="undoBtn">Undo</button>
+        <button id="flipBtn">Flip</button>
+      </div>
+    </div>
+    <div class="board-wrap"><div id="board" class="board"></div></div>
+  </div>
+  <div class="card">
+    <div class="status">
+      <div><strong>Turn:</strong> <span id="turn">White</span></div>
+      <div id="state" style="color:var(--muted);margin-top:6px">Ready</div>
+    </div>
+    <strong>Moves</strong>
+    <div class="history" id="history"><ol id="moves"></ol></div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:12px">Simple built-in AI (captures/checks preferred). For a stronger engine, this can be upgraded later.</p>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+const game = new Chess();
+const boardEl = document.getElementById('board');
+const turnEl = document.getElementById('turn');
+const stateEl = document.getElementById('state');
+const movesEl = document.getElementById('moves');
+let selected = null;
+let legalTargets = [];
+let lastMove = null;
+let flipped = false;
+const pieceMap = { p:'♟', r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', P:'♙', R:'♖', N:'♘', B:'♗', Q:'♕', K:'♔' };
+
+function squareName(r,c){ const files='abcdefgh'; const rank = 8 - r; const file = files[c]; return file + rank; }
+function coordsFromSquare(sq){ const files='abcdefgh'; const file = files.indexOf(sq[0]); const rank = parseInt(sq[1],10); return {r: 8-rank, c:file}; }
+
+function render(){
+  boardEl.innerHTML='';
+  const rows = [...Array(8).keys()];
+  const cols = [...Array(8).keys()];
+  const rOrder = flipped ? rows.slice().reverse() : rows;
+  const cOrder = flipped ? cols.slice().reverse() : cols;
+  for(const r of rOrder){
+    for(const c of cOrder){
+      const sq = squareName(r,c);
+      const piece = game.get(sq);
+      const div = document.createElement('div');
+      div.className = 'sq ' + (((r+c)%2===0)?'light':'dark');
+      div.dataset.square = sq;
+      if (selected === sq) div.classList.add('selected');
+      if (lastMove && (lastMove.from===sq || lastMove.to===sq)) div.classList.add('last');
+      const target = legalTargets.find(m => m.to === sq);
+      if (target) div.classList.add(target.captured ? 'capture' : 'legal');
+      div.textContent = piece ? pieceMap[piece.color === 'w' ? piece.type.toUpperCase() : piece.type] : '';
+      div.addEventListener('click', onSquareClick);
+      boardEl.appendChild(div);
+    }
+  }
+  turnEl.textContent = game.turn()==='w' ? 'White (You)' : 'Black (Computer)';
+  let state = 'Ready';
+  if (game.in_checkmate()) state = 'Checkmate! ' + (game.turn()==='w' ? 'Black wins.' : 'White wins.');
+  else if (game.in_draw()) state = 'Draw.';
+  else if (game.in_check()) state = 'Check!';
+  stateEl.textContent = state;
+  renderHistory();
+}
+
+function renderHistory(){
+  const history = game.history();
+  movesEl.innerHTML = '';
+  for(let i=0;i<history.length;i+=2){
+    const li = document.createElement('li');
+    li.textContent = history[i] + (history[i+1] ? '  ' + history[i+1] : '');
+    movesEl.appendChild(li);
+  }
+  movesEl.parentElement.scrollTop = movesEl.parentElement.scrollHeight;
+}
+
+function onSquareClick(e){
+  const sq = e.currentTarget.dataset.square;
+  if (game.game_over() || game.turn() !== 'w') return;
+  const piece = game.get(sq);
+  if (selected && legalTargets.some(m => m.to === sq)) {
+    const move = game.move({ from: selected, to: sq, promotion: 'q' });
+    if (move) { lastMove = {from: move.from, to: move.to}; selected = null; legalTargets = []; render(); setTimeout(aiMove, 250); }
+    return;
+  }
+  if (piece && piece.color === 'w') {
+    selected = sq;
+    legalTargets = game.moves({ square: sq, verbose: true });
+  } else {
+    selected = null; legalTargets = [];
+  }
+  render();
+}
+
+function aiMove(){
+  if (game.game_over() || game.turn() !== 'b') return;
+  const moves = game.moves({ verbose: true });
+  if (!moves.length) return;
+  // Simple scoring: prefer mate, captures, checks, center
+  function scoreMove(m){
+    let s = 0;
+    if (m.captured) {
+      const values = {p:1,n:3,b:3,r:5,q:9,k:100};
+      s += (values[m.captured] || 0) * 10;
+    }
+    if (m.promotion) s += 8;
+    game.move(m);
+    if (game.in_checkmate()) s += 10000;
+    else if (game.in_check()) s += 2;
+    // small center preference
+    const center = ['d4','e4','d5','e5','c3','d3','e3','f3','c6','d6','e6','f6'];
+    if (center.includes(m.to)) s += 0.5;
+    game.undo();
+    s += Math.random() * 0.3;
+    return s;
+  }
+  let best = moves[0], bestScore = -Infinity;
+  for(const m of moves){ const sc = scoreMove(m); if(sc > bestScore){ bestScore=sc; best=m; } }
+  const move = game.move(best);
+  if (move) lastMove = {from: move.from, to: move.to};
+  render();
+}
+
+document.getElementById('newBtn').onclick = () => { game.reset(); selected=null; legalTargets=[]; lastMove=null; render(); };
+document.getElementById('undoBtn').onclick = () => { game.undo(); game.undo(); selected=null; legalTargets=[]; lastMove=null; render(); };
+document.getElementById('flipBtn').onclick = () => { flipped=!flipped; render(); };
+
+render();
+</script>
+</body>
+</html>

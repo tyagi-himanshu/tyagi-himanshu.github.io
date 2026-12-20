@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake | Games</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif}
+  h1{margin:0 0 8px;font-size:1.8rem} .sub{color:#9da7b3;margin-bottom:16px}
+  canvas{background:#161b22;border:2px solid #30363d;border-radius:8px;max-width:92vw;height:auto}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+  button{background:#1f6feb;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+  button.secondary{background:#21262d;border:1px solid #30363d}
+  .score{margin-top:10px;color:#9da7b3} a{color:#58a6ff}
+</style>
+</head>
+<body>
+  <a href="index.html">← Back to Games</a>
+  <h1>🐍 Snake</h1>
+  <div class="sub">Use arrow keys or WASD. On mobile, use the buttons.</div>
+  <canvas id="game" width="400" height="400"></canvas>
+  <div class="score">Score: <span id="score">0</span> | High: <span id="high">0</span></div>
+  <div class="row">
+    <button onclick="setDir('UP')">↑</button>
+  </div>
+  <div class="row">
+    <button onclick="setDir('LEFT')">←</button>
+    <button onclick="setDir('DOWN')">↓</button>
+    <button onclick="setDir('RIGHT')">→</button>
+  </div>
+  <div class="row">
+    <button onclick="startGame()">Restart</button>
+    <button class="secondary" onclick="togglePause()">Pause/Resume</button>
+  </div>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const box = 20;
+let snake, food, dir, nextDir, score, game, paused, gameOver;
+let high = localStorage.getItem('snakeHigh') || 0;
+document.getElementById('high').textContent = high;
+
+function placeFood() {
+  let pos;
+  do { pos = { x: Math.floor(Math.random()*20)*box, y: Math.floor(Math.random()*20)*box }; }
+  while (snake.some(s => s.x === pos.x && s.y === pos.y));
+  return pos;
+}
+function startGame() {
+  snake = [{x:9*box,y:10*box},{x:8*box,y:10*box},{x:7*box,y:10*box}];
+  dir = 'RIGHT'; nextDir = 'RIGHT'; score = 0; paused = false; gameOver = false;
+  food = placeFood();
+  document.getElementById('score').textContent = score;
+  clearInterval(game); game = setInterval(draw, 120);
+}
+function setDir(d) {
+  const opp = {LEFT:'RIGHT',RIGHT:'LEFT',UP:'DOWN',DOWN:'UP'};
+  if (d !== opp[dir]) nextDir = d;
+}
+document.addEventListener('keydown', e => {
+  const map = {ArrowLeft:'LEFT',ArrowUp:'UP',ArrowRight:'RIGHT',ArrowDown:'DOWN',a:'LEFT',w:'UP',d:'RIGHT',s:'DOWN'};
+  if (map[e.key]) { e.preventDefault(); setDir(map[e.key]); }
+  if (e.key === ' ') { e.preventDefault(); togglePause(); }
+});
+function togglePause(){ if(!gameOver){ paused=!paused; draw(); } }
+function collision(head, arr){ return arr.some(s => s.x===head.x && s.y===head.y); }
+function draw() {
+  ctx.fillStyle = '#0f141b'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  // grid
+  ctx.strokeStyle = '#1c2128';
+  for(let i=0;i<=20;i++){ ctx.beginPath(); ctx.moveTo(i*box,0); ctx.lineTo(i*box,400); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,i*box); ctx.lineTo(400,i*box); ctx.stroke(); }
+  // food
+  ctx.fillStyle = '#f85149'; ctx.fillRect(food.x+2, food.y+2, box-4, box-4);
+  // snake
+  snake.forEach((s,i)=>{ ctx.fillStyle = i===0 ? '#3fb950' : '#238636'; ctx.fillRect(s.x+1,s.y+1,box-2,box-2); });
+
+  if (paused) { overlay('Paused'); return; }
+  if (gameOver) { overlay('Game Over - Press Restart'); return; }
+
+  dir = nextDir;
+  let head = {x: snake[0].x, y: snake[0].y};
+  if (dir==='LEFT') head.x -= box;
+  if (dir==='UP') head.y -= box;
+  if (dir==='RIGHT') head.x += box;
+  if (dir==='DOWN') head.y += box;
+
+  if (head.x<0 || head.x>=400 || head.y<0 || head.y>=400 || collision(head, snake)) {
+    gameOver = true; clearInterval(game);
+    if (score > high) { high = score; localStorage.setItem('snakeHigh', high); document.getElementById('high').textContent = high; }
+    overlay('Game Over! Score: ' + score); return;
+  }
+  snake.unshift(head);
+  if (head.x===food.x && head.y===food.y) { score++; document.getElementById('score').textContent = score; food = placeFood(); }
+  else { snake.pop(); }
+}
+function overlay(text){ ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,400,400); ctx.fillStyle='#fff'; ctx.font='24px system-ui'; ctx.textAlign='center'; ctx.fillText(text,200,200); }
+startGame();
+</script>
+</body>
+</html>

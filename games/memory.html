@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match | Games</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;padding:20px}
+  a{color:#58a6ff} .hud{color:#9da7b3;margin:10px 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(4,80px);gap:10px}
+  .card{width:80px;height:80px;border-radius:10px;border:1px solid #30363d;background:#161b22;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;user-select:none}
+  .card.flipped,.card.matched{background:#1c2230;border-color:#58a6ff}
+  .card.matched{border-color:#3fb950;background:#16231a}
+  button{margin-top:16px;background:#1f6feb;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(4,70px)} .card{width:70px;height:70px}}
+</style>
+</head>
+<body>
+  <a href="index.html">← Back to Games</a>
+  <h1>🃏 Memory Match</h1>
+  <div class="hud">Moves: <span id="moves">0</span> | Matches: <span id="matches">0</span>/8</div>
+  <div class="grid" id="grid"></div>
+  <button onclick="init()">Restart</button>
+<script>
+const emojis=['🧪','📊','✅','📋','🔬','⚙️','🛡️','📦'];
+let cards,flipped,matched,moves,lock;
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function init(){ cards=shuffle([...emojis,...emojis]).map((v,i)=>({id:i,v,flipped:false,matched:false})); flipped=[]; matched=0; moves=0; lock=false; document.getElementById('moves').textContent=0; document.getElementById('matches').textContent=0; render(); }
+function render(){ const g=document.getElementById('grid'); g.innerHTML=''; cards.forEach(c=>{ const d=document.createElement('div'); d.className='card'+(c.flipped?' flipped':'')+(c.matched?' matched':''); d.textContent=(c.flipped||c.matched)?c.v:'?'; d.onclick=()=>flip(c.id); g.appendChild(d); }); }
+function flip(id){ if(lock) return; const c=cards.find(x=>x.id===id); if(!c||c.flipped||c.matched) return; c.flipped=true; flipped.push(c); render();
+  if(flipped.length===2){ moves++; document.getElementById('moves').textContent=moves; lock=true; const [a,b]=flipped;
+    if(a.v===b.v){ a.matched=b.matched=true; matched++; document.getElementById('matches').textContent=matched; flipped=[]; lock=false; render(); if(matched===8) setTimeout(()=>alert('You won in '+moves+' moves!'),200); }
+    else { setTimeout(()=>{ a.flipped=b.flipped=false; flipped=[]; lock=false; render(); },800); }
+  }
+}
+init();
+</script>
+</body>
+</html>
