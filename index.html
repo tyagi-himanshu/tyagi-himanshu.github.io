@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Himanshu Tyagi — Quality & Validation Professional. GMP, CAPA, RCA, and data-driven quality systems.">
+  <meta name="description" content="Himanshu Tyagi — Quality Assurance Professional. GMP, CAPA, RCA, PONC governance, paints & coatings, consumer products, regulated manufacturing.">
   <title>Himanshu Tyagi — QMS Console Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,21 +11,10 @@
 
   <style>
     :root {
-      --bg: #06090f;
-      --surface: #0d1220;
-      --surface-2: #121a2e;
-      --border: #1e2a45;
-      --text: #e6edf3;
-      --text-muted: #8b96a8;
-      --accent: #58a6ff;
-      --accent-2: #7c5cff;
-      --gold: #d4a017;
-      --gold-soft: rgba(212,160,23,0.15);
-      --success: #3fb950;
-      --danger: #f85149;
-      --warn: #d29922;
-      --radius: 10px;
-      --max-width: 1080px;
+      --bg: #06090f; --surface: #0d1220; --surface-2: #121a2e; --border: #1e2a45;
+      --text: #e6edf3; --text-muted: #8b96a8; --accent: #58a6ff; --accent-2: #7c5cff;
+      --gold: #d4a017; --gold-soft: rgba(212,160,23,0.15); --success: #3fb950;
+      --danger: #f85149; --warn: #d29922; --radius: 10px; --max-width: 1080px;
       --font-mono: "JetBrains Mono", monospace;
     }
     [data-theme="light"] {
@@ -36,49 +25,22 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: "Inter", system-ui, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-      transition: background 0.3s, color 0.3s; overflow-x: hidden;
-    }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.3s, color 0.3s; overflow-x: hidden; }
     a { color: var(--accent); text-decoration: none; }
     .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
     .mono { font-family: var(--font-mono); }
 
-    /* ============ PROTOCOL COVER (full page before hero) ============ */
-    #cover {
-      position: fixed; inset: 0; z-index: 10000;
-      background: var(--bg);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 18px; text-align: center; padding: 40px;
-      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
-    }
+    #cover { position: fixed; inset: 0; z-index: 10000; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px; transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s; }
     #cover.hidden { opacity: 0; transform: translateY(-20px); visibility: hidden; pointer-events: none; }
-    .cover-stamp {
-      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.25em;
-      color: var(--gold); border: 2px solid var(--gold); padding: 6px 14px;
-      text-transform: uppercase; animation: stampIn 0.6s 0.2s both;
-    }
+    .cover-stamp { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.25em; color: var(--gold); border: 2px solid var(--gold); padding: 6px 14px; text-transform: uppercase; animation: stampIn 0.6s 0.2s both; }
     @keyframes stampIn { from { opacity: 0; transform: scale(1.4) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
     .cover-title { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
     .cover-meta { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); line-height: 1.9; }
     .cover-meta b { color: var(--text); }
-    .cover-enter {
-      margin-top: 20px; padding: 12px 28px; border: 1px solid var(--accent); background: transparent;
-      color: var(--accent); border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem;
-      cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase;
-      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-    }
+    .cover-enter { margin-top: 20px; padding: 12px 28px; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
     .cover-enter:hover { background: var(--accent); color: #fff; box-shadow: 0 0 20px var(--accent); }
 
-    /* ============ SYSBAR ============ */
-    .sysbar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
-      height: 34px; background: rgba(6,9,15,0.9); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 16px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
-    }
+    .sysbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 150; height: 34px; background: rgba(6,9,15,0.9); backdrop-filter: blur(8px); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
     [data-theme="light"] .sysbar { background: rgba(244,246,250,0.9); }
     .sysbar .led { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
     .led.green { background: var(--success); box-shadow: 0 0 6px var(--success); }
@@ -86,17 +48,10 @@
     .sysbar-group { display: flex; align-items: center; gap: 18px; }
     .sysbar-clock { color: var(--accent); font-weight: 600; }
 
-    /* ============ DOCUMENT CHROME ============ */
-    .doc-chrome {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
-      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
-      border: 1px dashed var(--border); border-radius: 6px; padding: 8px 12px;
-      margin-bottom: 24px; background: var(--surface);
-    }
+    .doc-chrome { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 6px; padding: 8px 12px; margin-bottom: 24px; background: var(--surface); }
     .doc-chrome span b { color: var(--text); }
     .doc-chrome .status { color: var(--success); font-weight: 600; }
 
-    /* ============ HEADER ============ */
     header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); background: rgba(6,9,15,0.8); border-bottom: 1px solid var(--border); }
     [data-theme="light"] header { background: rgba(244,246,250,0.85); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
@@ -111,31 +66,15 @@
     .menu-btn { display: none; }
     @media (max-width: 780px) { .menu-btn { display: inline-block; } .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-direction: column; padding: 16px 24px; gap: 12px; } .nav-links.open { display: flex; } }
 
-    /* ============ CURSOR TRAIL ============ */
     .trail-dot { position: fixed; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 9998; transition: opacity 0.4s; box-shadow: 0 0 8px var(--accent); }
     @media (max-width: 780px) { .trail-dot { display: none; } }
 
-    /* ============ DATA-TERM RAIN ============ */
     #rainCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; }
 
-    /* ============ HERO ============ */
     .hero { padding: 90px 0 70px; text-align: center; position: relative; z-index: 2; }
-    .portrait-wrap {
-      width: 150px; height: 150px; margin: 0 auto 24px; border-radius: 50%;
-      border: 2px solid var(--accent); position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #1f6feb, #58a6ff);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3rem; font-weight: 800; color: #fff;
-      box-shadow: 0 0 40px rgba(88,166,255,0.3);
-    }
+    .portrait-wrap { width: 150px; height: 150px; margin: 0 auto 24px; border-radius: 50%; border: 2px solid var(--accent); position: relative; overflow: hidden; background: linear-gradient(135deg, #1f6feb, #58a6ff); display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; color: #fff; box-shadow: 0 0 40px rgba(88,166,255,0.3); }
     .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .scan-line {
-      position: absolute; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      box-shadow: 0 0 12px var(--accent);
-      animation: scan 3s ease-in-out infinite;
-      top: 0;
-    }
+    .scan-line { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 12px var(--accent); animation: scan 3s ease-in-out infinite; top: 0; }
     @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
     .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; font-weight: 800; }
     .hero h1 span { color: var(--accent); }
@@ -143,37 +82,26 @@
     .typing { color: var(--accent); font-weight: 600; border-right: 2px solid var(--accent); padding-right: 2px; }
     .hero .location { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
     .hero .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.btn {
-  display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
-  cursor: pointer; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
-  background: var(--surface); color: var(--text);
-}
-.btn:hover { transform: translateY(-2px); text-decoration: none; border-color: var(--accent); }
-.btn-primary {
-  background: var(--accent-strong); color: #fff; border-color: var(--accent-strong);
-  box-shadow: 0 2px 8px rgba(31,111,235,0.35);
-}
-.btn-primary:hover { background: #388bfd; border-color: #388bfd; box-shadow: 0 4px 16px rgba(31,111,235,0.5); }
-.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
-.btn-ghost:hover { border-color: var(--accent); background: rgba(88,166,255,0.06); }
-
-/* Light theme overrides */
-[data-theme="light"] .btn { background: #ffffff; color: #24292f; border-color: #d0d7de; }
-[data-theme="light"] .btn-primary { background: #0550ae; color: #ffffff; border-color: #0550ae; }
-[data-theme="light"] .btn-primary:hover { background: #0969da; border-color: #0969da; }
-[data-theme="light"] .btn-ghost { background: #ffffff; color: #24292f; border-color: #d0d7de; }
-[data-theme="light"] .btn-ghost:hover { border-color: #0969da; background: rgba(9,105,218,0.06); }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s; background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; border-color: var(--accent); }
+    .btn-primary { background: var(--accent-strong); color: #fff; border-color: var(--accent-strong); box-shadow: 0 2px 8px rgba(31,111,235,0.35); }
+    .btn-primary:hover { background: #388bfd; border-color: #388bfd; box-shadow: 0 4px 16px rgba(31,111,235,0.5); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(88,166,255,0.06); }
+    [data-theme="light"] .btn { background: #ffffff; color: #24292f; border-color: #d0d7de; }
+    [data-theme="light"] .btn-primary { background: #0550ae; color: #ffffff; border-color: #0550ae; }
+    [data-theme="light"] .btn-primary:hover { background: #0969da; border-color: #0969da; }
+    [data-theme="light"] .btn-ghost { background: #ffffff; color: #24292f; border-color: #d0d7de; }
+    [data-theme="light"] .btn-ghost:hover { border-color: #0969da; background: rgba(9,105,218,0.06); }
     .role-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .role-tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); background: var(--surface); }
 
-    /* ============ SECTIONS ============ */
     section { padding: 80px 0; border-top: 1px solid var(--border); scroll-margin-top: 70px; position: relative; z-index: 2; }
     .section-title { font-size: 1.7rem; margin: 0 0 6px; letter-spacing: -0.01em; font-weight: 700; }
     .section-subtitle { color: var(--text-muted); margin: 0 0 32px; font-size: 0.95rem; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ============ QUALITY COMMAND CENTER ============ */
     .qcc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 780px) { .qcc { grid-template-columns: 1fr; } }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
@@ -192,7 +120,6 @@
     .cap-bar .label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; color: var(--text-muted); }
     .cap-bar .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
     .cap-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; transition: width 1.2s ease; }
-    /* control chart */
     .chart-wrap { position: relative; }
     .chart-canvas { width: 100%; height: 180px; display: block; }
     .chart-toggle { margin-top: 10px; display: flex; gap: 8px; }
@@ -200,12 +127,8 @@
     .chart-toggle button.active { border-color: var(--accent); color: var(--accent); }
     .chart-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; font-style: italic; }
 
-    /* ============ CAPA LIFECYCLE ============ */
     .capa-reel { display: flex; gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-    .capa-stage {
-      flex: 1; padding: 18px 14px; border-right: 1px solid var(--border); position: relative;
-      opacity: 0.35; transition: opacity 0.5s, background 0.5s;
-    }
+    .capa-stage { flex: 1; padding: 18px 14px; border-right: 1px solid var(--border); position: relative; opacity: 0.35; transition: opacity 0.5s, background 0.5s; }
     .capa-stage:last-child { border-right: none; }
     .capa-stage.active { opacity: 1; background: var(--surface-2); }
     .capa-stage .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 6px; }
@@ -215,30 +138,20 @@
     .capa-progress span { display: block; height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
     @media (max-width: 780px) { .capa-reel { flex-direction: column; } .capa-stage { border-right: none; border-bottom: 1px solid var(--border); } }
 
-    /* ============ VALIDATION STACK ============ */
     .val-stack { display: flex; gap: 10px; flex-wrap: wrap; }
-    .val-node {
-      flex: 1; min-width: 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 16px 10px; text-align: center; position: relative; overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s;
-    }
+    .val-node { flex: 1; min-width: 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 10px; text-align: center; position: relative; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
     .val-node:hover { transform: translateY(-4px); border-color: var(--accent); }
     .val-node .abbr { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--accent); }
     .val-node .full { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
     .val-node::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
     .val-node:hover::after { transform: scaleX(1); }
 
-    /* ============ ALCOA++ GRID ============ */
     .alcoa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    .alcoa-cell {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center;
-      cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
+    .alcoa-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s; }
     .alcoa-cell:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-2); }
     .alcoa-cell .letter { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800; color: var(--accent); }
     .alcoa-cell .word { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* ============ GLOSSARY ============ */
     .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .gloss-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px; cursor: pointer; transition: border-color 0.2s; }
     .gloss-item:hover { border-color: var(--accent); }
@@ -246,25 +159,20 @@
     .gloss-item .def { font-size: 0.8rem; color: var(--text-muted); }
     .gloss-item .def.hidden { display: none; }
 
-    /* ============ EXPERIENCE STAMPS ============ */
     .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; position: relative; overflow: hidden; margin-bottom: 16px; transition: border-color 0.2s; }
     .exp-card:hover { border-color: var(--accent); }
-    .stamp {
-      position: absolute; top: 14px; right: 14px; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
-      padding: 3px 8px; border: 2px solid; border-radius: 4px; letter-spacing: 0.1em; text-transform: uppercase;
-      opacity: 0; transform: rotate(12deg) scale(1.4); transition: opacity 0.4s, transform 0.4s;
-    }
+    .stamp { position: absolute; top: 14px; right: 14px; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border: 2px solid; border-radius: 4px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transform: rotate(12deg) scale(1.4); transition: opacity 0.4s, transform 0.4s; }
     .stamp.show { opacity: 0.85; transform: rotate(12deg) scale(1); }
     .stamp.validated { color: var(--success); border-color: var(--success); }
     .stamp.gmp { color: var(--accent); border-color: var(--accent); }
     .stamp.released { color: var(--gold); border-color: var(--gold); }
+    .stamp.current { color: var(--danger); border-color: var(--danger); }
     .exp-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
     .exp-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; }
     .exp-company { color: var(--accent); font-weight: 600; margin-bottom: 10px; font-size: 0.92rem; }
     .exp-card ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; }
     .exp-card li { margin-bottom: 5px; }
 
-    /* ============ PROJECTS ============ */
     .proj-filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .proj-filters button { font-family: var(--font-mono); font-size: 0.72rem; padding: 5px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 4px; cursor: pointer; }
     .proj-filters button.active { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
@@ -276,6 +184,7 @@
     .project-card:nth-child(2) .thumb { background: linear-gradient(135deg, #238636, #3fb950); }
     .project-card:nth-child(3) .thumb { background: linear-gradient(135deg, #8957e5, #bc8cff); }
     .project-card:nth-child(4) .thumb { background: linear-gradient(135deg, #b08800, #d29922); }
+    .project-card:nth-child(5) .thumb { background: linear-gradient(135deg, #cf222e, #f85149); }
     .project-body { padding: 16px; }
     .project-body h3 { margin: 0 0 6px; font-size: 1rem; }
     .project-body p { margin: 0 0 10px; font-size: 0.88rem; color: var(--text-muted); }
@@ -286,27 +195,18 @@
     .case-notes.open { display: block; }
     .case-notes b { color: var(--text); }
 
-    /* ============ CV PREVIEW + COPY ============ */
     .cv-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); max-height: 200px; overflow: auto; margin-bottom: 12px; white-space: pre-wrap; }
     .copy-btn { font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 4px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
     .copy-btn:hover { border-color: var(--accent); }
     .copy-btn.copied { border-color: var(--success); color: var(--success); }
 
-    /* ============ CONTACT FORM (mailto) ============ */
     .contact-form { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin: 0 auto; }
-    .contact-form input, .contact-form textarea {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px;
-      padding: 10px 12px; font-family: inherit; font-size: 0.9rem; transition: border-color 0.2s;
-    }
+    .contact-form input, .contact-form textarea { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; transition: border-color 0.2s; }
     .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
     .contact-form textarea { min-height: 100px; resize: vertical; }
     .contact-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 
-    /* ============ COMMAND PALETTE ============ */
-    #cmdPalette {
-      position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,0.6);
-      display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
-    }
+    #cmdPalette { position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,0.6); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; }
     #cmdPalette.open { display: flex; }
     .cmd-box { width: 90%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
     .cmd-input { width: 100%; padding: 14px 16px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 1rem; font-family: inherit; }
@@ -316,52 +216,46 @@
     .cmd-item:hover, .cmd-item.active { background: var(--surface-2); }
     .cmd-item kbd { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
 
-    /* ============ AUDIT MODE (gold overlay) ============ */
-    body.audit-mode::before {
-      content: "CONTROLLED COPY — FOR REVIEW"; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-25deg);
-      font-family: var(--font-mono); font-size: clamp(2rem, 6vw, 4rem); font-weight: 800;
-      color: var(--gold); opacity: 0.08; pointer-events: none; z-index: 9999; white-space: nowrap;
-    }
+    body.audit-mode::before { content: "CONTROLLED COPY — FOR REVIEW"; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-25deg); font-family: var(--font-mono); font-size: clamp(2rem, 6vw, 4rem); font-weight: 800; color: var(--gold); opacity: 0.08; pointer-events: none; z-index: 9999; white-space: nowrap; }
     body.audit-mode { outline: 3px solid var(--gold); }
     .audit-banner { display: none; position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 200; background: var(--gold); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 4px 14px; border-radius: 4px; letter-spacing: 0.1em; }
     body.audit-mode .audit-banner { display: block; }
 
-    /* ============ MOCK AUDIT ============ */
     .audit-q { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; }
     .audit-q p { margin-bottom: 8px; font-size: 0.9rem; }
     .audit-q label { display: block; font-size: 0.85rem; color: var(--text-muted); margin: 4px 0; cursor: pointer; }
     .audit-result { margin-top: 14px; padding: 14px; background: var(--surface-2); border-radius: 8px; font-family: var(--font-mono); font-size: 0.85rem; display: none; }
     .audit-result.show { display: block; }
 
-    /* ============ TRAINING MATRIX ============ */
     .training-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     .training-table th, .training-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
     .training-table th { background: var(--surface-2); font-family: var(--font-mono); font-size: 0.75rem; }
     .training-table .expired { color: var(--danger); font-weight: 600; }
     .training-table .ok { color: var(--success); }
 
-    /* ============ DOCUMENT TREE ============ */
     .doc-tree { font-family: var(--font-mono); font-size: 0.85rem; }
     .doc-tree .node { padding: 6px 0; display: flex; align-items: center; gap: 8px; }
     .doc-tree .node::before { content: "├─"; color: var(--text-muted); }
     .doc-tree .node.root::before { content: "●"; color: var(--accent); }
 
-    /* ============ METRICS WALL ============ */
     .metrics-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
     .metric .n { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
     .metric .l { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* ============ HUD LOG ============ */
     .hud-log { position: fixed; right: 12px; top: 70px; width: 260px; max-height: 180px; z-index: 50; background: rgba(6,9,15,0.85); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); overflow: hidden; backdrop-filter: blur(6px); }
     [data-theme="light"] .hud-log { background: rgba(244,246,250,0.9); }
     .hud-log .line { margin-bottom: 2px; }
     .hud-log .line.new { color: var(--accent); }
     @media (max-width: 900px) { .hud-log { display: none; } }
 
-    /* ============ ALCOA TOOLTIP ============ */
     .tooltip { position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.8rem; color: var(--text); max-width: 260px; z-index: 200; pointer-events: none; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
     .tooltip.show { display: block; }
+
+    .personal-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .info-row { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; gap: 8px; }
+    .info-row .k { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .info-row .v { font-size: 0.88rem; color: var(--text); font-weight: 500; text-align: right; }
 
     footer { border-top: 1px solid var(--border); padding: 32px 0 50px; text-align: center; color: var(--text-muted); font-size: 0.85rem; position: relative; z-index: 2; }
     .back-to-top { position: fixed; right: 20px; bottom: 50px; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 50; }
@@ -376,7 +270,7 @@
     <h1 class="cover-title">Himanshu Tyagi</h1>
     <div class="cover-meta">
       <div>DOC NO: <b>PORTFOLIO-001</b></div>
-      <div>REV: <b>01</b> &nbsp;|&nbsp; PAGE: <b>1 OF 1</b></div>
+      <div>REV: <b>02</b> &nbsp;|&nbsp; PAGE: <b>1 OF 1</b></div>
       <div>STATUS: <b>APPROVED FOR DISTRIBUTION</b></div>
       <div>REVIEWED BY: <b>Quality &amp; Validation</b></div>
       <div>EFFECTIVE DATE: <b id="coverDate"></b></div>
@@ -384,22 +278,12 @@
     <button class="cover-enter" id="coverEnter">Enter Console →</button>
   </div>
 
-  <!-- Rain canvas -->
   <canvas id="rainCanvas"></canvas>
-
-  <!-- Cursor trail -->
   <div id="trailContainer"></div>
-
-  <!-- HUD log -->
   <div class="hud-log" id="hudLog"></div>
-
-  <!-- Audit banner -->
   <div class="audit-banner">AUDIT MODE ACTIVE — CONTROLLED COPY</div>
-
-  <!-- Tooltip -->
   <div class="tooltip" id="tooltip"></div>
 
-  <!-- Command palette -->
   <div id="cmdPalette">
     <div class="cmd-box">
       <input class="cmd-input" id="cmdInput" placeholder="Type a command or search…" />
@@ -433,7 +317,7 @@
     <div class="container">
       <div class="doc-chrome">
         <span>DOC NO: <b>HERO-001</b></span>
-        <span>REV: <b>03</b></span>
+        <span>REV: <b>04</b></span>
         <span>STATUS: <b class="status">APPROVED</b></span>
       </div>
       <div class="portrait-wrap" id="portrait">
@@ -441,14 +325,15 @@
         <div class="scan-line"></div>
       </div>
       <h1>Hi, I'm <span>Himanshu Tyagi</span></h1>
-      <p class="subtitle">Quality &amp; Validation Professional <span class="typing" id="typing"></span></p>
-      <p class="location">📍 Ponta Sahib, Himachal Pradesh, India</p>
+      <p class="subtitle">Quality Assurance Professional <span class="typing" id="typing"></span></p>
+      <p class="location">📍 Patancheru, Hyderabad, Telangana, India</p>
       <div class="role-tags">
         <span class="role-tag">Process Validation</span>
         <span class="role-tag">QA / GMP</span>
-        <span class="role-tag">CSV-adjacent</span>
+        <span class="role-tag">PONC Governance</span>
+        <span class="role-tag">Manufacturing Excellence</span>
       </div>
-      <div class="hero .cta" style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <div style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
         <a class="btn btn-primary" href="resume.pdf" download>Download Resume</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
@@ -458,18 +343,20 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="container reveal">
-      <div class="doc-chrome"><span>DOC NO: <b>ABOUT-002</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <div class="doc-chrome"><span>DOC NO: <b>ABOUT-002</b></span><span>REV: <b>03</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
       <h2 class="section-title">About me</h2>
       <p class="section-subtitle">Quality-driven. Audit-ready. Data-informed.</p>
-      <p style="color:var(--text-muted); max-width:760px;">I’m a Quality &amp; Validation professional with hands-on experience in Incoming and Finished Goods Quality Assurance, currently working as a <strong>Senior Officer – Process Validation</strong> in regulated manufacturing. I specialize in deviation management, root cause analysis, CAPA, and GMP compliance.</p>
+      <p style="color:var(--text-muted); max-width:760px;">I’m a Quality Assurance professional experienced in paints and coatings, consumer products and regulated manufacturing. Skilled in operational quality governance, complaint investigations, RCA/CAPA, CTQ and GMP audits, process validation and manufacturing excellence. I use SAP and Power BI to strengthen reporting and corrective-action follow-up.</p>
       <p style="color:var(--text-muted); max-width:760px; margin-top:10px;">I enjoy working cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure process robustness, audit readiness, and continuous improvement—using a data-driven approach to strengthen quality systems.</p>
       <div class="metrics-wall" style="margin-top:28px;">
-        <div class="metric"><div class="n" data-target="3">0</div><div class="l">Years Experience</div></div>
+        <div class="metric"><div class="n" data-target="4">0</div><div class="l">Years Experience</div></div>
         <div class="metric"><div class="n" data-target="30">0</div><div class="l">% Faster Resolution</div></div>
         <div class="metric"><div class="n" data-target="600">0</div><div class="l">Panellists Managed</div></div>
         <div class="metric"><div class="n" data-target="92">0</div><div class="l">% Feedback Achieved</div></div>
-        <div class="metric"><div class="n" data-target="5">0</div><div class="l">Validations Supported</div></div>
-        <div class="metric"><div class="n" data-target="1">0</div><div class="l">BI Dashboard Built</div></div>
+        <div class="metric"><div class="n" data-target="98">0</div><div class="l">% Damage Compliance</div></div>
+        <div class="metric"><div class="n" data-target="14">0</div><div class="l">KPIs Developed</div></div>
+        <div class="metric"><div class="n" data-target="8">0</div><div class="l">OPCs Monitored</div></div>
+        <div class="metric"><div class="n" data-target="2">0</div><div class="l">Units Adopted</div></div>
       </div>
     </div>
   </section>
@@ -502,10 +389,11 @@
         <div class="panel">
           <h3>Capability Bars</h3>
           <div class="cap-bar"><div class="label"><span>GMP Compliance</span><span>95%</span></div><div class="track"><div class="fill" style="width:0%" data-w="95%"></div></div></div>
-          <div class="cap-bar"><div class="label"><span>Validation (IQ/OQ/PQ)</span><span>90%</span></div><div class="track"><div class="fill" style="width:0%" data-w="90%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>PONC Governance</span><span>96%</span></div><div class="track"><div class="fill" style="width:0%" data-w="96%"></div></div></div>
           <div class="cap-bar"><div class="label"><span>RCA / CAPA</span><span>92%</span></div><div class="track"><div class="fill" style="width:0%" data-w="92%"></div></div></div>
           <div class="cap-bar"><div class="label"><span>Data &amp; Power BI</span><span>88%</span></div><div class="track"><div class="fill" style="width:0%" data-w="88%"></div></div></div>
           <div class="cap-bar"><div class="label"><span>Cross-functional</span><span>96%</span></div><div class="track"><div class="fill" style="width:0%" data-w="96%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>Manufacturing Excellence</span><span>90%</span></div><div class="track"><div class="fill" style="width:0%" data-w="90%"></div></div></div>
         </div>
         <div class="panel" style="grid-column: 1 / -1;">
           <h3>Control Chart — Issue Resolution (Illustrative)</h3>
@@ -577,33 +465,67 @@
         <div class="gloss-item" data-def="Process Performance Qualification — commercial-scale validation runs."><div class="term">PPQ</div><div class="def hidden">…</div></div>
         <div class="gloss-item" data-def="Non-Conformance Report — documents a failure to meet requirements."><div class="term">NCR</div><div class="def hidden">…</div></div>
         <div class="gloss-item" data-def="Standard Operating Procedure — controlled document."><div class="term">SOP</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Price of Non-Conformance — cost of quality failures and rework."><div class="term">PONC</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Outside Processing Center — external processing unit."><div class="term">OPC</div><div class="def hidden">…</div></div>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE (stamps) -->
+  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="container reveal">
-      <div class="doc-chrome"><span>DOC NO: <b>EXP-007</b></span><span>REV: <b>03</b></span><span>STATUS: <b class="status">VALIDATED</b></span></div>
+      <div class="doc-chrome"><span>DOC NO: <b>EXP-007</b></span><span>REV: <b>04</b></span><span>STATUS: <b class="status">VALIDATED</b></span></div>
       <h2 class="section-title">Experience</h2>
       <p class="section-subtitle">Where I've contributed.</p>
+
+      <div class="exp-card" data-stamp="current"><span class="stamp current">CURRENT</span>
+        <h3>Executive – Quality Assurance</h3>
+        <div class="exp-meta">May 2026 – Present</div>
+        <div class="exp-company">Asian Paints Limited · Patancheru, Hyderabad, Telangana</div>
+        <ul>
+          <li>Drive Price of Non-Conformance (PONC) monitoring and quality performance governance across all 8 Outside Processing Centers (OPCs), tracking non-conformance trends, coordinating corrective actions and supporting operational quality improvement.</li>
+          <li>Coordinate quality assurance across 2 adopted manufacturing units — Harsh Paints and Harsh Floor Coatings — including rack-sample and complaint investigations, RCA, CAPA review and batch disposition support.</li>
+          <li>Track production volumes, raw and packaging material availability, service performance and new-product quality requirements through SAP and routine reporting.</li>
+          <li>Developed 14 Manufacturing Excellence KPIs across 4 categories, defining calculations, data sources, owners, review frequency, targets and escalation triggers.</li>
+          <li>Improved damage-feedback compliance from 60% to 98% within 2 months across multiple OPC units by automating follow-ups using Excel VBA and Outlook.</li>
+          <li>Support Kaizen activities, employee guidance, KPI tracking and manufacturing process audit preparation across 2 adopted units.</li>
+        </ul>
+      </div>
+
       <div class="exp-card" data-stamp="validated"><span class="stamp validated">VALIDATED</span>
         <h3>Senior Officer – Process Validation</h3>
-        <div class="exp-meta">Jan 2026 – Present</div>
-        <div class="exp-company">Pontika Aerotech Ltd. · Ponta Sahib, HP</div>
-        <ul><li>Prepare/review Validation Protocols, HTP, Reports, Risk Assessments, SOPs.</li><li>Coordinate cross-functionally; PPQ studies; CPP/CQA analysis.</li><li>Cleaning Validation &amp; HTS support.</li></ul>
+        <div class="exp-meta">Jan 2026 – Apr 2026</div>
+        <div class="exp-company">Pontika Aerotech Ltd. · Ponta Sahib, Himachal Pradesh</div>
+        <ul>
+          <li>Prepare and review Validation Protocols, HTP, Reports, Risk Assessments, and SOPs for new product launches and commercial batches.</li>
+          <li>Coordinate cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure smooth validation execution.</li>
+          <li>Perform Process Performance Qualification (PPQ) studies and analyse critical process parameters (CPP) and critical quality attributes (CQA).</li>
+          <li>Support Cleaning Validation and Hold Time Studies (HTS) to ensure product safety and cross-contamination control.</li>
+        </ul>
       </div>
+
       <div class="exp-card" data-stamp="gmp"><span class="stamp gmp">GMP</span>
         <h3>QA Associate (Client: P&amp;G Gillette India Ltd.)</h3>
         <div class="exp-meta">Apr 2024 – Jan 2026</div>
-        <div class="exp-company">Ashkom Media India Pvt. Ltd. · Bhiwadi, RJ</div>
-        <ul><li>IQA/IPQA on RM, PM, FP; deviation/RCA/CAPA; GMP/GLP/ALCOA++.</li><li>Managed SOPs, NCRs, inspection readiness; ENOVIA/SAP/Veeva.</li><li>Power BI dashboard → 30% faster RM/PM resolution.</li></ul>
+        <div class="exp-company">Ashkom Media India Pvt. Ltd. · Bhiwadi, Rajasthan</div>
+        <ul>
+          <li>Performed Incoming Quality Assurance (IQA) and IPQA checks on raw materials, packaging materials and finished products.</li>
+          <li>Coordinated with vendors and contract manufacturers for quality documentation, investigations and audit readiness.</li>
+          <li>Led deviation investigations, conducted Root Cause Analysis (RCA), implemented CAPA and ensured adherence to GMP, GLP and ALCOA++ principles.</li>
+          <li>Used ENOVIA, SAP and Veeva for routine quality checks and supported system adoption through end-user training.</li>
+          <li>Developed a Power BI dashboard to track RM/PM issues, improving issue resolution time by 30%.</li>
+        </ul>
       </div>
+
       <div class="exp-card" data-stamp="released"><span class="stamp released">RELEASED</span>
         <h3>Associate</h3>
         <div class="exp-meta">Aug 2022 – Apr 2024</div>
-        <div class="exp-company">M/S Shree Krishna Enterprises · Bhiwadi, RJ</div>
-        <ul><li>Supervised inbound &amp; finished goods quality.</li><li>COA distribution; QA best practices; audit readiness.</li></ul>
+        <div class="exp-company">M/S Shree Krishna Enterprises · Bhiwadi, Rajasthan</div>
+        <ul>
+          <li>Supervised the quality of inbound supply and finished items to ensure adherence to quality standards.</li>
+          <li>Developed, managed, and distributed quality inspection reports of finished goods to clients, enhancing transparency and customer satisfaction.</li>
+          <li>Acquired fundamental QA knowledge and implemented best practices in daily operations, resulting in improved QA health checks and swift problem resolution.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -611,7 +533,7 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="container reveal">
-      <div class="doc-chrome"><span>DOC NO: <b>PRJ-008</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
+      <div class="doc-chrome"><span>DOC NO: <b>PRJ-008</b></span><span>REV: <b>03</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
       <h2 class="section-title">Highlights &amp; Projects</h2>
       <p class="section-subtitle">Filter and expand case notes.</p>
       <div class="proj-filters">
@@ -619,16 +541,47 @@
         <button data-filter="quality">Quality</button>
         <button data-filter="data">Data</button>
         <button data-filter="validation">Validation</button>
+        <button data-filter="manufacturing">Manufacturing</button>
       </div>
       <div class="projects-grid" id="projectsGrid">
-        <article class="project-card" data-cat="quality">
+        <article class="project-card" data-cat="manufacturing">
+          <div class="thumb">🏭</div>
+          <div class="project-body">
+            <h3>PONC Governance — 8 OPCs</h3>
+            <p>Quality performance governance across all 8 Outside Processing Centers; non-conformance trend tracking; corrective action coordination.</p>
+            <div class="tags"><span class="tag">PONC</span><span class="tag">Governance</span><span class="tag">SAP</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> Inconsistent quality across 8 OPCs. <b>Method:</b> PONC monitoring + KPI framework. <b>Evidence:</b> SAP reporting. <b>Result:</b> Operational quality improvement.</div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="manufacturing">
           <div class="thumb">📊</div>
           <div class="project-body">
-            <h3>National Monitoring Shave Test</h3>
-            <p>End-to-end consumer test panels; 600+ panellists; PII compliance; daily MIS.</p>
+            <h3>14 Manufacturing Excellence KPIs</h3>
+            <p>Developed 14 KPIs across 4 categories with calculations, data sources, owners, review frequency, targets and escalation triggers.</p>
+            <div class="tags"><span class="tag">KPIs</span><span class="tag">Manufacturing Excellence</span><span class="tag">Governance</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> No structured KPI framework. <b>Method:</b> 4-category KPI design. <b>Evidence:</b> Defined metrics + escalation. <b>Result:</b> Audit-ready governance.</div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="quality">
+          <div class="thumb">📈</div>
+          <div class="project-body">
+            <h3>Damage Compliance Automation</h3>
+            <p>Improved damage-feedback compliance from 60% to 98% in 2 months across OPCs using Excel VBA + Outlook automation.</p>
+            <div class="tags"><span class="tag">Excel VBA</span><span class="tag">Outlook</span><span class="tag">Automation</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> 60% compliance. <b>Method:</b> VBA + Outlook auto-follow-up. <b>Evidence:</b> Compliance tracking. <b>Result:</b> 98% in 2 months.</div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="quality">
+          <div class="thumb">🔬</div>
+          <div class="project-body">
+            <h3>National Product Beta Testing</h3>
+            <p>Managed end-to-end consumer test panel operations; 600+ panellists; PII compliance; daily MIS; 92%+ feedback.</p>
             <div class="tags"><span class="tag">Project Mgmt</span><span class="tag">Data Privacy</span><span class="tag">MIS</span></div>
             <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
-            <div class="case-notes"><b>Challenge:</b> India's first shave test. <b>Method:</b> Panel management + PII. <b>Evidence:</b> Daily MIS. <b>Result:</b> 92%+ feedback.</div>
+            <div class="case-notes"><b>Challenge:</b> India's first shave test. <b>Method:</b> Panel management + PII. <b>Evidence:</b> Daily MIS. <b>Result:</b> 92%+ feedback, ~100% delivery.</div>
           </div>
         </article>
         <article class="project-card" data-cat="data">
@@ -667,14 +620,16 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="container reveal">
-      <div class="doc-chrome"><span>DOC NO: <b>SKL-009</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <div class="doc-chrome"><span>DOC NO: <b>SKL-009</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
       <h2 class="section-title">Skills</h2>
       <p class="section-subtitle">Tools and capabilities.</p>
-      <div class="skills-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
-        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Quality Tools</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">RCA, 6W2H, 3M, GMP Audit, Enovia</p></div>
-        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Software &amp; Systems</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">SAP QM, Power BI, PowerApps, Forester, Excel, ERP, Ample Logic</p></div>
-        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Documentation</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">PV, CV, HTS, PPQ, SOP, COA, NCR, eAlerts, Audit Reports</p></div>
-        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Core Strengths</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Deviation Mgmt, CAPA, Process Validation, GMP/GLP/ALCOA++</p></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Quality Tools</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">7 QC Tools, RCA, GMP Audit Practices, Enovia, CTQ Analysis</p></div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Software &amp; Systems</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">SAP QM, Power BI, Microsoft PowerApps, Forester, Advanced Excel, ERP, Ample Logic, Excel VBA, Outlook Automation</p></div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Documentation</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">SOP, COA/GR Management, NCR, eAlerts, Audit &amp; Performance Reports, Validation Protocols, HTP, Risk Assessments</p></div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Core Strengths</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">PONC Governance, Deviation Management, CAPA, Process Validation, GMP/GLP/ALCOA++, Manufacturing Excellence, Kaizen</p></div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Cross-functional</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">R&amp;D, Warehouse, Engineering, Vendors, Planning &amp; Tech Teams, Production, Regulatory</p></div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Languages</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">English, Hindi</p></div>
       </div>
     </div>
   </section>
@@ -711,6 +666,7 @@
         <div class="node">│  └─ CAPA-012 (linked)</div>
         <div class="node">├─ Protocol: CV-001 (Cleaning Validation)</div>
         <div class="node">│  └─ Report: CV-R-001</div>
+        <div class="node">├─ KPI Framework: ME-001 (14 KPIs, 4 Categories)</div>
         <div class="node">└─ HTS-001 (Hold Time Study)</div>
       </div>
     </div>
@@ -725,6 +681,23 @@
       <div id="auditQuestions"></div>
       <button class="btn btn-primary" id="auditSubmit" style="margin-top:10px;">Submit Audit</button>
       <div class="audit-result" id="auditResult"></div>
+    </div>
+  </section>
+
+  <!-- PERSONAL INFO -->
+  <section id="personal">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>PI-016</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <h2 class="section-title">Personal Information</h2>
+      <p class="section-subtitle">Additional details.</p>
+      <div class="personal-info">
+        <div class="info-row"><span class="k">Father's Name</span><span class="v">Mr. Ashok Tyagi</span></div>
+        <div class="info-row"><span class="k">Date of Birth</span><span class="v">21 July 2003</span></div>
+        <div class="info-row"><span class="k">Present Address</span><span class="v">Patancheru, Hyderabad, Telangana</span></div>
+        <div class="info-row"><span class="k">Marital Status</span><span class="v">Unmarried</span></div>
+        <div class="info-row"><span class="k">Languages</span><span class="v">English &amp; Hindi</span></div>
+        <div class="info-row"><span class="k">Gender</span><span class="v">Male</span></div>
+      </div>
     </div>
   </section>
 
@@ -758,13 +731,13 @@
   <!-- CV PREVIEW -->
   <section id="cv">
     <div class="container reveal">
-      <div class="doc-chrome"><span>DOC NO: <b>CV-014</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
+      <div class="doc-chrome"><span>DOC NO: <b>CV-014</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
       <h2 class="section-title">CV Preview</h2>
       <p class="section-subtitle">Quick preview + copy.</p>
-      <div class="cv-preview" id="cvText">Himanshu Tyagi — Senior Officer, Process Validation
-Pontika Aerotech Ltd. | Ponta Sahib, HP
-QA Associate (P&G Gillette) | Bhiwadi, RJ
-Skills: GMP, CAPA, RCA, PPQ, CV, HTS, Power BI, SAP QM
+      <div class="cv-preview" id="cvText">Himanshu Tyagi — Quality Assurance Professional
+Asian Paints Limited | Patancheru, Hyderabad
+Executive – Quality Assurance | May 2026 – Present
+Skills: PONC Governance, RCA/CAPA, GMP, Process Validation, Power BI, SAP QM, Excel VBA
 Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       <button class="copy-btn" id="copyCv">Copy CV text</button>
       <button class="copy-btn" id="copyEmail" style="margin-left:8px;">Copy email</button>
@@ -788,7 +761,7 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/himanshutyagi713/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/tyagi-himanshu" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p style="color:var(--text-muted); font-size:0.85rem; margin-top:16px;">📧 tyagihimanshu713@gmail.com · 📞 +91 96800-91289</p>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-top:16px;">📧 tyagihimanshu713@gmail.com · 📞 +91 96800-91289 · 📍 Patancheru, Hyderabad, Telangana</p>
     </div>
   </section>
 
@@ -798,7 +771,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
 
   <button class="back-to-top" id="backToTop">↑</button>
 
-  <!-- Sysbar -->
   <div class="sysbar">
     <div class="sysbar-group">
       <span><span class="led green"></span>QMS ONLINE</span>
@@ -806,17 +778,15 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     </div>
     <div class="sysbar-group">
       <span class="sysbar-clock" id="sysClock">--:--:--</span>
-      <span>DOC-SET: v1.0</span>
+      <span>DOC-SET: v2.0</span>
     </div>
   </div>
 
   <script>
-    // ---------- Cover ----------
     document.getElementById('coverDate').textContent = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }).toUpperCase();
     document.getElementById('coverEnter').addEventListener('click', () => document.getElementById('cover').classList.add('hidden'));
     setTimeout(() => document.getElementById('cover').classList.add('hidden'), 4000);
 
-    // ---------- Theme ----------
     const themeToggle = document.getElementById('themeToggle');
     if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme','light'); themeToggle.textContent = '🌙'; }
     themeToggle.addEventListener('click', () => {
@@ -827,12 +797,10 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       themeToggle.textContent = t === 'light' ? '☀️' : '🌙';
     });
 
-    // ---------- Mobile menu ----------
     document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
     document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
 
-    // ---------- Typing ----------
-    const roles = ['GMP & Compliance','Process Validation','CAPA & RCA','Data-Driven Quality'];
+    const roles = ['PONC Governance','Process Validation','CAPA & RCA','Data-Driven Quality','Manufacturing Excellence'];
     let ri=0, ci=0, del=false; const typingEl = document.getElementById('typing');
     function type() {
       const c = roles[ri];
@@ -845,11 +813,9 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     }
     type();
 
-    // ---------- Reveal ----------
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // ---------- Metrics counters ----------
     const counters = document.querySelectorAll('.metric .n[data-target]');
     const cio = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -860,14 +826,12 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     }), { threshold: 0.4 });
     counters.forEach(c => cio.observe(c));
 
-    // ---------- Capability bars ----------
     const barIo = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       document.querySelectorAll('.cap-bar .fill').forEach(f => { f.style.width = f.dataset.w; });
     }), { threshold: 0.3 });
     document.querySelectorAll('.cap-bar').forEach(b => barIo.observe(b));
 
-    // ---------- Gauge ----------
     const gaugeIo = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       const arc = document.getElementById('gaugeArc');
@@ -879,7 +843,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     }), { threshold: 0.4 });
     document.querySelector('.gauge').parentElement && gaugeIo.observe(document.querySelector('.gauge'));
 
-    // ---------- Control chart ----------
     const cc = document.getElementById('controlChart');
     const ctx = cc.getContext('2d');
     function drawChart(mode) {
@@ -887,27 +850,20 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       const w = cc.clientWidth * dpr, h = cc.clientHeight * dpr;
       cc.width = w; cc.height = h;
       ctx.clearRect(0,0,w,h);
-      // grid
       ctx.strokeStyle = 'rgba(139,150,168,0.15)'; ctx.lineWidth = 1;
       for (let i=0;i<=4;i++){ const y = h/4*i; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
-      // data
-      const pts = mode === 'before'
-        ? [40,55,48,62,58,70,65,72,68,75,70,78]
-        : [40,42,38,35,32,30,28,26,25,24,22,20];
+      const pts = mode === 'before' ? [40,55,48,62,58,70,65,72,68,75,70,78] : [40,42,38,35,32,30,28,26,25,24,22,20];
       const ucl = mode === 'before' ? 80 : 45;
       const lcl = mode === 'before' ? 30 : 15;
-      // UCL/LCL lines
       ctx.setLineDash([6,4]);
       ctx.strokeStyle = 'rgba(248,81,73,0.6)'; ctx.beginPath();
       ctx.moveTo(0, h - (ucl/100)*h); ctx.lineTo(w, h - (ucl/100)*h); ctx.stroke();
       ctx.strokeStyle = 'rgba(63,185,80,0.6)'; ctx.beginPath();
       ctx.moveTo(0, h - (lcl/100)*h); ctx.lineTo(w, h - (lcl/100)*h); ctx.stroke();
       ctx.setLineDash([]);
-      // line
       ctx.strokeStyle = '#58a6ff'; ctx.lineWidth = 2; ctx.beginPath();
       pts.forEach((p,i) => { const x = (i/(pts.length-1))*w; const y = h - (p/100)*h; i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y); });
       ctx.stroke();
-      // dots
       pts.forEach((p,i) => { const x=(i/(pts.length-1))*w; const y=h-(p/100)*h; ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fillStyle='#58a6ff'; ctx.fill(); });
     }
     drawChart('after');
@@ -920,7 +876,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     });
     window.addEventListener('resize', () => drawChart(document.querySelector('.chart-toggle button.active').dataset.mode));
 
-    // ---------- CAPA reel auto-play ----------
     const stages = document.querySelectorAll('.capa-stage');
     let capaIdx = 0;
     function runCapa() {
@@ -932,7 +887,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     }
     runCapa();
 
-    // ---------- Experience stamps on scroll ----------
     const stampIo = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       const stamp = e.target.querySelector('.stamp');
@@ -940,14 +894,12 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     }), { threshold: 0.4 });
     document.querySelectorAll('.exp-card').forEach(c => stampIo.observe(c));
 
-    // ---------- ALCOA tooltips ----------
     const tooltip = document.getElementById('tooltip');
     document.querySelectorAll('.alcoa-cell').forEach(cell => {
       cell.addEventListener('mouseenter', e => { tooltip.textContent = cell.dataset.tip; tooltip.classList.add('show'); });
       cell.addEventListener('mousemove', e => { tooltip.style.left = (e.clientX+12)+'px'; tooltip.style.top = (e.clientY+12)+'px'; });
       cell.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
     });
-    // Glossary toggle
     document.querySelectorAll('.gloss-item').forEach(g => {
       g.addEventListener('click', () => {
         const def = g.querySelector('.def');
@@ -956,7 +908,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       });
     });
 
-    // ---------- Project filters ----------
     document.querySelectorAll('.proj-filters button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.proj-filters button').forEach(b => b.classList.remove('active'));
@@ -973,7 +924,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       btn.textContent = notes.classList.contains('open') ? 'Hide case notes ↑' : 'Show case notes →';
     };
 
-    // ---------- CV copy ----------
     document.getElementById('copyCv').addEventListener('click', function() {
       navigator.clipboard.writeText(document.getElementById('cvText').textContent);
       this.textContent = 'Copied!'; this.classList.add('copied');
@@ -985,7 +935,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       setTimeout(() => { this.textContent = 'Copy email'; this.classList.remove('copied'); }, 1500);
     });
 
-    // ---------- Contact form (mailto) ----------
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('cName').value;
@@ -995,7 +944,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       window.location.href = `mailto:tyagihimanshu713@gmail.com?subject=Portfolio%20Contact%20from%20${encodeURIComponent(name)}&body=${body}`;
     });
 
-    // ---------- Mock audit ----------
     const auditQs = [
       { q: 'Are deviations documented and risk-assessed at logging?', opts: ['Yes','Partial','No'], w: [2,1,0] },
       { q: 'Is RCA performed using a structured method (5-Why/fishbone)?', opts: ['Yes','Partial','No'], w: [2,1,0] },
@@ -1025,7 +973,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       r.classList.add('show');
     });
 
-    // ---------- Command palette ----------
     const cmd = document.getElementById('cmdPalette');
     const cmdInput = document.getElementById('cmdInput');
     const cmdList = document.getElementById('cmdList');
@@ -1060,10 +1007,8 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
     });
     cmd.addEventListener('click', e => { if (e.target === cmd) cmd.classList.remove('open'); });
 
-    // ---------- Audit mode toggle ----------
     document.getElementById('auditToggle').addEventListener('click', () => document.body.classList.toggle('audit-mode'));
 
-    // ---------- Easter egg: type "gmp" ----------
     let keyBuf = '';
     document.addEventListener('keydown', e => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
@@ -1076,7 +1021,6 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       }
     });
 
-    // ---------- HUD log ----------
     const hud = document.getElementById('hudLog');
     function hudLog(msg) {
       const line = document.createElement('div'); line.className = 'line new';
@@ -1086,23 +1030,18 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       setTimeout(() => line.classList.remove('new'), 1200);
     }
     hudLog('QMS console initialized');
-    setTimeout(() => hudLog('Document set loaded: 15 docs'), 800);
+    setTimeout(() => hudLog('Document set loaded: 16 docs'), 800);
     setTimeout(() => hudLog('CAPA reel: auto-play active'), 1600);
     setTimeout(() => hudLog('Audit mode: standby'), 2400);
 
-    // ---------- Sysbar clock ----------
-    setInterval(() => {
-      document.getElementById('sysClock').textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
-    }, 1000);
+    setInterval(() => { document.getElementById('sysClock').textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); }, 1000);
 
-    // ---------- Cursor trail ----------
     const trailContainer = document.getElementById('trailContainer');
     const trailDots = [];
     for (let i=0;i<12;i++){ const d=document.createElement('div'); d.className='trail-dot'; trailContainer.appendChild(d); trailDots.push({el:d, x:0, y:0}); }
     let tpos = {x:0,y:0};
     document.addEventListener('mousemove', e => { tpos.x=e.clientX; tpos.y=e.clientY; });
     (function animTrail(){
-      let prev = tpos;
       trailDots.forEach((d,i) => {
         d.x += ( (i===0?tpos.x:trailDots[i-1].x) - d.x) * 0.35;
         d.y += ( (i===0?tpos.y:trailDots[i-1].y) - d.y) * 0.35;
@@ -1113,10 +1052,9 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       requestAnimationFrame(animTrail);
     })();
 
-    // ---------- Data-term rain ----------
     const rain = document.getElementById('rainCanvas');
     const rctx = rain.getContext('2d');
-    const terms = ['GMP','CAPA','RCA','PPQ','IQ','OQ','PQ','CV','HTS','ALCOA','SOP','NCR','DEV','AUDIT','QA','QC'];
+    const terms = ['GMP','CAPA','RCA','PPQ','IQ','OQ','PQ','CV','HTS','ALCOA','SOP','NCR','DEV','AUDIT','QA','QC','PONC','KPI'];
     let drops = [];
     function resizeRain(){ rain.width = window.innerWidth; rain.height = window.innerHeight; }
     resizeRain(); window.addEventListener('resize', resizeRain);
@@ -1133,13 +1071,11 @@ Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
       requestAnimationFrame(rainLoop);
     })();
 
-    // ---------- Back to top ----------
     const btt = document.getElementById('backToTop');
     window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 500));
     btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // ---------- Intersection HUD logs ----------
-    const sectionNames = { about:'About', qcc:'QCC', capa:'CAPA', validation:'Validation', experience:'Experience', projects:'Projects', audit:'Mock Audit', contact:'Contact' };
+    const sectionNames = { about:'About', qcc:'QCC', capa:'CAPA', validation:'Validation', experience:'Experience', projects:'Projects', audit:'Mock Audit', contact:'Contact', personal:'Personal Info', training:'Training', doctree:'Doc Tree' };
     const seen = new Set();
     const sio = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
