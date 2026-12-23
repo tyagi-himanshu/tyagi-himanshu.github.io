@@ -4,1208 +4,1137 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Himanshu Tyagi — Quality & Validation Professional. GMP, CAPA, RCA, and data-driven quality systems.">
-  <title>Himanshu Tyagi — Portfolio</title>
-
+  <title>Himanshu Tyagi — QMS Console Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-hover: #1c2230;
-      --border: #30363d;
+      --bg: #06090f;
+      --surface: #0d1220;
+      --surface-2: #121a2e;
+      --border: #1e2a45;
       --text: #e6edf3;
-      --text-muted: #9da7b3;
+      --text-muted: #8b96a8;
       --accent: #58a6ff;
-      --accent-strong: #1f6feb;
-      --radius: 12px;
-      --max-width: 960px;
-      --shadow: 0 8px 24px rgba(0,0,0,0.2);
+      --accent-2: #7c5cff;
+      --gold: #d4a017;
+      --gold-soft: rgba(212,160,23,0.15);
+      --success: #3fb950;
+      --danger: #f85149;
+      --warn: #d29922;
+      --radius: 10px;
+      --max-width: 1080px;
+      --font-mono: "JetBrains Mono", monospace;
     }
-
     [data-theme="light"] {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-hover: #f3f4f6;
-      --border: #d0d7de;
-      --text: #24292f;
-      --text-muted: #57606a;
-      --accent: #0969da;
-      --accent-strong: #0550ae;
-      --shadow: 0 8px 24px rgba(140,149,159,0.2);
+      --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f0f3f8; --border: #d0d7de;
+      --text: #1f2328; --text-muted: #57606a; --accent: #0969da; --accent-2: #6f42c1;
+      --gold: #9a6700; --gold-soft: rgba(154,103,0,0.12); --success: #1a7f37;
+      --danger: #cf222e; --warn: #9a6700;
     }
-
-    * { box-sizing: border-box; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background 0.2s ease, color 0.2s ease;
+      margin: 0; font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      transition: background 0.3s, color 0.3s; overflow-x: hidden;
     }
-
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); }
 
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
+    /* ============ PROTOCOL COVER (full page before hero) ============ */
+    #cover {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; text-align: center; padding: 40px;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
     }
-
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #58a6ff, #3fb950);
-      z-index: 200;
+    #cover.hidden { opacity: 0; transform: translateY(-20px); visibility: hidden; pointer-events: none; }
+    .cover-stamp {
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.25em;
+      color: var(--gold); border: 2px solid var(--gold); padding: 6px 14px;
+      text-transform: uppercase; animation: stampIn 0.6s 0.2s both;
     }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-      background: rgba(13, 17, 23, 0.85);
-      border-bottom: 1px solid var(--border);
+    @keyframes stampIn { from { opacity: 0; transform: scale(1.4) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+    .cover-title { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+    .cover-meta { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); line-height: 1.9; }
+    .cover-meta b { color: var(--text); }
+    .cover-enter {
+      margin-top: 20px; padding: 12px 28px; border: 1px solid var(--accent); background: transparent;
+      color: var(--accent); border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem;
+      cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     }
+    .cover-enter:hover { background: var(--accent); color: #fff; box-shadow: 0 0 20px var(--accent); }
 
-    [data-theme="light"] header {
-      background: rgba(246, 248, 250, 0.92);
+    /* ============ SYSBAR ============ */
+    .sysbar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+      height: 34px; background: rgba(6,9,15,0.9); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
     }
+    [data-theme="light"] .sysbar { background: rgba(244,246,250,0.9); }
+    .sysbar .led { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+    .led.green { background: var(--success); box-shadow: 0 0 6px var(--success); }
+    .led.amber { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+    .sysbar-group { display: flex; align-items: center; gap: 18px; }
+    .sysbar-clock { color: var(--accent); font-weight: 600; }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 16px;
+    /* ============ DOCUMENT CHROME ============ */
+    .doc-chrome {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+      border: 1px dashed var(--border); border-radius: 6px; padding: 8px 12px;
+      margin-bottom: 24px; background: var(--surface);
     }
+    .doc-chrome span b { color: var(--text); }
+    .doc-chrome .status { color: var(--success); font-weight: 600; }
 
-    .logo {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
+    /* ============ HEADER ============ */
+    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); background: rgba(6,9,15,0.8); border-bottom: 1px solid var(--border); }
+    [data-theme="light"] header { background: rgba(244,246,250,0.85); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .logo { font-weight: 800; font-size: 1.1rem; color: var(--text); }
     .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 6px; width: 34px; height: 34px; cursor: pointer; font-size: 0.9rem; transition: border-color 0.2s, box-shadow 0.2s; }
+    .icon-btn:hover { border-color: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .menu-btn { display: none; }
+    @media (max-width: 780px) { .menu-btn { display: inline-block; } .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-direction: column; padding: 16px 24px; gap: 12px; } .nav-links.open { display: flex; } }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    /* ============ CURSOR TRAIL ============ */
+    .trail-dot { position: fixed; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 9998; transition: opacity 0.4s; box-shadow: 0 0 8px var(--accent); }
+    @media (max-width: 780px) { .trail-dot { display: none; } }
 
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+    /* ============ DATA-TERM RAIN ============ */
+    #rainCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; }
 
-    .nav-links a {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .theme-toggle,
-    .menu-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .theme-toggle {
-      width: 36px;
-      height: 36px;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .menu-btn {
-      display: none;
-      padding: 6px 10px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 110px 0 90px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(88, 166, 255, 0.18), transparent 70%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .avatar {
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 28px;
-      border-radius: 50%;
-      border: 3px solid var(--accent);
+    /* ============ HERO ============ */
+    .hero { padding: 90px 0 70px; text-align: center; position: relative; z-index: 2; }
+    .portrait-wrap {
+      width: 150px; height: 150px; margin: 0 auto 24px; border-radius: 50%;
+      border: 2px solid var(--accent); position: relative; overflow: hidden;
       background: linear-gradient(135deg, #1f6feb, #58a6ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 800; color: #fff;
+      box-shadow: 0 0 40px rgba(88,166,255,0.3);
     }
-
-    .avatar:hover { transform: scale(1.04); }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
+    .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: scan 3s ease-in-out infinite;
+      top: 0;
     }
-
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 5vw, 3rem);
-      letter-spacing: -0.02em;
-    }
-
+    @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; font-weight: 800; }
     .hero h1 span { color: var(--accent); }
-
-    .hero .subtitle {
-      margin: 0 auto 8px;
-      max-width: 700px;
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      min-height: 1.6em;
-    }
-
-    .hero .location {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-
-    .typing {
-      color: var(--accent);
-      font-weight: 500;
-      border-right: 2px solid var(--accent);
-      padding-right: 2px;
-    }
-
-    .hero .cta {
-      margin-top: 32px;
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn:hover { transform: translateY(-1px); text-decoration: none; }
-
-    .btn-primary {
-      background: var(--accent-strong);
-      color: #fff;
-    }
-
-    .btn-primary:hover { background: #388bfd; }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
+    .hero .subtitle { color: var(--text-muted); font-size: 1.05rem; min-height: 1.6em; }
+    .typing { color: var(--accent); font-weight: 600; border-right: 2px solid var(--accent); padding-right: 2px; }
+    .hero .location { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
+    .hero .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1px solid transparent; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary { background: var(--accent-strong); color: #fff; }
+    .btn-primary:hover { background: #388bfd; box-shadow: 0 4px 16px rgba(31,111,235,0.4); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
     .btn-ghost:hover { border-color: var(--accent); }
+    .role-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .role-tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); background: var(--surface); }
 
-    /* Sections */
-    section {
-      padding: 80px 0;
-      border-top: 1px solid var(--border);
-      scroll-margin-top: 80px;
+    /* ============ SECTIONS ============ */
+    section { padding: 80px 0; border-top: 1px solid var(--border); scroll-margin-top: 70px; position: relative; z-index: 2; }
+    .section-title { font-size: 1.7rem; margin: 0 0 6px; letter-spacing: -0.01em; font-weight: 700; }
+    .section-subtitle { color: var(--text-muted); margin: 0 0 32px; font-size: 0.95rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============ QUALITY COMMAND CENTER ============ */
+    .qcc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 780px) { .qcc { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .panel h3 { font-size: 0.95rem; margin-bottom: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono); }
+    .gauge-wrap { display: flex; align-items: center; gap: 20px; }
+    .gauge { width: 120px; height: 120px; position: relative; }
+    .gauge svg { transform: rotate(-90deg); }
+    .gauge .val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+    .led-row { display: flex; flex-direction: column; gap: 10px; }
+    .led-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+    .led-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .led-dot.on { background: var(--success); box-shadow: 0 0 8px var(--success); animation: blink 1.6s infinite; }
+    .led-dot.off { background: var(--border); }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .cap-bar { margin-bottom: 10px; }
+    .cap-bar .label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; color: var(--text-muted); }
+    .cap-bar .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+    .cap-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; transition: width 1.2s ease; }
+    /* control chart */
+    .chart-wrap { position: relative; }
+    .chart-canvas { width: 100%; height: 180px; display: block; }
+    .chart-toggle { margin-top: 10px; display: flex; gap: 8px; }
+    .chart-toggle button { font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); border-radius: 4px; cursor: pointer; }
+    .chart-toggle button.active { border-color: var(--accent); color: var(--accent); }
+    .chart-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; font-style: italic; }
+
+    /* ============ CAPA LIFECYCLE ============ */
+    .capa-reel { display: flex; gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .capa-stage {
+      flex: 1; padding: 18px 14px; border-right: 1px solid var(--border); position: relative;
+      opacity: 0.35; transition: opacity 0.5s, background 0.5s;
     }
+    .capa-stage:last-child { border-right: none; }
+    .capa-stage.active { opacity: 1; background: var(--surface-2); }
+    .capa-stage .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 6px; }
+    .capa-stage h4 { font-size: 0.9rem; margin-bottom: 6px; }
+    .capa-stage p { font-size: 0.78rem; color: var(--text-muted); }
+    .capa-progress { height: 3px; background: var(--border); margin-top: 14px; border-radius: 2px; overflow: hidden; }
+    .capa-progress span { display: block; height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
+    @media (max-width: 780px) { .capa-reel { flex-direction: column; } .capa-stage { border-right: none; border-bottom: 1px solid var(--border); } }
 
-    .section-title {
-      font-size: 1.75rem;
-      margin: 0 0 8px;
-      letter-spacing: -0.01em;
+    /* ============ VALIDATION STACK ============ */
+    .val-stack { display: flex; gap: 10px; flex-wrap: wrap; }
+    .val-node {
+      flex: 1; min-width: 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px 10px; text-align: center; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
     }
+    .val-node:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .val-node .abbr { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+    .val-node .full { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+    .val-node::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .val-node:hover::after { transform: scaleX(1); }
 
-    .section-subtitle {
-      color: var(--text-muted);
-      margin: 0 0 40px;
+    /* ============ ALCOA++ GRID ============ */
+    .alcoa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .alcoa-cell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center;
+      cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
+    .alcoa-cell:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-2); }
+    .alcoa-cell .letter { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .alcoa-cell .word { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* About / Stats */
-    .about p {
-      color: var(--text-muted);
-      margin-top: 0;
+    /* ============ GLOSSARY ============ */
+    .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .gloss-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px; cursor: pointer; transition: border-color 0.2s; }
+    .gloss-item:hover { border-color: var(--accent); }
+    .gloss-item .term { font-weight: 600; color: var(--accent); margin-bottom: 4px; font-size: 0.9rem; }
+    .gloss-item .def { font-size: 0.8rem; color: var(--text-muted); }
+    .gloss-item .def.hidden { display: none; }
+
+    /* ============ EXPERIENCE STAMPS ============ */
+    .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; position: relative; overflow: hidden; margin-bottom: 16px; transition: border-color 0.2s; }
+    .exp-card:hover { border-color: var(--accent); }
+    .stamp {
+      position: absolute; top: 14px; right: 14px; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      padding: 3px 8px; border: 2px solid; border-radius: 4px; letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0; transform: rotate(12deg) scale(1.4); transition: opacity 0.4s, transform 0.4s;
     }
+    .stamp.show { opacity: 0.85; transform: rotate(12deg) scale(1); }
+    .stamp.validated { color: var(--success); border-color: var(--success); }
+    .stamp.gmp { color: var(--accent); border-color: var(--accent); }
+    .stamp.released { color: var(--gold); border-color: var(--gold); }
+    .exp-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .exp-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; }
+    .exp-company { color: var(--accent); font-weight: 600; margin-bottom: 10px; font-size: 0.92rem; }
+    .exp-card ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; }
+    .exp-card li { margin-bottom: 5px; }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
+    /* ============ PROJECTS ============ */
+    .proj-filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .proj-filters button { font-family: var(--font-mono); font-size: 0.72rem; padding: 5px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 4px; cursor: pointer; }
+    .proj-filters button.active { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.25s, border-color 0.25s; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project-card .thumb { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; }
+    .project-card:nth-child(1) .thumb { background: linear-gradient(135deg, #1f6feb, #58a6ff); }
+    .project-card:nth-child(2) .thumb { background: linear-gradient(135deg, #238636, #3fb950); }
+    .project-card:nth-child(3) .thumb { background: linear-gradient(135deg, #8957e5, #bc8cff); }
+    .project-card:nth-child(4) .thumb { background: linear-gradient(135deg, #b08800, #d29922); }
+    .project-body { padding: 16px; }
+    .project-body h3 { margin: 0 0 6px; font-size: 1rem; }
+    .project-body p { margin: 0 0 10px; font-size: 0.88rem; color: var(--text-muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); background: rgba(88,166,255,0.12); border-radius: 999px; padding: 3px 8px; }
+    .case-toggle { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); cursor: pointer; background: none; border: none; padding: 0; }
+    .case-notes { display: none; margin-top: 10px; padding: 10px; background: var(--surface-2); border-radius: 6px; font-size: 0.8rem; color: var(--text-muted); }
+    .case-notes.open { display: block; }
+    .case-notes b { color: var(--text); }
+
+    /* ============ CV PREVIEW + COPY ============ */
+    .cv-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); max-height: 200px; overflow: auto; margin-bottom: 12px; white-space: pre-wrap; }
+    .copy-btn { font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 4px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+    .copy-btn:hover { border-color: var(--accent); }
+    .copy-btn.copied { border-color: var(--success); color: var(--success); }
+
+    /* ============ CONTACT FORM (mailto) ============ */
+    .contact-form { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin: 0 auto; }
+    .contact-form input, .contact-form textarea {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.9rem; transition: border-color 0.2s;
     }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+    .contact-form textarea { min-height: 100px; resize: vertical; }
+    .contact-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
+    /* ============ COMMAND PALETTE ============ */
+    #cmdPalette {
+      position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,0.6);
+      display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
     }
+    #cmdPalette.open { display: flex; }
+    .cmd-box { width: 90%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .cmd-input { width: 100%; padding: 14px 16px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 1rem; font-family: inherit; }
+    .cmd-input:focus { outline: none; }
+    .cmd-list { max-height: 320px; overflow: auto; }
+    .cmd-item { padding: 10px 16px; cursor: pointer; display: flex; justify-content: space-between; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+    .cmd-item:hover, .cmd-item.active { background: var(--surface-2); }
+    .cmd-item kbd { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
 
-    .stat-card .num {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: block;
+    /* ============ AUDIT MODE (gold overlay) ============ */
+    body.audit-mode::before {
+      content: "CONTROLLED COPY — FOR REVIEW"; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-25deg);
+      font-family: var(--font-mono); font-size: clamp(2rem, 6vw, 4rem); font-weight: 800;
+      color: var(--gold); opacity: 0.08; pointer-events: none; z-index: 9999; white-space: nowrap;
     }
+    body.audit-mode { outline: 3px solid var(--gold); }
+    .audit-banner { display: none; position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 200; background: var(--gold); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 4px 14px; border-radius: 4px; letter-spacing: 0.1em; }
+    body.audit-mode .audit-banner { display: block; }
 
-    .stat-card .label {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    /* ============ MOCK AUDIT ============ */
+    .audit-q { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; }
+    .audit-q p { margin-bottom: 8px; font-size: 0.9rem; }
+    .audit-q label { display: block; font-size: 0.85rem; color: var(--text-muted); margin: 4px 0; cursor: pointer; }
+    .audit-result { margin-top: 14px; padding: 14px; background: var(--surface-2); border-radius: 8px; font-family: var(--font-mono); font-size: 0.85rem; display: none; }
+    .audit-result.show { display: block; }
 
-    /* Experience */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* ============ TRAINING MATRIX ============ */
+    .training-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .training-table th, .training-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .training-table th { background: var(--surface-2); font-family: var(--font-mono); font-size: 0.75rem; }
+    .training-table .expired { color: var(--danger); font-weight: 600; }
+    .training-table .ok { color: var(--success); }
 
-    .timeline-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
+    /* ============ DOCUMENT TREE ============ */
+    .doc-tree { font-family: var(--font-mono); font-size: 0.85rem; }
+    .doc-tree .node { padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+    .doc-tree .node::before { content: "├─"; color: var(--text-muted); }
+    .doc-tree .node.root::before { content: "●"; color: var(--accent); }
 
-    .timeline-item:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+    /* ============ METRICS WALL ============ */
+    .metrics-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+    .metric .n { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+    .metric .l { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
+    /* ============ HUD LOG ============ */
+    .hud-log { position: fixed; right: 12px; top: 70px; width: 260px; max-height: 180px; z-index: 50; background: rgba(6,9,15,0.85); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); overflow: hidden; backdrop-filter: blur(6px); }
+    [data-theme="light"] .hud-log { background: rgba(244,246,250,0.9); }
+    .hud-log .line { margin-bottom: 2px; }
+    .hud-log .line.new { color: var(--accent); }
+    @media (max-width: 900px) { .hud-log { display: none; } }
 
-    .timeline-header h3 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
+    /* ============ ALCOA TOOLTIP ============ */
+    .tooltip { position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.8rem; color: var(--text); max-width: 260px; z-index: 200; pointer-events: none; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .tooltip.show { display: block; }
 
-    .timeline-meta {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .timeline-company {
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 10px;
-      font-size: 0.95rem;
-    }
-
-    .timeline-item ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--text-muted);
-    }
-
-    .timeline-item li {
-      margin-bottom: 6px;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-
-    .skill-card h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-    }
-
-    .skill-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .project-card .thumb {
-      height: 130px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      background: linear-gradient(135deg, #1f6feb, #58a6ff);
-    }
-
-    .project-card:nth-child(2) .thumb {
-      background: linear-gradient(135deg, #238636, #3fb950);
-    }
-
-    .project-card:nth-child(3) .thumb {
-      background: linear-gradient(135deg, #8957e5, #bc8cff);
-    }
-
-    .project-card:nth-child(4) .thumb {
-      background: linear-gradient(135deg, #b08800, #d29922);
-    }
-
-    .project-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .project-body h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .project-body p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      flex: 1;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--accent);
-      background: rgba(88, 166, 255, 0.12);
-      border-radius: 999px;
-      padding: 4px 10px;
-    }
-
-    /* Education / Certifications */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .info-card h3 {
-      margin: 0 0 14px;
-      font-size: 1.1rem;
-    }
-
-    .info-card p {
-      margin: 0 0 10px;
-      color: var(--text-muted);
-    }
-
-    .cert-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .cert-list li {
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .cert-list li:last-child {
-      border-bottom: none;
-    }
-
-    /* Fun Zone */
-    .fun-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .fun-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .fun-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .fun-card .icon {
-      font-size: 2rem;
-      margin-bottom: 8px;
-    }
-
-    .fun-card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-
-    .fun-card p {
-      margin: 0 0 12px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Contact / Footer */
-    .contact {
-      text-align: center;
-    }
-
-    .contact p {
-      color: var(--text-muted);
-      margin: 0 0 24px;
-    }
-
-    .contact-details {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      font-size: 0.95rem;
-    }
-
-    .contact-details span {
-      display: inline-block;
-      margin: 4px 10px;
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      z-index: 50;
-    }
-
-    .back-to-top.show {
-      display: inline-flex;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Confetti */
-    .confetti {
-      position: fixed;
-      top: -10px;
-      width: 10px;
-      height: 14px;
-      opacity: 0.9;
-      z-index: 999;
-      pointer-events: none;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0.9;
-      }
-    }
-
-    /* Responsive */
-    @media (max-width: 760px) {
-      .menu-btn {
-        display: inline-block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--bg);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        padding: 16px 24px;
-        gap: 12px;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hero {
-        padding: 80px 0 64px;
-      }
-
-      section {
-        padding: 64px 0;
-      }
-
-      .timeline-header {
-        flex-direction: column;
-      }
-    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0 50px; text-align: center; color: var(--text-muted); font-size: 0.85rem; position: relative; z-index: 2; }
+    .back-to-top { position: fixed; right: 20px; bottom: 50px; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 50; }
+    .back-to-top.show { display: inline-flex; }
   </style>
 </head>
 <body>
 
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Protocol Cover -->
+  <div id="cover">
+    <div class="cover-stamp">Controlled Copy</div>
+    <h1 class="cover-title">Himanshu Tyagi</h1>
+    <div class="cover-meta">
+      <div>DOC NO: <b>PORTFOLIO-001</b></div>
+      <div>REV: <b>01</b> &nbsp;|&nbsp; PAGE: <b>1 OF 1</b></div>
+      <div>STATUS: <b>APPROVED FOR DISTRIBUTION</b></div>
+      <div>REVIEWED BY: <b>Quality &amp; Validation</b></div>
+      <div>EFFECTIVE DATE: <b id="coverDate"></b></div>
+    </div>
+    <button class="cover-enter" id="coverEnter">Enter Console →</button>
+  </div>
+
+  <!-- Rain canvas -->
+  <canvas id="rainCanvas"></canvas>
+
+  <!-- Cursor trail -->
+  <div id="trailContainer"></div>
+
+  <!-- HUD log -->
+  <div class="hud-log" id="hudLog"></div>
+
+  <!-- Audit banner -->
+  <div class="audit-banner">AUDIT MODE ACTIVE — CONTROLLED COPY</div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Command palette -->
+  <div id="cmdPalette">
+    <div class="cmd-box">
+      <input class="cmd-input" id="cmdInput" placeholder="Type a command or search…" />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
 
   <header>
     <div class="container nav">
       <a href="#" class="logo">Himanshu<span>Tyagi</span></a>
-
       <div class="nav-right">
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
-
+        <button class="menu-btn icon-btn" id="menuBtn">☰</button>
         <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
+          <li><a href="#qcc">QCC</a></li>
+          <li><a href="#capa">CAPA</a></li>
+          <li><a href="#validation">Validation</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#fun-zone">Fun Zone</a></li>
+          <li><a href="#audit">Mock Audit</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">☀️</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme">☀️</button>
+        <button class="icon-btn" id="auditToggle" title="Audit Mode">⚖️</button>
       </div>
     </div>
   </header>
 
+  <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="avatar" id="avatar" title="Click me!">
-        <!-- To use a photo, replace "HT" with:
-             <img src="images/profile.jpg" alt="Himanshu Tyagi">
-        -->
-        HT
+      <div class="doc-chrome">
+        <span>DOC NO: <b>HERO-001</b></span>
+        <span>REV: <b>03</b></span>
+        <span>STATUS: <b class="status">APPROVED</b></span>
       </div>
-
+      <div class="portrait-wrap" id="portrait">
+        HT
+        <div class="scan-line"></div>
+      </div>
       <h1>Hi, I'm <span>Himanshu Tyagi</span></h1>
-      <p class="subtitle">
-        Quality & Validation Professional <span class="typing" id="typing"></span>
-      </p>
-      <p class="location">Ponta Sahib, Himachal Pradesh, India</p>
-
-      <div class="cta">
+      <p class="subtitle">Quality &amp; Validation Professional <span class="typing" id="typing"></span></p>
+      <p class="location">📍 Ponta Sahib, Himachal Pradesh, India</p>
+      <div class="role-tags">
+        <span class="role-tag">Process Validation</span>
+        <span class="role-tag">QA / GMP</span>
+        <span class="role-tag">CSV-adjacent</span>
+      </div>
+      <div class="hero .cta" style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
         <a class="btn btn-primary" href="resume.pdf" download>Download Resume</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
-        <a class="btn btn-ghost" href="#fun-zone">Fun Zone 🎮</a>
       </div>
     </div>
   </section>
 
+  <!-- ABOUT -->
   <section id="about">
-    <div class="container about reveal">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>ABOUT-002</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
       <h2 class="section-title">About me</h2>
       <p class="section-subtitle">Quality-driven. Audit-ready. Data-informed.</p>
+      <p style="color:var(--text-muted); max-width:760px;">I’m a Quality &amp; Validation professional with hands-on experience in Incoming and Finished Goods Quality Assurance, currently working as a <strong>Senior Officer – Process Validation</strong> in regulated manufacturing. I specialize in deviation management, root cause analysis, CAPA, and GMP compliance.</p>
+      <p style="color:var(--text-muted); max-width:760px; margin-top:10px;">I enjoy working cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure process robustness, audit readiness, and continuous improvement—using a data-driven approach to strengthen quality systems.</p>
+      <div class="metrics-wall" style="margin-top:28px;">
+        <div class="metric"><div class="n" data-target="3">0</div><div class="l">Years Experience</div></div>
+        <div class="metric"><div class="n" data-target="30">0</div><div class="l">% Faster Resolution</div></div>
+        <div class="metric"><div class="n" data-target="600">0</div><div class="l">Panellists Managed</div></div>
+        <div class="metric"><div class="n" data-target="92">0</div><div class="l">% Feedback Achieved</div></div>
+        <div class="metric"><div class="n" data-target="5">0</div><div class="l">Validations Supported</div></div>
+        <div class="metric"><div class="n" data-target="1">0</div><div class="l">BI Dashboard Built</div></div>
+      </div>
+    </div>
+  </section>
 
-      <p>
-        I’m a Quality & Validation professional with hands-on experience in Incoming and Finished Goods
-        Quality Assurance, currently working as a <strong>Senior Officer – Process Validation</strong> in
-        regulated manufacturing. I specialize in deviation management, root cause analysis, CAPA, and GMP compliance.
-      </p>
-
-      <p>
-        I enjoy working cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure
-        process robustness, audit readiness, and continuous improvement—using a data-driven approach to
-        strengthen quality systems.
-      </p>
-
-      <div class="stats">
-        <div class="stat-card">
-          <span class="num" data-target="3">0</span>
-          <span class="label">Years of Experience</span>
+  <!-- QUALITY COMMAND CENTER -->
+  <section id="qcc">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>QCC-003</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">LIVE</b></span></div>
+      <h2 class="section-title">Quality Command Center</h2>
+      <p class="section-subtitle">Audit-readiness snapshot — illustrative.</p>
+      <div class="qcc">
+        <div class="panel">
+          <h3>Audit-Readiness Gauge</h3>
+          <div class="gauge-wrap">
+            <div class="gauge">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="var(--border)" stroke-width="10" fill="none"/>
+                <circle id="gaugeArc" cx="60" cy="60" r="52" stroke="var(--accent)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/>
+              </svg>
+              <div class="val" id="gaugeVal">0%</div>
+            </div>
+            <div class="led-row">
+              <div class="led-item"><span class="led-dot on"></span>Document Control</div>
+              <div class="led-item"><span class="led-dot on"></span>CAPA Closure</div>
+              <div class="led-item"><span class="led-dot on"></span>Training Matrix</div>
+              <div class="led-item"><span class="led-dot off" id="led4"></span>Open Deviations</div>
+            </div>
+          </div>
         </div>
-        <div class="stat-card">
-          <span class="num" data-target="30">0</span>
-          <span class="label">% Faster Issue Resolution</span>
+        <div class="panel">
+          <h3>Capability Bars</h3>
+          <div class="cap-bar"><div class="label"><span>GMP Compliance</span><span>95%</span></div><div class="track"><div class="fill" style="width:0%" data-w="95%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>Validation (IQ/OQ/PQ)</span><span>90%</span></div><div class="track"><div class="fill" style="width:0%" data-w="90%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>RCA / CAPA</span><span>92%</span></div><div class="track"><div class="fill" style="width:0%" data-w="92%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>Data &amp; Power BI</span><span>88%</span></div><div class="track"><div class="fill" style="width:0%" data-w="88%"></div></div></div>
+          <div class="cap-bar"><div class="label"><span>Cross-functional</span><span>96%</span></div><div class="track"><div class="fill" style="width:0%" data-w="96%"></div></div></div>
         </div>
-        <div class="stat-card">
-          <span class="num" data-target="600">0</span>
-          <span class="label">+ Panellists Managed</span>
-        </div>
-        <div class="stat-card">
-          <span class="num" data-target="92">0</span>
-          <span class="label">%+ Feedback Achieved</span>
+        <div class="panel" style="grid-column: 1 / -1;">
+          <h3>Control Chart — Issue Resolution (Illustrative)</h3>
+          <div class="chart-wrap">
+            <canvas id="controlChart" class="chart-canvas"></canvas>
+          </div>
+          <div class="chart-toggle">
+            <button class="active" data-mode="after">After Power BI</button>
+            <button data-mode="before">Before</button>
+          </div>
+          <div class="chart-note">Illustrative trend for the Power BI dashboard story. Toggle to compare before/after.</div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- CAPA LIFECYCLE -->
+  <section id="capa">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>CAPA-004</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">AUTO-PLAY</b></span></div>
+      <h2 class="section-title">CAPA Lifecycle</h2>
+      <p class="section-subtitle">Auto-plays Deviation → Investigation → RCA → Action → Effectiveness, using the real 30% RM/PM resolution story.</p>
+      <div class="capa-reel" id="capaReel">
+        <div class="capa-stage" data-stage="0"><div class="num">01 / DEVIATION</div><h4>Deviation Logged</h4><p>RM/PM issue detected on line; deviation raised and risk-assessed.</p><div class="capa-progress"><span></span></div></div>
+        <div class="capa-stage" data-stage="1"><div class="num">02 / INVESTIGATION</div><h4>Investigation</h4><p>Cross-functional (QA/QC/Prod/Eng) data gathered; ENOVIA/SAP records pulled.</p><div class="capa-progress"><span></span></div></div>
+        <div class="capa-stage" data-stage="2"><div class="num">03 / RCA</div><h4>Root Cause Analysis</h4><p>6W2H + fishbone; confirmed cause: material handling gap.</p><div class="capa-progress"><span></span></div></div>
+        <div class="capa-stage" data-stage="3"><div class="num">04 / ACTION</div><h4>CAPA Implemented</h4><p>Corrective + preventive actions; SOP update; training end-users.</p><div class="capa-progress"><span></span></div></div>
+        <div class="capa-stage" data-stage="4"><div class="num">05 / EFFECTIVENESS</div><h4>Effectiveness Check</h4><p>Power BI dashboard tracks RM/PM issues — resolution time down 30%.</p><div class="capa-progress"><span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION STACK -->
+  <section id="validation">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>VAL-005</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">VALIDATED</b></span></div>
+      <h2 class="section-title">Validation Stack</h2>
+      <p class="section-subtitle">IQ → OQ → PQ → PPQ → CV → HTS</p>
+      <div class="val-stack">
+        <div class="val-node"><div class="abbr">IQ</div><div class="full">Installation Qualification</div></div>
+        <div class="val-node"><div class="abbr">OQ</div><div class="full">Operational Qualification</div></div>
+        <div class="val-node"><div class="abbr">PQ</div><div class="full">Performance Qualification</div></div>
+        <div class="val-node"><div class="abbr">PPQ</div><div class="full">Process Performance Qualification</div></div>
+        <div class="val-node"><div class="abbr">CV</div><div class="full">Cleaning Validation</div></div>
+        <div class="val-node"><div class="abbr">HTS</div><div class="full">Hold Time Studies</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALCOA++ & GLOSSARY -->
+  <section id="alcoa">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>ALCOA-006</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <h2 class="section-title">ALCOA++ &amp; Quality Glossary</h2>
+      <p class="section-subtitle">Click a letter or term for details.</p>
+      <div class="alcoa-grid" id="alcoaGrid">
+        <div class="alcoa-cell" data-tip="Attributable — who did it, when"><div class="letter">A</div><div class="word">Attributable</div></div>
+        <div class="alcoa-cell" data-tip="Legible — readable and permanent"><div class="letter">L</div><div class="word">Legible</div></div>
+        <div class="alcoa-cell" data-tip="Contemporaneous — recorded at time of activity"><div class="letter">C</div><div class="word">Contemporaneous</div></div>
+        <div class="alcoa-cell" data-tip="Original — first capture, not a copy"><div class="letter">O</div><div class="word">Original</div></div>
+        <div class="alcoa-cell" data-tip="Accurate — correct and truthful"><div class="letter">A</div><div class="word">Accurate</div></div>
+        <div class="alcoa-cell" data-tip="+ Complete, Consistent, Enduring, Available"><div class="letter">++</div><div class="word">Complete…</div></div>
+      </div>
+      <h3 style="margin:24px 0 12px; font-size:1rem;">Glossary</h3>
+      <div class="glossary" id="glossary">
+        <div class="gloss-item" data-def="Corrective and Preventive Action — removes root cause of deviations and potential problems."><div class="term">CAPA</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Deviation — departure from approved procedure or specification."><div class="term">Deviation</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Root Cause Analysis — method to find underlying cause (5-Why, fishbone)."><div class="term">RCA</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Process Performance Qualification — commercial-scale validation runs."><div class="term">PPQ</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Non-Conformance Report — documents a failure to meet requirements."><div class="term">NCR</div><div class="def hidden">…</div></div>
+        <div class="gloss-item" data-def="Standard Operating Procedure — controlled document."><div class="term">SOP</div><div class="def hidden">…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE (stamps) -->
   <section id="experience">
     <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>EXP-007</b></span><span>REV: <b>03</b></span><span>STATUS: <b class="status">VALIDATED</b></span></div>
       <h2 class="section-title">Experience</h2>
-      <p class="section-subtitle">Where I've contributed</p>
-
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-header">
-            <h3>Senior Officer – Process Validation</h3>
-            <span class="timeline-meta">Jan 2026 – Present</span>
-          </div>
-          <div class="timeline-company">Pontika Aerotech Ltd. · Ponta Sahib, Himachal Pradesh</div>
-          <ul>
-            <li>Prepare and review Validation Protocols, HTP, Reports, Risk Assessments, and SOPs for new product launches and commercial batches.</li>
-            <li>Coordinate cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure smooth validation execution.</li>
-            <li>Perform Process Performance Qualification (PPQ) studies and analyze Critical Process Parameters (CPP) and Critical Quality Attributes (CQA).</li>
-            <li>Support Cleaning Validation and Hold Time Studies (HTS) to ensure product safety and cross-contamination control.</li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-header">
-            <h3>QA Associate (Client: P&G Gillette India Ltd.)</h3>
-            <span class="timeline-meta">Apr 2024 – Jan 2026</span>
-          </div>
-          <div class="timeline-company">Ashkom Media India Pvt. Ltd. · Bhiwadi, Rajasthan</div>
-          <ul>
-            <li>Performed IQA and IPQA checks on Raw Materials, Packaging Materials, and Finished Products to ensure compliance and prevent line rejections.</li>
-            <li>Led deviation investigations, conducted RCA, implemented CAPA, and ensured adherence to GMP, GLP, and ALCOA++ principles.</li>
-            <li>Managed SOPs, NCRs, and quality documentation while maintaining inspection readiness.</li>
-            <li>Used ENOVIA, SAP &amp; Veeva for routine QA checks and supported system adoption by training end-users.</li>
-            <li>Developed a Power BI dashboard to track RM/PM issues, improving issue resolution time by 30%.</li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-header">
-            <h3>Associate</h3>
-            <span class="timeline-meta">Aug 2022 – Apr 2024</span>
-          </div>
-          <div class="timeline-company">M/S Shree Krishna Enterprises · Bhiwadi, Rajasthan</div>
-          <ul>
-            <li>Supervised quality of inbound supply and finished items to ensure adherence to quality standards.</li>
-            <li>Developed, managed, and distributed COAs of finished goods to clients, enhancing transparency and customer satisfaction.</li>
-            <li>Implemented QA best practices to improve health checks, resolve problems quickly, and maintain audit readiness.</li>
-          </ul>
-        </article>
+      <p class="section-subtitle">Where I've contributed.</p>
+      <div class="exp-card" data-stamp="validated"><span class="stamp validated">VALIDATED</span>
+        <h3>Senior Officer – Process Validation</h3>
+        <div class="exp-meta">Jan 2026 – Present</div>
+        <div class="exp-company">Pontika Aerotech Ltd. · Ponta Sahib, HP</div>
+        <ul><li>Prepare/review Validation Protocols, HTP, Reports, Risk Assessments, SOPs.</li><li>Coordinate cross-functionally; PPQ studies; CPP/CQA analysis.</li><li>Cleaning Validation &amp; HTS support.</li></ul>
+      </div>
+      <div class="exp-card" data-stamp="gmp"><span class="stamp gmp">GMP</span>
+        <h3>QA Associate (Client: P&amp;G Gillette India Ltd.)</h3>
+        <div class="exp-meta">Apr 2024 – Jan 2026</div>
+        <div class="exp-company">Ashkom Media India Pvt. Ltd. · Bhiwadi, RJ</div>
+        <ul><li>IQA/IPQA on RM, PM, FP; deviation/RCA/CAPA; GMP/GLP/ALCOA++.</li><li>Managed SOPs, NCRs, inspection readiness; ENOVIA/SAP/Veeva.</li><li>Power BI dashboard → 30% faster RM/PM resolution.</li></ul>
+      </div>
+      <div class="exp-card" data-stamp="released"><span class="stamp released">RELEASED</span>
+        <h3>Associate</h3>
+        <div class="exp-meta">Aug 2022 – Apr 2024</div>
+        <div class="exp-company">M/S Shree Krishna Enterprises · Bhiwadi, RJ</div>
+        <ul><li>Supervised inbound &amp; finished goods quality.</li><li>COA distribution; QA best practices; audit readiness.</li></ul>
       </div>
     </div>
   </section>
 
-  <section id="skills">
-    <div class="container reveal">
-      <h2 class="section-title">Skills</h2>
-      <p class="section-subtitle">Tools and capabilities I use</p>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Quality Tools</h3>
-          <p>RCA, 6W2H, 3M, GMP Audit Practices, Enovia</p>
-        </div>
-        <div class="skill-card">
-          <h3>Software &amp; Systems</h3>
-          <p>SAP QM, Power BI, Microsoft PowerApps, Forester, Advanced Excel, ERP, Ample Logic</p>
-        </div>
-        <div class="skill-card">
-          <h3>Documentation</h3>
-          <p>PV, CV, HTS, PPQ, SOP, COA, NCR, eAlerts, Audit &amp; Performance Reports</p>
-        </div>
-        <div class="skill-card">
-          <h3>Core Strengths</h3>
-          <p>Deviation Management, CAPA, Process Validation, GMP/GLP/ALCOA++ Compliance</p>
-        </div>
-        <div class="skill-card">
-          <h3>Cross-functional Coordination</h3>
-          <p>R&amp;D, Warehouse, Engineering, Vendors, Planning &amp; Tech Teams</p>
-        </div>
-        <div class="skill-card">
-          <h3>Languages</h3>
-          <p>English, Hindi</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- PROJECTS -->
   <section id="projects">
     <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>PRJ-008</b></span><span>REV: <b>02</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
       <h2 class="section-title">Highlights &amp; Projects</h2>
-      <p class="section-subtitle">Work I'm proud of</p>
-
-      <div class="projects-grid">
-        <article class="project-card">
+      <p class="section-subtitle">Filter and expand case notes.</p>
+      <div class="proj-filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="quality">Quality</button>
+        <button data-filter="data">Data</button>
+        <button data-filter="validation">Validation</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-cat="quality">
           <div class="thumb">📊</div>
           <div class="project-body">
             <h3>National Monitoring Shave Test</h3>
-            <p>
-              Led end-to-end management of consumer test panels for India’s first shave test initiative
-              with Gillette Boston Tech Centre. Managed 600+ panellists, ensured PII/data privacy compliance,
-              and delivered daily MIS reports.
-            </p>
-            <div class="tags">
-              <span class="tag">Project Mgmt</span>
-              <span class="tag">Data Privacy</span>
-              <span class="tag">MIS</span>
-            </div>
+            <p>End-to-end consumer test panels; 600+ panellists; PII compliance; daily MIS.</p>
+            <div class="tags"><span class="tag">Project Mgmt</span><span class="tag">Data Privacy</span><span class="tag">MIS</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> India's first shave test. <b>Method:</b> Panel management + PII. <b>Evidence:</b> Daily MIS. <b>Result:</b> 92%+ feedback.</div>
           </div>
         </article>
-
-        <article class="project-card">
+        <article class="project-card" data-cat="data">
           <div class="thumb">📈</div>
           <div class="project-body">
             <h3>Power BI Quality Dashboard</h3>
-            <p>
-              Built a Power BI dashboard to track RM/PM issues and trends, enabling faster visibility
-              and improving issue resolution time by 30%.
-            </p>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">QA</span>
-              <span class="tag">Analytics</span>
-            </div>
+            <p>RM/PM issue tracking; 30% faster resolution.</p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">QA</span><span class="tag">Analytics</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> Slow RM/PM visibility. <b>Method:</b> Power BI model. <b>Evidence:</b> Trend tracking. <b>Result:</b> -30% resolution time.</div>
           </div>
         </article>
-
-        <article class="project-card">
+        <article class="project-card" data-cat="validation">
           <div class="thumb">🧪</div>
           <div class="project-body">
             <h3>Validation &amp; Compliance Support</h3>
-            <p>
-              Supported PPQ, cleaning validation, and hold time studies with strong documentation practices
-              to maintain audit readiness.
-            </p>
-            <div class="tags">
-              <span class="tag">PPQ</span>
-              <span class="tag">GMP</span>
-              <span class="tag">Documentation</span>
-            </div>
+            <p>PPQ, cleaning validation, HTS; audit-ready docs.</p>
+            <div class="tags"><span class="tag">PPQ</span><span class="tag">GMP</span><span class="tag">Documentation</span></div>
+            <button class="case-toggle" onclick="toggleCase(this)">Show case notes →</button>
+            <div class="case-notes"><b>Challenge:</b> Audit readiness. <b>Method:</b> Protocols/reports. <b>Evidence:</b> CPP/CQA. <b>Result:</b> Audit-ready.</div>
           </div>
         </article>
-
-        <article class="project-card">
+        <article class="project-card" data-cat="quality">
           <div class="thumb">🎮</div>
           <div class="project-body">
             <h3>Fun Zone</h3>
-            <p>
-              Games and little tools I built for fun. Take a break and try them out.
-            </p>
-            <div class="tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JS</span>
-            </div>
-            <a href="games/index.html">Open Games →</a>
-            <a href="fun/index.html">Open Fun Tools →</a>
+            <p>Games &amp; tools I built for fun.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+            <a href="games/index.html">Open Games →</a> · <a href="fun/index.html">Open Tools →</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>SKL-009</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Tools and capabilities.</p>
+      <div class="skills-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
+        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Quality Tools</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">RCA, 6W2H, 3M, GMP Audit, Enovia</p></div>
+        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Software &amp; Systems</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">SAP QM, Power BI, PowerApps, Forester, Excel, ERP, Ample Logic</p></div>
+        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Documentation</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">PV, CV, HTS, PPQ, SOP, COA, NCR, eAlerts, Audit Reports</p></div>
+        <div class="skill-card" style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px;"><h3 style="margin:0 0 6px; font-size:0.95rem;">Core Strengths</h3><p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Deviation Mgmt, CAPA, Process Validation, GMP/GLP/ALCOA++</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING MATRIX -->
+  <section id="training">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>TRN-010</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">CURRENT</b></span></div>
+      <h2 class="section-title">Training Matrix</h2>
+      <p class="section-subtitle">Expiry-style dates (illustrative).</p>
+      <table class="training-table">
+        <thead><tr><th>Course</th><th>Status</th><th>Expiry</th></tr></thead>
+        <tbody>
+          <tr><td>GMP</td><td class="ok">Valid</td><td>Dec 2026</td></tr>
+          <tr><td>Data Privacy (P&amp;G)</td><td class="ok">Valid</td><td>Jun 2026</td></tr>
+          <tr><td>Enovia – Spec Reader</td><td class="ok">Valid</td><td>Mar 2027</td></tr>
+          <tr><td>Advanced MS Excel (JP Morgan)</td><td class="ok">Valid</td><td>Lifetime</td></tr>
+          <tr><td>Generative AI (P&amp;G)</td><td class="expired">Refresh due</td><td>Expired</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DOCUMENT TREE -->
+  <section id="doctree">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>DOC-011</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
+      <h2 class="section-title">Document Tree</h2>
+      <p class="section-subtitle">SOP → Protocol → Report → CAPA</p>
+      <div class="doc-tree">
+        <div class="node root">SOP-QA-001 (Quality Manual)</div>
+        <div class="node">├─ Protocol: PV-001 (Process Validation)</div>
+        <div class="node">│  ├─ Report: PV-R-001</div>
+        <div class="node">│  └─ CAPA-012 (linked)</div>
+        <div class="node">├─ Protocol: CV-001 (Cleaning Validation)</div>
+        <div class="node">│  └─ Report: CV-R-001</div>
+        <div class="node">└─ HTS-001 (Hold Time Study)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCK AUDIT -->
+  <section id="audit">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>AUD-012</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">INTERACTIVE</b></span></div>
+      <h2 class="section-title">Mock Audit</h2>
+      <p class="section-subtitle">8 questions → score + observations.</p>
+      <div id="auditQuestions"></div>
+      <button class="btn btn-primary" id="auditSubmit" style="margin-top:10px;">Submit Audit</button>
+      <div class="audit-result" id="auditResult"></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
   <section id="education">
     <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>EDU-013</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">APPROVED</b></span></div>
       <h2 class="section-title">Education &amp; Certifications</h2>
-      <p class="section-subtitle">Learning and credentials</p>
-
-      <div class="two-col">
-        <div class="info-card">
-          <h3>Education</h3>
-          <p><strong>Bachelor of Science (B.Sc.) in General</strong><br>
-            Ahir College (IGU), Rewari, Haryana<br>
-            <span class="timeline-meta">Graduate 2023</span>
-          </p>
-          <p><strong>High School (Science)</strong><br>
-            UCSKM Public School, Bhiwadi, Rajasthan<br>
-            <span class="timeline-meta">2020</span>
-          </p>
-          <p><strong>Matriculation</strong><br>
-            S.L. Kaeley School, Bhiwadi, Rajasthan<br>
-            <span class="timeline-meta">2018</span>
-          </p>
+      <p class="section-subtitle">Learning and credentials.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px;">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Education</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:0 0 8px;"><strong>B.Sc. General</strong><br>Ahir College (IGU), Rewari, Haryana · 2023</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:0 0 8px;"><strong>High School (Science)</strong><br>UCSKM Public School, Bhiwadi, RJ · 2020</p>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:0;"><strong>Matriculation</strong><br>S.L. Kaeley School, Bhiwadi, RJ · 2018</p>
         </div>
-
-        <div class="info-card">
-          <h3>Certifications</h3>
-          <ul class="cert-list">
-            <li>JP Morgan &amp; Chase – Advanced MS Excel</li>
-            <li>Enovia – Spec Reader</li>
-            <li>P&amp;G – Generative AI</li>
-            <li>P&amp;G – Data Privacy Training</li>
-            <li>P&amp;G – GMP, HSE, Utility, GLP, ALCOA++, TAMU</li>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px;">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Certifications</h3>
+          <ul style="list-style:none; padding:0; margin:0; color:var(--text-muted); font-size:0.9rem;">
+            <li style="padding:6px 0; border-bottom:1px dashed var(--border);">JP Morgan &amp; Chase – Advanced MS Excel</li>
+            <li style="padding:6px 0; border-bottom:1px dashed var(--border);">Enovia – Spec Reader</li>
+            <li style="padding:6px 0; border-bottom:1px dashed var(--border);">P&amp;G – Generative AI</li>
+            <li style="padding:6px 0; border-bottom:1px dashed var(--border);">P&amp;G – Data Privacy Training</li>
+            <li style="padding:6px 0;">P&amp;G – GMP, HSE, Utility, GLP, ALCOA++, TAMU</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="fun-zone">
+  <!-- CV PREVIEW -->
+  <section id="cv">
     <div class="container reveal">
-      <h2 class="section-title">Fun Zone</h2>
-      <p class="section-subtitle">Take a break — play a game or try a tool. (Tip: click my avatar for confetti!)</p>
-
-      <div class="fun-grid">
-        <div class="fun-card">
-          <div class="icon">♟️</div>
-          <h3>Games</h3>
-          <p>Chess, Snake, Tetris, Memory, Reaction Test &amp; more.</p>
-          <a class="btn btn-ghost" href="games/index.html">Play Games</a>
-        </div>
-
-        <div class="fun-card">
-          <div class="icon">🎡</div>
-          <h3>Fun Tools</h3>
-          <p>Spin wheel, dice, pomodoro, password generator, quiz &amp; more.</p>
-          <a class="btn btn-ghost" href="fun/index.html">Open Tools</a>
-        </div>
-
-        <div class="fun-card">
-          <div class="icon">🧠</div>
-          <h3>GMP Quiz</h3>
-          <p>Test your quality &amp; GMP knowledge with a quick quiz.</p>
-          <a class="btn btn-ghost" href="fun/index.html#quiz">Take Quiz</a>
-        </div>
-
-        <div class="fun-card">
-          <div class="icon">⏱️</div>
-          <h3>Focus Timer</h3>
-          <p>Use a Pomodoro timer to stay focused.</p>
-          <a class="btn btn-ghost" href="fun/index.html#pomodoro">Start Timer</a>
-        </div>
-      </div>
+      <div class="doc-chrome"><span>DOC NO: <b>CV-014</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">RELEASED</b></span></div>
+      <h2 class="section-title">CV Preview</h2>
+      <p class="section-subtitle">Quick preview + copy.</p>
+      <div class="cv-preview" id="cvText">Himanshu Tyagi — Senior Officer, Process Validation
+Pontika Aerotech Ltd. | Ponta Sahib, HP
+QA Associate (P&G Gillette) | Bhiwadi, RJ
+Skills: GMP, CAPA, RCA, PPQ, CV, HTS, Power BI, SAP QM
+Email: tyagihimanshu713@gmail.com | +91 96800-91289</div>
+      <button class="copy-btn" id="copyCv">Copy CV text</button>
+      <button class="copy-btn" id="copyEmail" style="margin-left:8px;">Copy email</button>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact">
-    <div class="container contact reveal">
+    <div class="container reveal">
+      <div class="doc-chrome"><span>DOC NO: <b>CON-015</b></span><span>REV: <b>01</b></span><span>STATUS: <b class="status">OPEN</b></span></div>
       <h2 class="section-title">Contact</h2>
-      <p>Open to quality, validation, and process improvement opportunities. Let's connect.</p>
-
-      <div class="contact-details">
-        <span>📧 <a href="mailto:tyagihimanshu713@gmail.com">tyagihimanshu713@gmail.com</a></span>
-        <span>📞 <a href="tel:+919680091289">+91 96800-91289</a></span>
-        <span>📍 Ponta Sahib, Himachal Pradesh</span>
-      </div>
-
+      <p class="section-subtitle">Open to quality, validation, and process improvement opportunities.</p>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="cName" placeholder="Your name" required />
+        <input type="email" id="cEmail" placeholder="Your email" required />
+        <textarea id="cMsg" placeholder="Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send (mailto)</button>
+      </form>
       <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:tyagihimanshu713@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://wa.me/919680091289?text=Hi%20Himanshu%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/himanshutyagi713/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/tyagi-himanshu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-ghost" href="https://wa.me/919680091289" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/himanshutyagi713/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/tyagi-himanshu" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-top:16px;">📧 tyagihimanshu713@gmail.com · 📞 +91 96800-91289</p>
     </div>
   </section>
 
   <footer>
-    <div class="container">
-      © <span id="year"></span> Himanshu Tyagi. Built with HTML, CSS, and a little JS.
-      · <a href="games/index.html">Games</a> ·
-      <a href="fun/index.html">Fun Tools</a>
-    </div>
+    <div class="container">© <span id="year"></span> Himanshu Tyagi. Built as a QMS console. · Press <kbd class="mono">⌘K</kbd> or <kbd class="mono">/</kbd> for command palette · Type <kbd class="mono">gmp</kbd> for easter egg.</div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <!-- Sysbar -->
+  <div class="sysbar">
+    <div class="sysbar-group">
+      <span><span class="led green"></span>QMS ONLINE</span>
+      <span><span class="led amber"></span>AUDIT READY</span>
+    </div>
+    <div class="sysbar-group">
+      <span class="sysbar-clock" id="sysClock">--:--:--</span>
+      <span>DOC-SET: v1.0</span>
+    </div>
+  </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // ---------- Cover ----------
+    document.getElementById('coverDate').textContent = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }).toUpperCase();
+    document.getElementById('coverEnter').addEventListener('click', () => document.getElementById('cover').classList.add('hidden'));
+    setTimeout(() => document.getElementById('cover').classList.add('hidden'), 4000);
 
-    // Mobile menu
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
-
-    // Theme toggle
+    // ---------- Theme ----------
     const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme');
-
-    if (savedTheme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      themeToggle.textContent = '🌙';
-    }
-
+    if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme','light'); themeToggle.textContent = '🌙'; }
     themeToggle.addEventListener('click', () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const newTheme = isLight ? 'dark' : 'light';
-
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      themeToggle.textContent = newTheme === 'light' ? '☀️' : '🌙';
+      const t = isLight ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      themeToggle.textContent = t === 'light' ? '☀️' : '🌙';
     });
 
-    // Typing effect
-    const roles = [
-      'GMP & Compliance',
-      'Process Validation',
-      'CAPA & RCA',
-      'Data-Driven Quality'
-    ];
+    // ---------- Mobile menu ----------
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    const typingEl = document.getElementById('typing');
-
+    // ---------- Typing ----------
+    const roles = ['GMP & Compliance','Process Validation','CAPA & RCA','Data-Driven Quality'];
+    let ri=0, ci=0, del=false; const typingEl = document.getElementById('typing');
     function type() {
-      const current = roles[roleIndex];
-
-      typingEl.textContent = deleting
-        ? current.slice(0, charIndex - 1)
-        : current.slice(0, charIndex + 1);
-
-      let delay = deleting ? 40 : 70;
-
-      if (!deleting && charIndex === current.length) {
-        delay = 1600;
-        deleting = true;
-      } else if (deleting && charIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 400;
-        charIndex = 0;
-      } else {
-        charIndex = deleting ? charIndex - 1 : charIndex + 1;
-      }
-
-      setTimeout(type, delay);
+      const c = roles[ri];
+      typingEl.textContent = del ? c.slice(0,ci-1) : c.slice(0,ci+1);
+      let d = del ? 40 : 70;
+      if (!del && ci === c.length) { d = 1600; del = true; }
+      else if (del && ci === 0) { del = false; ri = (ri+1)%roles.length; d = 400; ci = 0; }
+      else ci = del ? ci-1 : ci+1;
+      setTimeout(type, d);
     }
-
     type();
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    // ---------- Reveal ----------
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // ---------- Metrics counters ----------
+    const counters = document.querySelectorAll('.metric .n[data-target]');
+    const cio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; const target = +el.dataset.target;
+      const start = performance.now();
+      (function tick(now){ const t=Math.min((now-start)/1300,1); const ez=1-Math.pow(1-t,3); el.textContent=Math.floor(ez*target); if(t<1) requestAnimationFrame(tick); else el.textContent=target; })(performance.now());
+      cio.unobserve(el);
+    }), { threshold: 0.4 });
+    counters.forEach(c => cio.observe(c));
 
-    // Counter animation
-    const counters = document.querySelectorAll('.num[data-target]');
+    // ---------- Capability bars ----------
+    const barIo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll('.cap-bar .fill').forEach(f => { f.style.width = f.dataset.w; });
+    }), { threshold: 0.3 });
+    document.querySelectorAll('.cap-bar').forEach(b => barIo.observe(b));
 
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
+    // ---------- Gauge ----------
+    const gaugeIo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const arc = document.getElementById('gaugeArc');
+      const target = 0.92; const circ = 2*Math.PI*52;
+      arc.style.transition = 'stroke-dashoffset 1.4s ease';
+      arc.style.strokeDashoffset = circ * (1 - target);
+      let v = 0;
+      const iv = setInterval(() => { v += 2; if (v >= 92) { v = 92; clearInterval(iv); } document.getElementById('gaugeVal').textContent = v + '%'; }, 20);
+    }), { threshold: 0.4 });
+    document.querySelector('.gauge').parentElement && gaugeIo.observe(document.querySelector('.gauge'));
 
-        const el = entry.target;
-        const target = Number(el.dataset.target);
-        let count = 0;
-
-        const step = Math.max(1, Math.floor(target / 60));
-
-        const timer = setInterval(() => {
-          count += step;
-
-          if (count >= target) {
-            el.textContent = target;
-            clearInterval(timer);
-          } else {
-            el.textContent = count;
-          }
-        }, 20);
-
-        counterObserver.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => counterObserver.observe(counter));
-
-    // Scroll progress + back to top
-    const backToTop = document.getElementById('backToTop');
-    const progress = document.getElementById('scrollProgress');
-
-    window.addEventListener('scroll', () => {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - doc.clientHeight;
-      const scrolled = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
-
-      progress.style.width = scrolled + '%';
-      backToTop.classList.toggle('show', window.scrollY > 500);
-    });
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Confetti
-    function launchConfetti(count = 90) {
-      const colors = ['#58a6ff', '#3fb950', '#d29922', '#f85149', '#bc8cff', '#ff7b72'];
-
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti';
-        el.style.left = Math.random() * 100 + 'vw';
-        el.style.background = colors[Math.floor(Math.random() * colors.length)];
-        el.style.animationDuration = (2 + Math.random() * 2) + 's';
-        el.style.width = (6 + Math.random() * 8) + 'px';
-        el.style.height = (8 + Math.random() * 10) + 'px';
-        document.body.appendChild(el);
-
-        setTimeout(() => el.remove(), 4000);
-      }
+    // ---------- Control chart ----------
+    const cc = document.getElementById('controlChart');
+    const ctx = cc.getContext('2d');
+    function drawChart(mode) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = cc.clientWidth * dpr, h = cc.clientHeight * dpr;
+      cc.width = w; cc.height = h;
+      ctx.clearRect(0,0,w,h);
+      // grid
+      ctx.strokeStyle = 'rgba(139,150,168,0.15)'; ctx.lineWidth = 1;
+      for (let i=0;i<=4;i++){ const y = h/4*i; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+      // data
+      const pts = mode === 'before'
+        ? [40,55,48,62,58,70,65,72,68,75,70,78]
+        : [40,42,38,35,32,30,28,26,25,24,22,20];
+      const ucl = mode === 'before' ? 80 : 45;
+      const lcl = mode === 'before' ? 30 : 15;
+      // UCL/LCL lines
+      ctx.setLineDash([6,4]);
+      ctx.strokeStyle = 'rgba(248,81,73,0.6)'; ctx.beginPath();
+      ctx.moveTo(0, h - (ucl/100)*h); ctx.lineTo(w, h - (ucl/100)*h); ctx.stroke();
+      ctx.strokeStyle = 'rgba(63,185,80,0.6)'; ctx.beginPath();
+      ctx.moveTo(0, h - (lcl/100)*h); ctx.lineTo(w, h - (lcl/100)*h); ctx.stroke();
+      ctx.setLineDash([]);
+      // line
+      ctx.strokeStyle = '#58a6ff'; ctx.lineWidth = 2; ctx.beginPath();
+      pts.forEach((p,i) => { const x = (i/(pts.length-1))*w; const y = h - (p/100)*h; i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y); });
+      ctx.stroke();
+      // dots
+      pts.forEach((p,i) => { const x=(i/(pts.length-1))*w; const y=h-(p/100)*h; ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fillStyle='#58a6ff'; ctx.fill(); });
     }
+    drawChart('after');
+    document.querySelectorAll('.chart-toggle button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.chart-toggle button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        drawChart(b.dataset.mode);
+      });
+    });
+    window.addEventListener('resize', () => drawChart(document.querySelector('.chart-toggle button.active').dataset.mode));
 
-    document.getElementById('avatar').addEventListener('click', () => {
-      launchConfetti();
+    // ---------- CAPA reel auto-play ----------
+    const stages = document.querySelectorAll('.capa-stage');
+    let capaIdx = 0;
+    function runCapa() {
+      stages.forEach((s,i) => { s.classList.toggle('active', i === capaIdx); const bar = s.querySelector('.capa-progress span'); if (bar) bar.style.width = '0%'; });
+      const active = stages[capaIdx];
+      const bar = active.querySelector('.capa-progress span');
+      let w = 0;
+      const iv = setInterval(() => { w += 2; if (bar) bar.style.width = w + '%'; if (w >= 100) { clearInterval(iv); capaIdx = (capaIdx+1) % stages.length; setTimeout(runCapa, 400); } }, 60);
+    }
+    runCapa();
+
+    // ---------- Experience stamps on scroll ----------
+    const stampIo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const stamp = e.target.querySelector('.stamp');
+      if (stamp) setTimeout(() => stamp.classList.add('show'), 300);
+    }), { threshold: 0.4 });
+    document.querySelectorAll('.exp-card').forEach(c => stampIo.observe(c));
+
+    // ---------- ALCOA tooltips ----------
+    const tooltip = document.getElementById('tooltip');
+    document.querySelectorAll('.alcoa-cell').forEach(cell => {
+      cell.addEventListener('mouseenter', e => { tooltip.textContent = cell.dataset.tip; tooltip.classList.add('show'); });
+      cell.addEventListener('mousemove', e => { tooltip.style.left = (e.clientX+12)+'px'; tooltip.style.top = (e.clientY+12)+'px'; });
+      cell.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+    });
+    // Glossary toggle
+    document.querySelectorAll('.gloss-item').forEach(g => {
+      g.addEventListener('click', () => {
+        const def = g.querySelector('.def');
+        def.textContent = g.dataset.def;
+        def.classList.toggle('hidden');
+      });
     });
 
-    // Konami code easter egg
-    const konami = [
-      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-      'b', 'a'
+    // ---------- Project filters ----------
+    document.querySelectorAll('.proj-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proj-filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#projectsGrid .project-card').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+    window.toggleCase = (btn) => {
+      const notes = btn.nextElementSibling;
+      notes.classList.toggle('open');
+      btn.textContent = notes.classList.contains('open') ? 'Hide case notes ↑' : 'Show case notes →';
+    };
+
+    // ---------- CV copy ----------
+    document.getElementById('copyCv').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('cvText').textContent);
+      this.textContent = 'Copied!'; this.classList.add('copied');
+      setTimeout(() => { this.textContent = 'Copy CV text'; this.classList.remove('copied'); }, 1500);
+    });
+    document.getElementById('copyEmail').addEventListener('click', function() {
+      navigator.clipboard.writeText('tyagihimanshu713@gmail.com');
+      this.textContent = 'Copied!'; this.classList.add('copied');
+      setTimeout(() => { this.textContent = 'Copy email'; this.classList.remove('copied'); }, 1500);
+    });
+
+    // ---------- Contact form (mailto) ----------
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value;
+      const email = document.getElementById('cEmail').value;
+      const msg = document.getElementById('cMsg').value;
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:tyagihimanshu713@gmail.com?subject=Portfolio%20Contact%20from%20${encodeURIComponent(name)}&body=${body}`;
+    });
+
+    // ---------- Mock audit ----------
+    const auditQs = [
+      { q: 'Are deviations documented and risk-assessed at logging?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Is RCA performed using a structured method (5-Why/fishbone)?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Are CAPAs tracked to closure with effectiveness checks?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Are protocols (IQ/OQ/PQ) approved before execution?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Is ALCOA++ applied to records?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Are SOPs version-controlled and trained?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Is there an audit-trail review process?', opts: ['Yes','Partial','No'], w: [2,1,0] },
+      { q: 'Are metrics reviewed in management review?', opts: ['Yes','Partial','No'], w: [2,1,0] },
     ];
+    const aq = document.getElementById('auditQuestions');
+    auditQs.forEach((q,i) => {
+      const div = document.createElement('div'); div.className = 'audit-q';
+      div.innerHTML = `<p><strong>Q${i+1}.</strong> ${q.q}</p>` + q.opts.map((o,j) => `<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+      aq.appendChild(div);
+    });
+    document.getElementById('auditSubmit').addEventListener('click', () => {
+      let score = 0, max = auditQs.length*2;
+      auditQs.forEach((q,i) => {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        if (sel) score += q.w[+sel.value];
+      });
+      const pct = Math.round((score/max)*100);
+      const obs = pct >= 80 ? 'No major observations. Minor: refresh GenAI training.' : pct >= 50 ? 'Observation: strengthen RCA documentation and training records.' : 'Major observations: deviation/CAPA linkage and ALCOA++ gaps.';
+      const r = document.getElementById('auditResult');
+      r.innerHTML = `<strong>Score: ${score}/${max} (${pct}%)</strong><br>${obs}`;
+      r.classList.add('show');
+    });
 
-    let konamiIndex = 0;
+    // ---------- Command palette ----------
+    const cmd = document.getElementById('cmdPalette');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+    const commands = [
+      { label: 'Go to About', action: () => location.hash = '#about' },
+      { label: 'Go to QCC', action: () => location.hash = '#qcc' },
+      { label: 'Go to CAPA', action: () => location.hash = '#capa' },
+      { label: 'Go to Validation', action: () => location.hash = '#validation' },
+      { label: 'Go to Experience', action: () => location.hash = '#experience' },
+      { label: 'Go to Projects', action: () => location.hash = '#projects' },
+      { label: 'Go to Mock Audit', action: () => location.hash = '#audit' },
+      { label: 'Go to Contact', action: () => location.hash = '#contact' },
+      { label: 'Toggle Audit Mode', action: () => document.body.classList.toggle('audit-mode') },
+      { label: 'Toggle Theme', action: () => themeToggle.click() },
+      { label: 'Download Resume', action: () => window.open('resume.pdf') },
+    ];
+    function renderCmd(filter='') {
+      cmdList.innerHTML = '';
+      commands.filter(c => c.label.toLowerCase().includes(filter.toLowerCase())).forEach((c,i) => {
+        const div = document.createElement('div'); div.className = 'cmd-item' + (i===0?' active':'');
+        div.innerHTML = `<span>${c.label}</span><kbd>↵</kbd>`;
+        div.addEventListener('click', () => { c.action(); cmd.classList.remove('open'); });
+        cmdList.appendChild(div);
+      });
+    }
+    renderCmd();
+    cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmd.classList.add('open'); cmdInput.focus(); }
+      if (e.key === '/') { if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); cmd.classList.add('open'); cmdInput.focus(); } }
+      if (e.key === 'Escape') cmd.classList.remove('open');
+    });
+    cmd.addEventListener('click', e => { if (e.target === cmd) cmd.classList.remove('open'); });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === konami[konamiIndex]) {
-        konamiIndex++;
-      } else {
-        konamiIndex = 0;
-      }
+    // ---------- Audit mode toggle ----------
+    document.getElementById('auditToggle').addEventListener('click', () => document.body.classList.toggle('audit-mode'));
 
-      if (konamiIndex === konami.length) {
-        launchConfetti(160);
-        konamiIndex = 0;
+    // ---------- Easter egg: type "gmp" ----------
+    let keyBuf = '';
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      keyBuf += e.key.toLowerCase();
+      if (keyBuf.length > 6) keyBuf = keyBuf.slice(-6);
+      if (keyBuf.includes('gmp')) {
+        document.body.classList.toggle('audit-mode');
+        hudLog('Easter egg triggered: GMP mode');
+        keyBuf = '';
       }
     });
+
+    // ---------- HUD log ----------
+    const hud = document.getElementById('hudLog');
+    function hudLog(msg) {
+      const line = document.createElement('div'); line.className = 'line new';
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      hud.prepend(line);
+      if (hud.children.length > 8) hud.removeChild(hud.lastChild);
+      setTimeout(() => line.classList.remove('new'), 1200);
+    }
+    hudLog('QMS console initialized');
+    setTimeout(() => hudLog('Document set loaded: 15 docs'), 800);
+    setTimeout(() => hudLog('CAPA reel: auto-play active'), 1600);
+    setTimeout(() => hudLog('Audit mode: standby'), 2400);
+
+    // ---------- Sysbar clock ----------
+    setInterval(() => {
+      document.getElementById('sysClock').textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
+    }, 1000);
+
+    // ---------- Cursor trail ----------
+    const trailContainer = document.getElementById('trailContainer');
+    const trailDots = [];
+    for (let i=0;i<12;i++){ const d=document.createElement('div'); d.className='trail-dot'; trailContainer.appendChild(d); trailDots.push({el:d, x:0, y:0}); }
+    let tpos = {x:0,y:0};
+    document.addEventListener('mousemove', e => { tpos.x=e.clientX; tpos.y=e.clientY; });
+    (function animTrail(){
+      let prev = tpos;
+      trailDots.forEach((d,i) => {
+        d.x += ( (i===0?tpos.x:trailDots[i-1].x) - d.x) * 0.35;
+        d.y += ( (i===0?tpos.y:trailDots[i-1].y) - d.y) * 0.35;
+        d.el.style.left = d.x + 'px'; d.el.style.top = d.y + 'px';
+        d.el.style.opacity = 1 - i/trailDots.length;
+        d.el.style.transform = `scale(${1 - i/trailDots.length*0.6})`;
+      });
+      requestAnimationFrame(animTrail);
+    })();
+
+    // ---------- Data-term rain ----------
+    const rain = document.getElementById('rainCanvas');
+    const rctx = rain.getContext('2d');
+    const terms = ['GMP','CAPA','RCA','PPQ','IQ','OQ','PQ','CV','HTS','ALCOA','SOP','NCR','DEV','AUDIT','QA','QC'];
+    let drops = [];
+    function resizeRain(){ rain.width = window.innerWidth; rain.height = window.innerHeight; }
+    resizeRain(); window.addEventListener('resize', resizeRain);
+    for (let i=0;i<40;i++) drops.push({ x: Math.random()*rain.width, y: Math.random()*rain.height, speed: 0.5+Math.random()*1.5, term: terms[Math.floor(Math.random()*terms.length)], size: 10+Math.random()*6 });
+    (function rainLoop(){
+      rctx.clearRect(0,0,rain.width,rain.height);
+      drops.forEach(d => {
+        rctx.font = `${d.size}px "JetBrains Mono", monospace`;
+        rctx.fillStyle = 'rgba(88,166,255,0.25)';
+        rctx.fillText(d.term, d.x, d.y);
+        d.y += d.speed;
+        if (d.y > rain.height + 20) { d.y = -20; d.x = Math.random()*rain.width; d.term = terms[Math.floor(Math.random()*terms.length)]; }
+      });
+      requestAnimationFrame(rainLoop);
+    })();
+
+    // ---------- Back to top ----------
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 500));
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ---------- Intersection HUD logs ----------
+    const sectionNames = { about:'About', qcc:'QCC', capa:'CAPA', validation:'Validation', experience:'Experience', projects:'Projects', audit:'Mock Audit', contact:'Contact' };
+    const seen = new Set();
+    const sio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id;
+      if (id && sectionNames[id] && !seen.has(id)) { seen.add(id); hudLog(`Viewed: ${sectionNames[id]}`); }
+    }), { threshold: 0.35 });
+    Object.keys(sectionNames).forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
