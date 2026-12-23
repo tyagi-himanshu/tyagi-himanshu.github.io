@@ -1,50 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Himanshu Tyagi — Senior Officer, Process Validation. GMP, CAPA, RCA, and data-driven quality systems for regulated manufacturing." />
-  <title>Himanshu Tyagi — Quality &amp; Validation Professional</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Himanshu Tyagi — Quality & Validation Professional. GMP, CAPA, RCA, and data-driven quality systems.">
+  <title>Himanshu Tyagi — Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================
-         P&G Inspired Design Tokens
-         Quiet Minimalist (Style 3) + Dashboard (Style 2)
-    ========================= */
     :root {
-      /* P&G Corporate Palette */
-      --pg-navy: #0B3C5D;
-      --pg-blue: #1F6FB2;
-      --pg-ink: #111827;
-      --pg-muted: #4B5563;
-      --pg-gray: #9CA3AF;
-      --pg-border: #E5E7EB;
-      --pg-surface: #F9FAFB;
-      --pg-bg: #FFFFFF;
-
-      /* Status signals (dashboard) */
-      --pg-success: #059669;
-      --pg-warning: #D97706;
-      --pg-danger: #DC2626;
-
-      --radius: 8px;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-      --max-width: 880px;
-      --transition: 0.2s ease;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c2230;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #9da7b3;
+      --accent: #58a6ff;
+      --accent-strong: #1f6feb;
+      --radius: 12px;
+      --max-width: 960px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.2);
     }
 
-    /* --- Dashboard Dark Theme (Style 2) --- */
-    .dashboard-section {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --border: #334155;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --accent: #38BDF8;
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #24292f;
+      --text-muted: #57606a;
+      --accent: #0969da;
+      --accent-strong: #0550ae;
+      --shadow: 0 8px 24px rgba(140,149,159,0.2);
     }
 
     * { box-sizing: border-box; }
@@ -54,12 +44,13 @@
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--pg-bg);
-      color: var(--pg-ink);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    a { color: var(--pg-blue); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .container {
@@ -69,16 +60,28 @@
       padding: 0 24px;
     }
 
-    /* =========================
-         Header / Nav
-    ========================= */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #58a6ff, #3fb950);
+      z-index: 200;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--pg-border);
+      background: rgba(13, 17, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(246, 248, 250, 0.92);
     }
 
     .nav {
@@ -91,125 +94,153 @@
 
     .logo {
       font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--pg-ink);
+      font-size: 1.1rem;
+      color: var(--text);
       white-space: nowrap;
     }
 
-    .logo span { color: var(--pg-navy); }
+    .logo span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 18px;
       list-style: none;
       margin: 0;
       padding: 0;
-      align-items: center;
     }
 
     .nav-links a {
-      color: var(--pg-muted);
+      color: var(--text-muted);
       font-size: 0.9rem;
-      font-weight: 500;
-      transition: color var(--transition);
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--pg-navy);
+      color: var(--text);
       text-decoration: none;
     }
 
-    .nav-cta {
-      background: var(--pg-navy);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 16px;
-      font-weight: 600;
-      font-size: 0.85rem;
+    .theme-toggle,
+    .menu-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
       cursor: pointer;
-      transition: background var(--transition);
     }
 
-    .nav-cta:hover {
-      background: var(--pg-blue);
-      text-decoration: none;
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .menu-btn {
       display: none;
-      background: transparent;
-      border: 1px solid var(--pg-border);
-      color: var(--pg-ink);
-      border-radius: 6px;
       padding: 6px 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
     }
 
-    /* =========================
-         Hero (Quiet Minimalist)
-    ========================= */
+    /* Hero */
     .hero {
-      padding: 100px 0 80px;
+      padding: 110px 0 90px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(88, 166, 255, 0.18), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .avatar {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 24px;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 28px;
       border-radius: 50%;
-      border: 2px solid var(--pg-navy);
-      background: var(--pg-navy);
-      color: #fff;
+      border: 3px solid var(--accent);
+      background: linear-gradient(135deg, #1f6feb, #58a6ff);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 2.6rem;
       font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .avatar:hover { transform: scale(1.04); }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-size: clamp(2rem, 5vw, 3rem);
       letter-spacing: -0.02em;
-      color: var(--pg-ink);
     }
 
-    .hero .role {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      color: var(--pg-navy);
-      font-weight: 600;
+    .hero h1 span { color: var(--accent); }
+
+    .hero .subtitle {
+      margin: 0 auto 8px;
+      max-width: 700px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      min-height: 1.6em;
     }
 
-    .hero .tagline {
-      margin: 0 0 32px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-      color: var(--pg-muted);
-      font-size: 1rem;
+    .hero .location {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
     }
 
-    .hero-actions {
+    .typing {
+      color: var(--accent);
+      font-weight: 500;
+      border-right: 2px solid var(--accent);
+      padding-right: 2px;
+    }
+
+    .hero .cta {
+      margin-top: 32px;
       display: flex;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
-    /* =========================
-         Buttons
-    ========================= */
     .btn {
       display: inline-block;
-      padding: 11px 20px;
-      border-radius: 6px;
+      padding: 12px 22px;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: background var(--transition), transform var(--transition), border-color var(--transition);
+      font-size: 0.95rem;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
       border: 1px solid transparent;
     }
@@ -217,134 +248,89 @@
     .btn:hover { transform: translateY(-1px); text-decoration: none; }
 
     .btn-primary {
-      background: var(--pg-navy);
+      background: var(--accent-strong);
       color: #fff;
     }
 
-    .btn-primary:hover { background: var(--pg-blue); }
+    .btn-primary:hover { background: #388bfd; }
 
     .btn-ghost {
       background: transparent;
-      color: var(--pg-ink);
-      border-color: var(--pg-border);
+      color: var(--text);
+      border-color: var(--border);
     }
 
-    .btn-ghost:hover { border-color: var(--pg-navy); }
+    .btn-ghost:hover { border-color: var(--accent); }
 
-    /* =========================
-         Sections
-    ========================= */
+    /* Sections */
     section {
-      padding: 72px 0;
-      border-top: 1px solid var(--pg-border);
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 80px;
     }
 
-    .section-head {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-head h2 {
-      margin: 0 0 8px;
+    .section-title {
       font-size: 1.75rem;
-      color: var(--pg-ink);
+      margin: 0 0 8px;
       letter-spacing: -0.01em;
     }
 
-    .section-head p {
-      margin: 0;
-      color: var(--pg-muted);
-      font-size: 1rem;
+    .section-subtitle {
+      color: var(--text-muted);
+      margin: 0 0 40px;
     }
 
-    /* =========================
-         About / Who I Help
-    ========================= */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    @media (min-width: 640px) {
-      .about-grid { grid-template-columns: 1fr 280px; }
-    }
-
+    /* About / Stats */
     .about p {
-      color: var(--pg-muted);
-      margin: 0 0 20px;
-      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-top: 0;
     }
 
-    .who-i-help {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 20px 0;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
     }
 
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid var(--pg-border);
-      border-radius: 999px;
-      background: var(--pg-surface);
-      color: var(--pg-ink);
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .chip::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pg-navy);
-    }
-
-    .about-card {
-      background: var(--pg-surface);
-      border: 1px solid var(--pg-border);
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
+      text-align: center;
     }
 
-    .about-card h3 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      color: var(--pg-navy);
+    .stat-card .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
     }
 
-    .about-card ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--pg-muted);
-      font-size: 0.92rem;
+    .stat-card .label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
-    .about-card li { margin-bottom: 8px; }
-
-    /* =========================
-         Experience Timeline
-    ========================= */
+    /* Experience */
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
     }
 
     .timeline-item {
-      background: var(--pg-bg);
-      border: 1px solid var(--pg-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      transition: border-color var(--transition);
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .timeline-item:hover {
-      border-color: var(--pg-navy);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .timeline-header {
@@ -357,267 +343,279 @@
 
     .timeline-header h3 {
       margin: 0;
-      font-size: 1.05rem;
-      color: var(--pg-ink);
+      font-size: 1.1rem;
     }
 
     .timeline-meta {
-      color: var(--pg-muted);
-      font-size: 0.85rem;
-      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     .timeline-company {
-      color: var(--pg-blue);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 500;
       margin-bottom: 10px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
     .timeline-item ul {
       margin: 0;
       padding-left: 18px;
-      color: var(--pg-muted);
-      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
-    .timeline-item li { margin-bottom: 7px; }
+    .timeline-item li {
+      margin-bottom: 6px;
+    }
 
-    /* =========================
-         Skills
-    ========================= */
+    /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
     .skill-card {
-      background: var(--pg-bg);
-      border: 1px solid var(--pg-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
     }
 
     .skill-card h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      color: var(--pg-navy);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin: 0 0 8px;
+      font-size: 1rem;
     }
 
     .skill-card p {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--pg-muted);
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
-    /* =========================
-         Dashboard (Style 2)
-    ========================= */
-    .dashboard-section {
-      background: var(--db-bg, #0F172A);
-      color: var(--db-text, #F1F5F9);
-      border-top: 1px solid var(--db-border, #334155);
-    }
-
-    .dashboard-section .container {
-      position: relative;
-    }
-
-    .dashboard-section .section-head {
-      text-align: left;
-    }
-
-    .dashboard-section .section-head h2 {
-      color: #fff;
-    }
-
-    .dashboard-section .section-head p {
-      color: var(--db-text-muted, #94A3B8);
-    }
-
-    .kpi-grid {
+    /* Projects */
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
-    .kpi-card {
-      background: var(--db-card, #1E293B);
-      border: 1px solid var(--db-border, #334155);
-      border-radius: var(--radius);
-      padding: 20px;
+    .project-card {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .kpi-value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.02em;
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
     }
 
-    .kpi-label {
-      font-size: 0.8rem;
-      color: var(--db-text-muted, #94A3B8);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .kpi-trend {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .project-card .thumb {
+      height: 130px;
       display: flex;
       align-items: center;
-      gap: 4px;
-      margin-top: auto;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #1f6feb, #58a6ff);
     }
 
-    .trend-up { color: var(--pg-success); }
-    .trend-down { color: var(--pg-danger); }
-
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+    .project-card:nth-child(2) .thumb {
+      background: linear-gradient(135deg, #238636, #3fb950);
     }
 
-    .impact-card {
-      background: var(--db-card, #1E293B);
-      border: 1px solid var(--db-border, #334155);
-      border-radius: var(--radius);
+    .project-card:nth-child(3) .thumb {
+      background: linear-gradient(135deg, #8957e5, #bc8cff);
+    }
+
+    .project-card:nth-child(4) .thumb {
+      background: linear-gradient(135deg, #b08800, #d29922);
+    }
+
+    .project-body {
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .impact-card h3 {
-      margin: 0;
-      font-size: 1rem;
-      color: #fff;
-    }
-
-    .impact-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--db-text-muted, #94A3B8);
+      gap: 8px;
       flex: 1;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .project-body h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .project-body p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.12);
       border-radius: 999px;
-      margin-top: auto;
+      padding: 4px 10px;
     }
 
-    .status-open { background: rgba(220, 38, 38, 0.15); color: #FCA5A5; border: 1px solid rgba(220, 38, 38, 0.3); }
-    .status-closed { background: rgba(5, 150, 105, 0.15); color: #6EE7B7; border: 1px solid rgba(5, 150, 105, 0.3); }
-    .status-active { background: rgba(59, 130, 246, 0.15); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
-    /* =========================
-         Certifications
-    ========================= */
-    .cert-grid {
+    /* Education / Certifications */
+    .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+    }
+
+    .info-card p {
+      margin: 0 0 10px;
+      color: var(--text-muted);
+    }
+
+    .cert-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cert-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Fun Zone */
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
-    .cert-card {
-      background: var(--pg-bg);
-      border: 1px solid var(--pg-border);
+    .fun-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+      text-align: center;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .cert-card h3 {
-      margin: 0 0 8px;
-      font-size: 0.95rem;
-      color: var(--pg-navy);
+    .fun-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
-    .cert-card p {
-      margin: 0 0 10px;
-      font-size: 0.9rem;
-      color: var(--pg-muted);
+    .fun-card .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
     }
 
-    .cert-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pg-blue);
-      background: rgba(31, 111, 178, 0.1);
-      border: 1px solid rgba(31, 111, 178, 0.2);
-      border-radius: 4px;
-      padding: 3px 8px;
-      margin-right: 6px;
-      margin-bottom: 4px;
+    .fun-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
     }
 
-    /* =========================
-         Contact
-    ========================= */
+    .fun-card p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Contact / Footer */
     .contact {
       text-align: center;
     }
 
     .contact p {
-      color: var(--pg-muted);
+      color: var(--text-muted);
       margin: 0 0 24px;
-      font-size: 1rem;
     }
 
     .contact-details {
-      color: var(--pg-muted);
+      color: var(--text-muted);
       margin-bottom: 24px;
       font-size: 0.95rem;
     }
 
     .contact-details span {
       display: inline-block;
-      margin: 4px 12px;
+      margin: 4px 10px;
     }
 
     .contact-links {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     footer {
-      border-top: 1px solid var(--pg-border);
+      border-top: 1px solid var(--border);
       padding: 32px 0;
       text-align: center;
-      color: var(--pg-gray);
+      color: var(--text-muted);
       font-size: 0.875rem;
     }
 
-    /* =========================
-         Reveal / Utilities
-    ========================= */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      z-index: 50;
+    }
+
+    .back-to-top.show {
+      display: inline-flex;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -642,126 +640,140 @@
     }
 
     @keyframes fall {
-      to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0.9;
+      }
     }
 
-    /* =========================
-         Responsive
-    ========================= */
+    /* Responsive */
     @media (max-width: 760px) {
-      .menu-btn { display: inline-block; }
+      .menu-btn {
+        display: inline-block;
+      }
+
       .nav-links {
         display: none;
         position: absolute;
         top: 64px;
         left: 0;
         right: 0;
-        background: #fff;
-        border-bottom: 1px solid var(--pg-border);
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
         flex-direction: column;
         padding: 16px 24px;
-        gap: 14px;
+        gap: 12px;
       }
-      .nav-links.open { display: flex; }
-      .hero-actions { flex-direction: column; align-items: center; }
-      .btn { width: 100%; max-width: 260px; text-align: center; }
-      section { padding: 56px 0; }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 80px 0 64px;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .timeline-header {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
 
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <header>
     <div class="container nav">
       <a href="#" class="logo">Himanshu<span>Tyagi</span></a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+      <div class="nav-right">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#dashboard">Dashboard</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#fun-zone">Fun Zone</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
 
-      <a href="resume.pdf" download class="nav-cta">Download Resume</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">☀️</button>
+      </div>
     </div>
   </header>
 
-  <!-- =========================
-       HERO (Quiet Minimalist)
-  ========================= -->
   <section class="hero">
     <div class="container">
-      <div class="avatar" id="avatar" title="Click me!">HT</div>
-      <h1>Himanshu Tyagi</h1>
-      <p class="role">Senior Officer – Process Validation</p>
-      <p class="tagline">Quality &amp; Validation Professional — GMP, CAPA, RCA, and data-driven quality systems for regulated manufacturing.</p>
-      <div class="hero-actions">
-        <a href="resume.pdf" download class="btn btn-primary">Download Resume</a>
-        <a href="#contact" class="btn btn-ghost">Contact</a>
+      <div class="avatar" id="avatar" title="Click me!">
+        <!-- To use a photo, replace "HT" with:
+             <img src="images/profile.jpg" alt="Himanshu Tyagi">
+        -->
+        HT
+      </div>
+
+      <h1>Hi, I'm <span>Himanshu Tyagi</span></h1>
+      <p class="subtitle">
+        Quality & Validation Professional <span class="typing" id="typing"></span>
+      </p>
+      <p class="location">Ponta Sahib, Himachal Pradesh, India</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="resume.pdf" download>Download Resume</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#fun-zone">Fun Zone 🎮</a>
       </div>
     </div>
   </section>
 
-  <!-- =========================
-       ABOUT / WHO I HELP
-  ========================= -->
   <section id="about">
-    <div class="container reveal">
-      <div class="section-head">
-        <h2>About</h2>
-        <p>Building audit-ready quality systems through compliance, validation, and cross-functional leadership.</p>
-      </div>
+    <div class="container about reveal">
+      <h2 class="section-title">About me</h2>
+      <p class="section-subtitle">Quality-driven. Audit-ready. Data-informed.</p>
 
-      <div class="about-grid">
-        <div>
-          <p>
-            I’m a <strong>Quality &amp; Validation Professional</strong> currently working as a
-            <strong>Senior Officer – Process Validation</strong> in regulated manufacturing. My experience spans
-            Incoming and Finished Goods Quality Assurance, deviation management, root cause analysis (RCA),
-            CAPA, and GMP compliance.
-          </p>
-          <p>
-            I work cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure
-            process robustness, audit readiness, and continuous improvement—using a data-driven approach to
-            strengthen quality systems.
-          </p>
+      <p>
+        I’m a Quality & Validation professional with hands-on experience in Incoming and Finished Goods
+        Quality Assurance, currently working as a <strong>Senior Officer – Process Validation</strong> in
+        regulated manufacturing. I specialize in deviation management, root cause analysis, CAPA, and GMP compliance.
+      </p>
+
+      <p>
+        I enjoy working cross-functionally with Production, QA, QC, Engineering, and Regulatory teams to ensure
+        process robustness, audit readiness, and continuous improvement—using a data-driven approach to
+        strengthen quality systems.
+      </p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="num" data-target="3">0</span>
+          <span class="label">Years of Experience</span>
         </div>
-
-        <div class="about-card">
-          <h3>Who I help</h3>
-          <div class="who-i-help">
-            <span class="chip">Production</span>
-            <span class="chip">QA</span>
-            <span class="chip">QC</span>
-            <span class="chip">Engineering</span>
-            <span class="chip">Regulatory</span>
-          </div>
-          <ul>
-            <li>Deviation investigations &amp; CAPA implementation</li>
-            <li>Process Validation (IQ/OQ/PQ) &amp; PPQ studies</li>
-            <li>Cleaning Validation &amp; Hold Time Studies</li>
-            <li>GMP / GLP / ALCOA++ compliance</li>
-            <li>Quality dashboards (Power BI, SAP QM)</li>
-            <li>End-user training &amp; system adoption</li>
-          </ul>
+        <div class="stat-card">
+          <span class="num" data-target="30">0</span>
+          <span class="label">% Faster Issue Resolution</span>
+        </div>
+        <div class="stat-card">
+          <span class="num" data-target="600">0</span>
+          <span class="label">+ Panellists Managed</span>
+        </div>
+        <div class="stat-card">
+          <span class="num" data-target="92">0</span>
+          <span class="label">%+ Feedback Achieved</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =========================
-       EXPERIENCE
-  ========================= -->
   <section id="experience">
     <div class="container reveal">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <p>Where I’ve contributed to quality and compliance.</p>
-      </div>
+      <h2 class="section-title">Experience</h2>
+      <p class="section-subtitle">Where I've contributed</p>
 
       <div class="timeline">
         <article class="timeline-item">
@@ -780,7 +792,7 @@
 
         <article class="timeline-item">
           <div class="timeline-header">
-            <h3>QA Associate (Client: P&amp;G Gillette India Ltd.)</h3>
+            <h3>QA Associate (Client: P&G Gillette India Ltd.)</h3>
             <span class="timeline-meta">Apr 2024 – Jan 2026</span>
           </div>
           <div class="timeline-company">Ashkom Media India Pvt. Ltd. · Bhiwadi, Rajasthan</div>
@@ -809,23 +821,18 @@
     </div>
   </section>
 
-  <!-- =========================
-       SKILLS
-  ========================= -->
   <section id="skills">
     <div class="container reveal">
-      <div class="section-head">
-        <h2>Skills</h2>
-        <p>Tools and capabilities I use to keep quality systems audit-ready.</p>
-      </div>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Tools and capabilities I use</p>
 
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Quality Systems</h3>
-          <p>RCA, 6W2H, 3M, GMP Audit Practices, Deviation Management, CAPA</p>
+          <h3>Quality Tools</h3>
+          <p>RCA, 6W2H, 3M, GMP Audit Practices, Enovia</p>
         </div>
         <div class="skill-card">
-          <h3>Software &amp; Data</h3>
+          <h3>Software &amp; Systems</h3>
           <p>SAP QM, Power BI, Microsoft PowerApps, Forester, Advanced Excel, ERP, Ample Logic</p>
         </div>
         <div class="skill-card">
@@ -834,10 +841,10 @@
         </div>
         <div class="skill-card">
           <h3>Core Strengths</h3>
-          <p>Process Validation, GMP/GLP/ALCOA++ Compliance, Cross-functional Coordination</p>
+          <p>Deviation Management, CAPA, Process Validation, GMP/GLP/ALCOA++ Compliance</p>
         </div>
         <div class="skill-card">
-          <h3>Cross-functional</h3>
+          <h3>Cross-functional Coordination</h3>
           <p>R&amp;D, Warehouse, Engineering, Vendors, Planning &amp; Tech Teams</p>
         </div>
         <div class="skill-card">
@@ -848,131 +855,158 @@
     </div>
   </section>
 
-  <!-- =========================
-       DASHBOARD (Style 2)
-  ========================= -->
-  <section id="dashboard" class="dashboard-section">
+  <section id="projects">
     <div class="container reveal">
-      <div class="section-head">
-        <h2>Impact Dashboard</h2>
-        <p>Quality operations metrics and project highlights.</p>
-      </div>
+      <h2 class="section-title">Highlights &amp; Projects</h2>
+      <p class="section-subtitle">Work I'm proud of</p>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="3">0</div>
-          <div class="kpi-label">Years Experience</div>
-          <div class="kpi-trend trend-up">▲ Steady growth</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="30">0</div>
-          <div class="kpi-label">Faster Issue Resolution</div>
-          <div class="kpi-trend trend-up">▲ Power BI dashboard</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="600">0</div>
-          <div class="kpi-label">Panellists Managed</div>
-          <div class="kpi-trend trend-up">▲ Shave test program</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="92">0</div>
-          <div class="kpi-label">Feedback Achieved</div>
-          <div class="kpi-trend trend-up">▲ Consumer program</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="5">0</div>
-          <div class="kpi-label">Validations Supported</div>
-          <div class="kpi-trend trend-active">● PPQ / CV / HTS</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value" data-target="1">0</div>
-          <div class="kpi-label">BI Dashboard Built</div>
-          <div class="kpi-trend trend-up">▲ RM/PM tracking</div>
-        </div>
-      </div>
-
-      <div class="impact-grid">
-        <article class="impact-card">
-          <h3>National Monitoring Shave Test</h3>
-          <p>
-            End-to-end management of consumer test panels for India’s first shave test initiative with Gillette Boston Tech Centre.
-            Managed 600+ panellists with PII/data privacy compliance and delivered daily MIS reports.
-          </p>
-          <span class="status-badge status-active"><span class="dot"></span>Project Complete</span>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="thumb">📊</div>
+          <div class="project-body">
+            <h3>National Monitoring Shave Test</h3>
+            <p>
+              Led end-to-end management of consumer test panels for India’s first shave test initiative
+              with Gillette Boston Tech Centre. Managed 600+ panellists, ensured PII/data privacy compliance,
+              and delivered daily MIS reports.
+            </p>
+            <div class="tags">
+              <span class="tag">Project Mgmt</span>
+              <span class="tag">Data Privacy</span>
+              <span class="tag">MIS</span>
+            </div>
+          </div>
         </article>
 
-        <article class="impact-card">
-          <h3>Power BI Quality Dashboard</h3>
-          <p>
-            Built a Power BI dashboard to track RM/PM issues and trends, enabling faster visibility and improving issue resolution time by 30%.
-          </p>
-          <span class="status-badge status-active"><span class="dot"></span>In Production</span>
+        <article class="project-card">
+          <div class="thumb">📈</div>
+          <div class="project-body">
+            <h3>Power BI Quality Dashboard</h3>
+            <p>
+              Built a Power BI dashboard to track RM/PM issues and trends, enabling faster visibility
+              and improving issue resolution time by 30%.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">QA</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </div>
         </article>
 
-        <article class="impact-card">
-          <h3>Validation &amp; Compliance Support</h3>
-          <p>
-            Supported PPQ, cleaning validation, and hold time studies with strong documentation practices to maintain audit readiness.
-          </p>
-          <span class="status-badge status-closed"><span class="dot"></span>Audit Ready</span>
+        <article class="project-card">
+          <div class="thumb">🧪</div>
+          <div class="project-body">
+            <h3>Validation &amp; Compliance Support</h3>
+            <p>
+              Supported PPQ, cleaning validation, and hold time studies with strong documentation practices
+              to maintain audit readiness.
+            </p>
+            <div class="tags">
+              <span class="tag">PPQ</span>
+              <span class="tag">GMP</span>
+              <span class="tag">Documentation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="thumb">🎮</div>
+          <div class="project-body">
+            <h3>Fun Zone</h3>
+            <p>
+              Games and little tools I built for fun. Take a break and try them out.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JS</span>
+            </div>
+            <a href="games/index.html">Open Games →</a>
+            <a href="fun/index.html">Open Fun Tools →</a>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- =========================
-       CERTIFICATIONS
-  ========================= -->
-  <section id="certifications">
+  <section id="education">
     <div class="container reveal">
-      <div class="section-head">
-        <h2>Certifications</h2>
-        <p>Credentials supporting regulated-industry quality work.</p>
-      </div>
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <p class="section-subtitle">Learning and credentials</p>
 
-      <div class="cert-grid">
-        <div class="cert-card">
-          <h3>JP Morgan &amp; Chase</h3>
-          <p>Advanced MS Excel</p>
-          <span class="cert-tag">Excel</span>
-          <span class="cert-tag">Data Analysis</span>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Education</h3>
+          <p><strong>Bachelor of Science (B.Sc.) in General</strong><br>
+            Ahir College (IGU), Rewari, Haryana<br>
+            <span class="timeline-meta">Graduate 2023</span>
+          </p>
+          <p><strong>High School (Science)</strong><br>
+            UCSKM Public School, Bhiwadi, Rajasthan<br>
+            <span class="timeline-meta">2020</span>
+          </p>
+          <p><strong>Matriculation</strong><br>
+            S.L. Kaeley School, Bhiwadi, Rajasthan<br>
+            <span class="timeline-meta">2018</span>
+          </p>
         </div>
-        <div class="cert-card">
-          <h3>Enovia</h3>
-          <p>Spec Reader</p>
-          <span class="cert-tag">ENOVIA</span>
-        </div>
-        <div class="cert-card">
-          <h3>P&amp;G</h3>
-          <p>Generative AI</p>
-          <span class="cert-tag">AI</span>
-          <span class="cert-tag">Innovation</span>
-        </div>
-        <div class="cert-card">
-          <h3>P&amp;G</h3>
-          <p>Data Privacy Training</p>
-          <span class="cert-tag">Privacy</span>
-          <span class="cert-tag">PII</span>
-        </div>
-        <div class="cert-card">
-          <h3>P&amp;G</h3>
-          <p>GMP, HSE, Utility, GLP, ALCOA++, TAMU</p>
-          <span class="cert-tag">GMP</span>
-          <span class="cert-tag">HSE</span>
-          <span class="cert-tag">GLP</span>
-          <span class="cert-tag">ALCOA++</span>
+
+        <div class="info-card">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>JP Morgan &amp; Chase – Advanced MS Excel</li>
+            <li>Enovia – Spec Reader</li>
+            <li>P&amp;G – Generative AI</li>
+            <li>P&amp;G – Data Privacy Training</li>
+            <li>P&amp;G – GMP, HSE, Utility, GLP, ALCOA++, TAMU</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =========================
-       CONTACT
-  ========================= -->
+  <section id="fun-zone">
+    <div class="container reveal">
+      <h2 class="section-title">Fun Zone</h2>
+      <p class="section-subtitle">Take a break — play a game or try a tool. (Tip: click my avatar for confetti!)</p>
+
+      <div class="fun-grid">
+        <div class="fun-card">
+          <div class="icon">♟️</div>
+          <h3>Games</h3>
+          <p>Chess, Snake, Tetris, Memory, Reaction Test &amp; more.</p>
+          <a class="btn btn-ghost" href="games/index.html">Play Games</a>
+        </div>
+
+        <div class="fun-card">
+          <div class="icon">🎡</div>
+          <h3>Fun Tools</h3>
+          <p>Spin wheel, dice, pomodoro, password generator, quiz &amp; more.</p>
+          <a class="btn btn-ghost" href="fun/index.html">Open Tools</a>
+        </div>
+
+        <div class="fun-card">
+          <div class="icon">🧠</div>
+          <h3>GMP Quiz</h3>
+          <p>Test your quality &amp; GMP knowledge with a quick quiz.</p>
+          <a class="btn btn-ghost" href="fun/index.html#quiz">Take Quiz</a>
+        </div>
+
+        <div class="fun-card">
+          <div class="icon">⏱️</div>
+          <h3>Focus Timer</h3>
+          <p>Use a Pomodoro timer to stay focused.</p>
+          <a class="btn btn-ghost" href="fun/index.html#pomodoro">Start Timer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="container contact reveal">
-      <h2>Contact</h2>
-      <p>Open to quality, validation, and process improvement opportunities. Let’s connect.</p>
+      <h2 class="section-title">Contact</h2>
+      <p>Open to quality, validation, and process improvement opportunities. Let's connect.</p>
 
       <div class="contact-details">
         <span>📧 <a href="mailto:tyagihimanshu713@gmail.com">tyagihimanshu713@gmail.com</a></span>
@@ -981,20 +1015,23 @@
       </div>
 
       <div class="contact-links">
-        <a href="mailto:tyagihimanshu713@gmail.com" class="btn btn-primary">Email me</a>
-        <a href="https://wa.me/919680091289?text=Hi%20Himanshu%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp</a>
-        <a href="https://www.linkedin.com/in/himanshutyagi713/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
-        <a href="https://github.com/tyagi-himanshu" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        <a class="btn btn-primary" href="mailto:tyagihimanshu713@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://wa.me/919680091289?text=Hi%20Himanshu%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/himanshutyagi713/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/tyagi-himanshu" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      © <span id="year"></span> Himanshu Tyagi. Built with HTML, CSS, and a focus on quality.
-      · <a href="#dashboard">Dashboard</a>
+      © <span id="year"></span> Himanshu Tyagi. Built with HTML, CSS, and a little JS.
+      · <a href="games/index.html">Games</a> ·
+      <a href="fun/index.html">Fun Tools</a>
     </div>
   </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -1011,6 +1048,63 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const newTheme = isLight ? 'dark' : 'light';
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      themeToggle.textContent = newTheme === 'light' ? '☀️' : '🌙';
+    });
+
+    // Typing effect
+    const roles = [
+      'GMP & Compliance',
+      'Process Validation',
+      'CAPA & RCA',
+      'Data-Driven Quality'
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const typingEl = document.getElementById('typing');
+
+    function type() {
+      const current = roles[roleIndex];
+
+      typingEl.textContent = deleting
+        ? current.slice(0, charIndex - 1)
+        : current.slice(0, charIndex + 1);
+
+      let delay = deleting ? 40 : 70;
+
+      if (!deleting && charIndex === current.length) {
+        delay = 1600;
+        deleting = true;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 400;
+        charIndex = 0;
+      } else {
+        charIndex = deleting ? charIndex - 1 : charIndex + 1;
+      }
+
+      setTimeout(type, delay);
+    }
+
+    type();
+
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1022,17 +1116,22 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // KPI counter animation (Dashboard section)
-    const counters = document.querySelectorAll('.kpi-value[data-target]');
+    // Counter animation
+    const counters = document.querySelectorAll('.num[data-target]');
+
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+
         const el = entry.target;
         const target = Number(el.dataset.target);
         let count = 0;
-        const step = Math.max(1, Math.floor(target / 50));
+
+        const step = Math.max(1, Math.floor(target / 60));
+
         const timer = setInterval(() => {
           count += step;
+
           if (count >= target) {
             el.textContent = target;
             clearInterval(timer);
@@ -1040,15 +1139,34 @@
             el.textContent = count;
           }
         }, 20);
+
         counterObserver.unobserve(el);
       });
     }, { threshold: 0.5 });
 
     counters.forEach(counter => counterObserver.observe(counter));
 
-    // Confetti on avatar click
+    // Scroll progress + back to top
+    const backToTop = document.getElementById('backToTop');
+    const progress = document.getElementById('scrollProgress');
+
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      const scrolled = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+
+      progress.style.width = scrolled + '%';
+      backToTop.classList.toggle('show', window.scrollY > 500);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Confetti
     function launchConfetti(count = 90) {
-      const colors = ['#0B3C5D', '#1F6FB2', '#059669', '#D97706', '#DC2626', '#38BDF8'];
+      const colors = ['#58a6ff', '#3fb950', '#d29922', '#f85149', '#bc8cff', '#ff7b72'];
+
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'confetti';
@@ -1058,11 +1176,36 @@
         el.style.width = (6 + Math.random() * 8) + 'px';
         el.style.height = (8 + Math.random() * 10) + 'px';
         document.body.appendChild(el);
+
         setTimeout(() => el.remove(), 4000);
       }
     }
 
-    document.getElementById('avatar').addEventListener('click', () => launchConfetti());
+    document.getElementById('avatar').addEventListener('click', () => {
+      launchConfetti();
+    });
+
+    // Konami code easter egg
+    const konami = [
+      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+      'b', 'a'
+    ];
+
+    let konamiIndex = 0;
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === konami[konamiIndex]) {
+        konamiIndex++;
+      } else {
+        konamiIndex = 0;
+      }
+
+      if (konamiIndex === konami.length) {
+        launchConfetti(160);
+        konamiIndex = 0;
+      }
+    });
   </script>
 </body>
 </html>
