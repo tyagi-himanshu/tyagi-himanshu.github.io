@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROSYQUE — Royal for Every Woman | Traditional Indian Jewellery</title>
+  <meta name="description" content="ROSYQUE offers royal traditional Indian jewellery crafted with heritage elegance. Explore heritage necklace sets, kundan-style studs, and pearl drop earrings. Order easily via WhatsApp." />
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0b0c',
+            charcoal: '#141416',
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#e8c96b',
+              dark: '#9f7f1e'
+            },
+            ivory: '#f5f2eb'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0b0b0c;
+      --bg-charcoal: #141416;
+      --gold: #d4af37;
+      --gold-light: #e8c96b;
+      --ivory: #f5f2eb;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Black Marble Texture & Radial Spotlights */
+    .marble-bg {
+      background-color: #0b0b0c;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(232, 201, 107, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.025) 0%, transparent 55%),
+        linear-gradient(125deg, rgba(255,255,255,0.02) 0%, transparent 25%, rgba(212,175,55,0.025) 50%, transparent 75%, rgba(255,255,255,0.015) 100%);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 24, 28, 0.85), rgba(14, 14, 17, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(232, 201, 107, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7), 0 0 24px -10px rgba(212, 175, 55, 0.22);
+      transform: translateY(-4px);
+    }
+
+    /* Gold Shimmer Text */
+    .gold-gradient-text {
+      background: linear-gradient(120deg, #b89128 0%, #f3df93 40%, #d4af37 65%, #f7e6a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #c9a22e 0%, #e8c96b 50%, #b89128 100%);
+      color: #0b0b0c;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 25px -6px rgba(212, 175, 55, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0b0c; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
+
+    /* Accordion Transition */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Drawer & Modal Backdrop Animations */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      animation: pulse-ring 2.2s infinite;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="marble-bg min-h-screen antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- ==========================================
+       TOP ANNOUNCEMENT BAR
+  =========================================== -->
+  <div class="bg-charcoal/95 border-b border-gold/20 text-[11px] sm:text-xs tracking-wider text-center py-2 px-4 text-ivory/90">
+    Complimentary pan-India shipping on orders above <span class="text-gold-light font-semibold">₹1,999</span>
+    <span class="mx-2 text-gold/50">•</span>
+    Use code <span class="text-gold-light font-semibold">ROYAL10</span> for 10% off
+    <span class="hidden sm:inline">
+      <span class="mx-2 text-gold/50">•</span>
+      Cash on Delivery &amp; UPI via WhatsApp
+    </span>
+  </div>
+
+  <!-- ==========================================
+       STICKY HEADER
+  =========================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-gold/15 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex flex-col leading-none group">
+        <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-semibold gold-gradient-text">ROSYQUE</span>
+        <span class="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-ivory/60 mt-0.5 group-hover:text-gold-light transition-colors">Royal for Every Woman</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.18em] uppercase text-ivory/80">
+        <a href="#collection" class="hover:text-gold-light transition-colors">Collection</a>
+        <a href="#story" class="hover:text-gold-light transition-colors">Our Story</a>
+        <a href="#care-guide" class="hover:text-gold-light transition-colors">Care Guide</a>
+        <a href="#reviews" class="hover:text-gold-light transition-colors">Reviews</a>
+        <a href="#journal" class="hover:text-gold-light transition-colors">Journal</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-3">
+        <!-- Search Trigger -->
+        <button id="open-search-btn" aria-label="Search Jewellery" class="p-2.5 rounded-full text-ivory/80 hover:text-gold-light hover:bg-white/5 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-1.35z" />
+          </svg>
+        </button>
+
+        <!-- Wishlist Trigger -->
+        <button id="open-wishlist-btn" aria-label="View Wishlist" class="relative p-2.5 rounded-full text-ivory/80 hover:text-gold-light hover:bg-white/5 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button id="open-cart-btn" aria-label="Open Shopping Bag" class="relative flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-gold/35 bg-charcoal/80 hover:border-gold hover:bg-gold/10 transition-all text-xs tracking-widest uppercase">
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span class="hidden sm:inline text-ivory">Bag</span>
+          <span id="cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       LIVE SEARCH OVERLAY
+  =========================================== -->
+  <div id="search-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-lg flex flex-col pt-24 px-4">
+    <div class="max-w-2xl w-full mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-serif text-2xl gold-gradient-text tracking-wide">Search ROSYQUE</span>
+        <button id="close-search-btn" class="p-2 rounded-full text-ivory/70 hover:text-gold-light hover:bg-white/5 transition-colors" aria-label="Close Search">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="relative">
+        <input id="search-input" type="text" placeholder="Search ruby, emerald, kundan studs, jhumka, necklace..." class="w-full bg-charcoal border border-gold/40 rounded-2xl px-5 py-4 pl-12 text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold transition-colors text-base" />
+        <svg class="w-5 h-5 text-gold-light absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-1.35z" />
+        </svg>
+      </div>
+      <div id="search-results" class="mt-6 space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-gold/10">
+      <!-- Decorative Spotlight Glows -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-gold/10 blur-[110px]"></div>
+
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal visible">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-[11px] uppercase tracking-[0.22em] text-gold-light mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+            Heritage Craftsmanship • Est. India
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight text-ivory">
+            Royal for <br class="hidden sm:block" />
+            <span class="gold-gradient-text italic font-medium">Every Woman.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-ivory/75 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Your Beauty. Your Confidence. Our Promise. Discover intricately crafted traditional Indian necklaces, pearl-trimmed jhumkas, and radiant kundan-style studs designed to turn every occasion into a royal memory.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#collection" class="gold-btn w-full sm:w-auto px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-center">
+              Explore Collection
+            </a>
+            <button id="hero-whatsapp-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-gold/40 bg-charcoal/70 hover:bg-gold/10 hover:border-gold text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center gap-2.5">
+              <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              Order on WhatsApp
+            </button>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="mt-10 pt-8 border-t border-gold/15 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="font-serif text-xl sm:text-2xl text-gold-light font-semibold">4.9★</div>
+              <div class="text-[11px] text-ivory/55 uppercase tracking-wider mt-0.5">Loved by Brides</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl sm:text-2xl text-gold-light font-semibold">Pan-India</div>
+              <div class="text-[11px] text-ivory/55 uppercase tracking-wider mt-0.5">Insured Shipping</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl sm:text-2xl text-gold-light font-semibold">1-Tap</div>
+              <div class="text-[11px] text-ivory/55 uppercase tracking-wider mt-0.5">WhatsApp Order</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Card -->
+        <div class="lg:col-span-5 reveal visible">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold-light/90 mb-4">
+              <span>Signature Piece</span>
+              <span>Limited Stock</span>
+            </div>
+            <div id="hero-featured-art" class="w-full aspect-square rounded-2xl bg-gradient-to-b from-[#1a1814] via-[#100f0d] to-[#0b0b0c] border border-gold/20 flex items-center justify-center p-6"></div>
+            <div class="mt-6 flex items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif text-2xl text-ivory font-medium leading-snug">Layered Ruby &amp; Emerald Heritage Set</h2>
+                <p class="text-xs text-ivory/60 mt-1">Necklace + matching earrings • Pearl detailing</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-serif text-2xl text-gold-light font-semibold">₹4,499</div>
+                <button onclick="openQuickView(1)" class="text-[11px] uppercase tracking-wider text-gold-light underline underline-offset-4 hover:text-ivory transition-colors mt-1">
+                  Quick View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PRODUCT COLLECTION
+    =========================================== -->
+    <section id="collection" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold-light">Curated Catalogue</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">The Royal Collection</h2>
+        <p class="text-sm sm:text-base text-ivory/65 mt-3 font-light">Hand-picked silhouettes finished in antique gold plating, rich stone accents, and luminous pearls.</p>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-gold/15 reveal">
+        <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="sort-select" class="text-xs uppercase tracking-wider text-ivory/55">Sort:</label>
+          <select id="sort-select" class="bg-charcoal border border-gold/30 rounded-full px-4 py-2 text-xs text-ivory focus:outline-none focus:border-gold cursor-pointer">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         BRAND STORY & CRAFTSMANSHIP
+    =========================================== -->
+    <section id="story" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-gold/15 bg-charcoal/40">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center reveal">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-gold-light">Our Philosophy</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2 leading-tight">
+            Your Beauty. Your Confidence.<br />
+            <span class="gold-gradient-text italic">Our Promise.</span>
+          </h2>
+          <p class="mt-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light">
+            ROSYQUE was born from a simple belief: every woman deserves to feel effortlessly regal—whether she is dressing for a grand wedding celebration, a festive family evening, or an intimate gathering.
+          </p>
+          <p class="mt-4 text-sm sm:text-base text-ivory/70 leading-relaxed font-light">
+            Each piece balances traditional Indian artistry with lightweight, modern comfort. From deep ruby and emerald tones to pearl-bordered silhouettes, every ornament is inspected by hand and packed in a signature velvet keepsake box.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-4">✦</div>
+            <h3 class="font-serif text-xl text-ivory font-medium">Skin-Friendly Finish</h3>
+            <p class="text-xs text-ivory/60 mt-2 leading-relaxed">Nickel-free, smooth-backed settings designed for long festive wear without irritation.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-4">◈</div>
+            <h3 class="font-serif text-xl text-ivory font-medium">Keepsake Packaging</h3>
+            <p class="text-xs text-ivory/60 mt-2 leading-relaxed">Delivered in protective cushioned boxes ready for gifting or heirloom storage.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-4">❖</div>
+            <h3 class="font-serif text-xl text-ivory font-medium">Direct WhatsApp Care</h3>
+            <p class="text-xs text-ivory/60 mt-2 leading-relaxed">Get styling advice, close-up videos, and instant order confirmation on WhatsApp.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light mb-4">✧</div>
+            <h3 class="font-serif text-xl text-ivory font-medium">Quality Checked</h3>
+            <p class="text-xs text-ivory/60 mt-2 leading-relaxed">Every clasp, stone, and pearl drop is individually verified prior to dispatch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         JEWELLERY CARE GUIDE (ACCORDION)
+    =========================================== -->
+    <section id="care-guide" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="text-center reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold-light">Preserve the Shine</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">Jewellery Care Guide</h2>
+      </div>
+
+      <div class="mt-10 space-y-3 reveal" id="care-accordion">
+        <div class="accordion-item glass-card rounded-2xl open">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+            <span class="font-serif text-xl text-ivory">1. Keep away from perfumes &amp; sprays</span>
+            <span class="accordion-icon text-gold-light text-2xl leading-none transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-5 pb-5">
+            <p class="text-sm text-ivory/70 font-light leading-relaxed">Always wear your ROSYQUE jewellery last—after applying perfumes, hairsprays, lotions, or makeup. Alcohol and moisture can dull the antique gold plating and pearls over time.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card rounded-2xl">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+            <span class="font-serif text-xl text-ivory">2. Store in airtight velvet pouches</span>
+            <span class="accordion-icon text-gold-light text-2xl leading-none transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-5 pb-5">
+            <p class="text-sm text-ivory/70 font-light leading-relaxed">Wipe gently with a dry, soft microfibre cloth after each wear and store pieces separately inside ziplock bags or your cushioned ROSYQUE box to prevent scratches.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card rounded-2xl">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left">
+            <span class="font-serif text-xl text-ivory">3. Avoid water, swimming &amp; workouts</span>
+            <span class="accordion-icon text-gold-light text-2xl leading-none transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-5 pb-5">
+            <p class="text-sm text-ivory/70 font-light leading-relaxed">Remove your necklaces, studs, and pearl jhumkas before showering, swimming, or exercising. Sweat and humidity accelerate oxidation on handcrafted stone settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CUSTOMER REVIEWS
+    =========================================== -->
+    <section id="reviews" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gold/15 bg-charcoal/30">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-gold-light">Client Stories</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">Adored Across India</h2>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-6 reveal">
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-gold-light tracking-widest text-sm">★★★★★</div>
+              <p class="mt-4 text-sm text-ivory/80 font-light leading-relaxed italic">
+                “The Layered Ruby &amp; Emerald Heritage Set looked truly royal at my sister’s sangeet. Ordering on WhatsApp was effortless and it arrived neatly boxed in Hyderabad within 3 days.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gold/10">
+              <div class="font-serif text-lg text-ivory">Ananya Reddy</div>
+              <div class="text-[11px] uppercase tracking-wider text-ivory/50">Hyderabad • Verified Buyer</div>
+            </div>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-gold-light tracking-widest text-sm">★★★★★</div>
+              <p class="mt-4 text-sm text-ivory/80 font-light leading-relaxed italic">
+                “I bought the Emerald Green and Ruby Red Kundan Studs for festive gifting. The finish looks way more expensive than ₹799! Lightweight and comfortable all evening.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gold/10">
+              <div class="font-serif text-lg text-ivory">Meera Nair</div>
+              <div class="text-[11px] uppercase tracking-wider text-ivory/50">Bengaluru • Verified Buyer</div>
+            </div>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-gold-light tracking-widest text-sm">★★★★★</div>
+              <p class="mt-4 text-sm text-ivory/80 font-light leading-relaxed italic">
+                “The Pearl-Trimmed Jhumka Drop Earrings complement every silk saree I own. Love that I could confirm COD directly via WhatsApp with such warm service.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gold/10">
+              <div class="font-serif text-lg text-ivory">Priya Sharma</div>
+              <div class="text-[11px] uppercase tracking-wider text-ivory/50">Jaipur • Verified Buyer</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INSTAGRAM & JOURNAL PREVIEW
+    =========================================== -->
+    <section id="journal" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-8 reveal">
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-light">Instagram • @rosyque.jewels</span>
+            <h3 class="font-serif text-3xl text-ivory mt-2">Styling Reels &amp; New Drops</h3>
+            <p class="text-sm text-ivory/65 mt-3 font-light leading-relaxed">Follow our editorial lookbook for daily styling inspiration, close-up sparkle videos, and early access to limited festive releases.</p>
+          </div>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold-light hover:text-ivory transition-colors">
+            Visit Instagram <span>→</span>
+          </a>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-light">The ROSYQUE Journal</span>
+            <h3 class="font-serif text-3xl text-ivory mt-2">Guides for Brides &amp; Festive Dressing</h3>
+            <p class="text-sm text-ivory/65 mt-3 font-light leading-relaxed">Read our latest style notes on pairing emerald &amp; ruby accents with Kanjeevaram silks, Banarasi weaves, and pastel lehengas.</p>
+          </div>
+          <a href="https://blogspot.com" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold-light hover:text-ivory transition-colors">
+            Read Journal <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+  <footer class="border-t border-gold/20 bg-obsidian/95 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <div class="font-serif text-2xl tracking-[0.22em] gold-gradient-text font-semibold">ROSYQUE</div>
+        <div class="text-xs text-ivory/55 mt-1">Royal for Every Woman • Your Beauty. Your Confidence. Our Promise.</div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-ivory/65">
+        <a href="#collection" class="hover:text-gold-light transition-colors">Shop</a>
+        <a href="#story" class="hover:text-gold-light transition-colors">About</a>
+        <a href="#care-guide" class="hover:text-gold-light transition-colors">Care Guide</a>
+        <a href="#reviews" class="hover:text-gold-light transition-colors">Reviews</a>
+      </div>
+      <div class="text-xs text-ivory/45">© <span id="year"></span> ROSYQUE. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       QUICK VIEW PRODUCT MODAL
+  =========================================== -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto relative border border-gold/30">
+      <button id="close-quick-view" aria-label="Close Modal" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-obsidian/80 text-ivory/80 hover:text-gold-light border border-gold/20 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="quick-view-content" class="grid md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SLIDE-OVER SHOPPING CART & WHATSAPP CHECKOUT
+  =========================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0f0f12] border-l border-gold/25 flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-gold/15 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl text-ivory">Your Royal Bag</h2>
+        <p id="cart-subtitle" class="text-[11px] uppercase tracking-wider text-ivory/50">0 items selected</p>
+      </div>
+      <button id="close-cart-btn" aria-label="Close Cart" class="p-2 rounded-full text-ivory/70 hover:text-gold-light hover:bg-white/5 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-5 py-3 bg-charcoal/80 border-b border-gold/10">
+      <p id="shipping-text" class="text-xs text-ivory/80 mb-2">Add ₹1,999 more for complimentary shipping</p>
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Cart Items -->
+      <div id="cart-items-list" class="space-y-4"></div>
+
+      <!-- Promo Code -->
+      <div id="promo-section" class="hidden pt-4 border-t border-gold/15">
+        <label class="text-[11px] uppercase tracking-wider text-ivory/60 block mb-2">Promo Code (Try: ROYAL10)</label>
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="Enter code" class="flex-1 bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2 text-xs text-ivory uppercase focus:outline-none focus:border-gold" />
+          <button id="apply-promo-btn" class="px-4 py-2 rounded-xl border border-gold/40 text-xs uppercase tracking-wider text-gold-light hover:bg-gold/10 transition-colors">Apply</button>
+        </div>
+      </div>
+
+      <!-- Summary Breakdown -->
+      <div id="cart-summary" class="hidden pt-4 border-t border-gold/15 space-y-2 text-sm">
+        <div class="flex justify-between text-ivory/75">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div id="summary-discount-row" class="hidden flex justify-between text-emerald-400">
+          <span>Discount (ROYAL10)</span>
+          <span id="summary-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-ivory/75">
+          <span>Shipping</span>
+          <span id="summary-shipping">₹99</span>
+        </div>
+        <div class="flex justify-between text-base font-semibold text-gold-light pt-2 border-t border-gold/10">
+          <span>Total Payable</span>
+          <span id="summary-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- WhatsApp Checkout Form -->
+      <form id="whatsapp-checkout-form" class="hidden pt-4 border-t border-gold/15 space-y-3">
+        <h3 class="font-serif text-xl text-ivory">Delivery Details for WhatsApp</h3>
+        <input id="cust-name" type="text" required placeholder="Full Name *" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold" />
+        <input id="cust-city" type="text" required placeholder="City &amp; State *" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold" />
+        <textarea id="cust-address" rows="2" required placeholder="Complete Delivery Address &amp; Pincode *" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold"></textarea>
+        <select id="cust-payment" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold">
+          <option value="UPI (GPay / PhonePe / Paytm)">Payment: UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Partial COD">Payment: Partial COD</option>
+          <option value="Full COD">Payment: Full Cash on Delivery (COD)</option>
+        </select>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-obsidian font-semibold text-xs uppercase tracking-[0.16em] transition-all flex items-center justify-center gap-2 shadow-lg">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Complete Order on WhatsApp
+        </button>
+
+        <button type="button" id="copy-summary-btn" class="w-full py-2.5 rounded-full border border-gold/35 text-xs uppercase tracking-wider text-gold-light hover:bg-gold/10 transition-colors">
+          Copy Order Summary
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       WISHLIST DRAWER
+  =========================================== -->
+  <div id="wishlist-backdrop" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="wishlist-drawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-[#0f0f12] border-l border-gold/25 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-gold/15 flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-ivory">Saved Wishlist</h2>
+      <button id="close-wishlist-btn" class="p-2 rounded-full text-ivory/70 hover:text-gold-light hover:bg-white/5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  </aside>
+
+  <!-- ==========================================
+       FLOATING WHATSAPP & SCROLL TO TOP
+  =========================================== -->
+  <button id="scroll-top-btn" aria-label="Scroll to top" class="fixed bottom-24 right-5 z-30 hidden p-3 rounded-full bg-charcoal border border-gold/35 text-gold-light shadow-xl hover:bg-gold hover:text-obsidian transition-all">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <button id="floating-whatsapp-btn" aria-label="Chat on WhatsApp" class="whatsapp-pulse fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-[#25D366] text-obsidian flex items-center justify-center shadow-2xl hover:scale-105 transition-transform">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none"></div>
+
+  <!-- ==========================================
+       APPLICATION SCRIPT
+  =========================================== -->
+  <script>
+    /**
+     * EASY OWNER CONFIGURATION
+     * Change whatsappNumber (country code + number, no + or spaces) to receive orders on your WhatsApp.
+     */
+    const CONFIG = {
+      brandName: 'ROSYQUE',
+      whatsappNumber: '919876543210',
+      freeShippingThreshold: 1999,
+      shippingFee: 99,
+      promoCode: 'ROYAL10',
+      promoDiscountPercent: 10
+    };
+
+    /**
+     * PRODUCT CATALOGUE
+     * To replace SVG illustrations with real photos later, add: image: 'images/your-photo.jpg'
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Layered Ruby & Emerald Heritage Necklace Set',
+        category: 'Necklace Sets',
+        price: 4499,
+        badge: 'Bestseller',
+        stock: 'In Stock • 4 left',
+        stoneColor: '#9b1c31',
+        secondaryColor: '#0e6b4e',
+        accentDots: ['#9b1c31', '#0e6b4e', '#f5f2eb'],
+        svgType: 'necklace',
+        description: 'An heirloom-inspired layered necklace crafted with rich ruby and emerald-toned stones, luminous pearl borders, and a matching pair of drop earrings.',
+        details: 'Includes necklace + matching earrings • Antique gold finish • Adjustable silk dori'
+      },
+      {
+        id: 2,
+        name: 'Statement Ruby & Pearl Drop Earrings',
+        category: 'Drop Earrings',
+        price: 1299,
+        badge: 'Trending',
+        stock: 'In Stock',
+        stoneColor: '#a3162b',
+        secondaryColor: '#e8c96b',
+        accentDots: ['#a3162b', '#f5f2eb'],
+        svgType: 'drop',
+        description: 'Regal statement drops featuring deep crimson cabochons haloed in champagne gold and suspended with delicate freshwater-style pearl clusters.',
+        details: 'Push-back closure • Lightweight festive build • Velvet box included'
+      },
+      {
+        id: 3,
+        name: 'Emerald Green Kundan-Style Studs',
+        category: 'Studs',
+        price: 799,
+        badge: 'Classic',
+        stock: 'In Stock',
+        stoneColor: '#0e6b4e',
+        secondaryColor: '#d4af37',
+        accentDots: ['#0e6b4e', '#e8c96b'],
+        svgType: 'stud',
+        description: 'Intricate kundan-inspired studs centered with lush emerald green stones, framed with antique gold beadwork for effortless everyday elegance.',
+        details: 'Hypoallergenic post • Everyday & festive ready • Secure push back'
+      },
+      {
+        id: 4,
+        name: 'Ruby Red Kundan-Style Studs',
+        category: 'Studs',
+        price: 799,
+        badge: 'Popular',
+        stock: 'In Stock',
+        stoneColor: '#a11a2d',
+        secondaryColor: '#d4af37',
+        accentDots: ['#a11a2d', '#e8c96b'],
+        svgType: 'stud',
+        description: 'Classic crimson ruby-toned studs surrounded by delicate kundan-style petals—pairs seamlessly with traditional sarees and kurtas.',
+        details: 'Hypoallergenic post • Antique gold setting • Velvet pouch'
+      },
+      {
+        id: 5,
+        name: 'Royal Purple Kundan-Style Studs',
+        category: 'Studs',
+        price: 799,
+        badge: 'New',
+        stock: 'In Stock',
+        stoneColor: '#5b2c6f',
+        secondaryColor: '#d4af37',
+        accentDots: ['#5b2c6f', '#e8c96b'],
+        svgType: 'stud',
+        description: 'Rich amethyst-purple stones set in a scalloped gold halo for a regal pop of colour on evening silhouettes.',
+        details: 'Hypoallergenic post • Lightweight comfort • Velvet pouch'
+      },
+      {
+        id: 6,
+        name: 'Midnight Black Kundan-Style Studs',
+        category: 'Studs',
+        price: 799,
+        badge: 'Versatile',
+        stock: 'In Stock',
+        stoneColor: '#1f2024',
+        secondaryColor: '#d4af37',
+        accentDots: ['#1f2024', '#e8c96b'],
+        svgType: 'stud',
+        description: 'Timeless onyx-black stone studs edged in gleaming gold detailing—effortlessly elevates both monochrome and festive attire.',
+        details: 'Hypoallergenic post • Scratch-resistant glaze • Velvet pouch'
+      },
+      {
+        id: 7,
+        name: 'Crystal Clear Kundan-Style Studs',
+        category: 'Studs',
+        price: 799,
+        badge: 'Minimalist',
+        stock: 'In Stock',
+        stoneColor: '#eef2f6',
+        secondaryColor: '#d4af37',
+        accentDots: ['#eef2f6', '#e8c96b'],
+        svgType: 'stud',
+        description: 'Radiant crystal-clear stones set in classic antique gold for a luminous, diamond-like finish that complements every outfit.',
+        details: 'Hypoallergenic post • High-clarity stone • Velvet pouch'
+      },
+      {
+        id: 8,
+        name: 'Pearl-Trimmed Traditional Jhumka Drop Earrings',
+        category: 'Drop Earrings',
+        price: 1499,
+        badge: 'Heritage',
+        stock: 'In Stock • 6 left',
+        stoneColor: '#d4af37',
+        secondaryColor: '#f5f2eb',
+        accentDots: ['#d4af37', '#f5f2eb', '#9b1c31'],
+        svgType: 'jhumka',
+        description: 'Graceful dome-shaped jhumkas adorned with fine filigree motifs, subtle ruby accents, and a swaying fringe of luminous white pearls.',
+        details: 'Hand-finished pearl drops • Lightweight bell design • Keepsake box'
+      }
+    ];
+
+    /**
+     * BESPOKE INLINE SVG JEWELLERY ILLUSTRATIONS
+     * Ensures crisp retina rendering & zero broken images on GitHub Pages.
+     */
+    function getProductArtwork(product) {
+      if (product.image) {
+        return `<img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover rounded-xl" />`;
+      }
+      if (product.svgType === 'necklace') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_12px_24px_rgba(212,175,55,0.22)]">
+            <defs>
+              <linearGradient id="goldGrad-${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e6a8"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8f6f18"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Necklace Strand -->
+            <path d="M40 36 C 55 150, 185 150, 200 36" fill="none" stroke="url(#goldGrad-${product.id})" stroke-width="5" stroke-linecap="round"/>
+            <path d="M58 46 C 72 126, 168 126, 182 46" fill="none" stroke="url(#goldGrad-${product.id})" stroke-width="3" stroke-dasharray="2 6"/>
+            <!-- Pearl Dots along Outer Curve -->
+            <circle cx="70" cy="118" r="4" fill="#f5f2eb"/>
+            <circle cx="88" cy="134" r="4" fill="#f5f2eb"/>
+            <circle cx="152" cy="134" r="4" fill="#f5f2eb"/>
+            <circle cx="170" cy="118" r="4" fill="#f5f2eb"/>
+            <!-- Ruby & Emerald Side Stones -->
+            <circle cx="78" cy="108" r="6" fill="#0e6b4e" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <circle cx="162" cy="108" r="6" fill="#0e6b4e" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <circle cx="98" cy="126" r="6" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <circle cx="142" cy="126" r="6" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <!-- Center Pendant -->
+            <path d="M120 118 L142 146 L120 176 L98 146 Z" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="4"/>
+            <circle cx="120" cy="146" r="9" fill="#0e6b4e" stroke="url(#goldGrad-${product.id})" stroke-width="2.5"/>
+            <circle cx="120" cy="186" r="5" fill="#f5f2eb"/>
+            <circle cx="105" cy="172" r="3.5" fill="#f5f2eb"/>
+            <circle cx="135" cy="172" r="3.5" fill="#f5f2eb"/>
+            <!-- Matching Earrings -->
+            <circle cx="52" cy="166" r="8" fill="#0e6b4e" stroke="url(#goldGrad-${product.id})" stroke-width="2.5"/>
+            <path d="M52 178 L60 194 L52 208 L44 194 Z" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <circle cx="52" cy="214" r="3.5" fill="#f5f2eb"/>
+            <circle cx="188" cy="166" r="8" fill="#0e6b4e" stroke="url(#goldGrad-${product.id})" stroke-width="2.5"/>
+            <path d="M188 178 L196 194 L188 208 L180 194 Z" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="2"/>
+            <circle cx="188" cy="214" r="3.5" fill="#f5f2eb"/>
+          </svg>`;
+      }
+      if (product.svgType === 'drop') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_12px_24px_rgba(212,175,55,0.22)]">
+            <defs>
+              <linearGradient id="goldGrad-${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e6a8"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8f6f18"/>
+              </linearGradient>
+            </defs>
+            <!-- Left Drop -->
+            <circle cx="80" cy="64" r="16" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="4"/>
+            <path d="M80 86 C106 116, 108 148, 80 164 C52 148, 54 116, 80 86 Z" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="4.5"/>
+            <circle cx="80" cy="176" r="6" fill="#f5f2eb"/>
+            <circle cx="62" cy="162" r="4.5" fill="#f5f2eb"/>
+            <circle cx="98" cy="162" r="4.5" fill="#f5f2eb"/>
+            <!-- Right Drop -->
+            <circle cx="160" cy="64" r="16" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="4"/>
+            <path d="M160 86 C186 116, 188 148, 160 164 C132 148, 134 116, 160 86 Z" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="4.5"/>
+            <circle cx="160" cy="176" r="6" fill="#f5f2eb"/>
+            <circle cx="142" cy="162" r="4.5" fill="#f5f2eb"/>
+            <circle cx="178" cy="162" r="4.5" fill="#f5f2eb"/>
+          </svg>`;
+      }
+      if (product.svgType === 'jhumka') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_12px_24px_rgba(212,175,55,0.22)]">
+            <defs>
+              <linearGradient id="goldGrad-${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e6a8"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8f6f18"/>
+              </linearGradient>
+            </defs>
+            <!-- Left Jhumka -->
+            <circle cx="78" cy="66" r="13" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="4"/>
+            <path d="M46 146 C46 98, 110 98, 110 146 Z" fill="url(#goldGrad-${product.id})" stroke="#f7e6a8" stroke-width="1.5"/>
+            <circle cx="52" cy="156" r="4.5" fill="#f5f2eb"/>
+            <circle cx="65" cy="160" r="4.5" fill="#f5f2eb"/>
+            <circle cx="78" cy="162" r="5" fill="#f5f2eb"/>
+            <circle cx="91" cy="160" r="4.5" fill="#f5f2eb"/>
+            <circle cx="104" cy="156" r="4.5" fill="#f5f2eb"/>
+            <!-- Right Jhumka -->
+            <circle cx="162" cy="66" r="13" fill="#9b1c31" stroke="url(#goldGrad-${product.id})" stroke-width="4"/>
+            <path d="M130 146 C130 98, 194 98, 194 146 Z" fill="url(#goldGrad-${product.id})" stroke="#f7e6a8" stroke-width="1.5"/>
+            <circle cx="136" cy="156" r="4.5" fill="#f5f2eb"/>
+            <circle cx="149" cy="160" r="4.5" fill="#f5f2eb"/>
+            <circle cx="162" cy="162" r="5" fill="#f5f2eb"/>
+            <circle cx="175" cy="160" r="4.5" fill="#f5f2eb"/>
+            <circle cx="188" cy="156" r="4.5" fill="#f5f2eb"/>
+          </svg>`;
+      }
+      // Studs
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_12px_24px_rgba(212,175,55,0.22)]">
+          <defs>
+            <linearGradient id="goldGrad-${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e6a8"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#8f6f18"/>
+            </linearGradient>
+          </defs>
+          <!-- Left Stud -->
+          <circle cx="80" cy="120" r="34" fill="none" stroke="url(#goldGrad-${product.id})" stroke-width="4" stroke-dasharray="6 5"/>
+          <circle cx="80" cy="120" r="24" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="5"/>
+          <circle cx="72" cy="112" r="5" fill="rgba(255,255,255,0.28)"/>
+          <!-- Right Stud -->
+          <circle cx="160" cy="120" r="34" fill="none" stroke="url(#goldGrad-${product.id})" stroke-width="4" stroke-dasharray="6 5"/>
+          <circle cx="160" cy="120" r="24" fill="${product.stoneColor}" stroke="url(#goldGrad-${product.id})" stroke-width="5"/>
+          <circle cx="152" cy="112" r="5" fill="rgba(255,255,255,0.28)"/>
+        </svg>`;
+    }
+
+    // State persisted in localStorage
+    let state = {
+      cart: JSON.parse(localStorage.getItem('rosyque_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('rosyque_wishlist') || '[]'),
+      category: 'All',
+      sort: 'featured',
+      promoApplied: false
+    };
+
+    const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+    function saveState() {
+      localStorage.setItem('rosyque_cart', JSON.stringify(state.cart));
+      localStorage.setItem('rosyque_wishlist', JSON.stringify(state.wishlist));
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-5 py-2.5 rounded-full bg-charcoal border border-gold/50 text-xs text-ivory shadow-2xl transition-all duration-300 translate-y-2 opacity-0';
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // Categories & Product Grid
+    function renderCategories() {
+      const categories = ['All', 'Necklace Sets', 'Drop Earrings', 'Studs'];
+      const container = document.getElementById('category-filters');
+      container.innerHTML = categories.map(cat => {
+        const active = state.category === cat;
+        return `
+          <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all border ${
+            active
+              ? 'bg-gold text-obsidian border-gold font-semibold'
+              : 'bg-charcoal/70 text-ivory/80 border-gold/25 hover:border-gold/60'
+          }">${cat}</button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      let filtered = state.category === 'All'
+        ? [...PRODUCTS]
+        : PRODUCTS.filter(p => p.category === state.category);
+
+      if (state.sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (state.sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = filtered.map(product => {
+        const wished = state.wishlist.includes(product.id);
+        return `
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative p-5 bg-gradient-to-b from-[#1a1814] to-[#0e0e11] aspect-square flex items-center justify-center group cursor-pointer" onclick="openQuickView(${product.id})">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] uppercase tracking-wider text-gold-light">${product.badge}</span>
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist(${product.id})" aria-label="Toggle Wishlist" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/80 border border-gold/20 flex items-center justify-center hover:border-gold transition-colors">
+                <svg class="w-4 h-4 ${wished ? 'text-rose-500 fill-rose-500' : 'text-ivory/80'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+              <div class="w-4/5 h-4/5 transition-transform duration-500 group-hover:scale-105">
+                ${getProductArtwork(product)}
+              </div>
+              <span class="absolute bottom-3 px-3 py-1 rounded-full bg-obsidian/85 border border-gold/25 text-[10px] uppercase tracking-wider text-ivory/80 opacity-0 group-hover:opacity-100 transition-opacity">Quick View</span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.2em] text-gold-light/80">${product.category}</div>
+                <h3 class="font-serif text-xl text-ivory mt-1 leading-snug cursor-pointer hover:text-gold-light transition-colors" onclick="openQuickView(${product.id})">${product.name}</h3>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-gold/10 flex items-center justify-between gap-2">
+                <span class="font-serif text-2xl text-gold-light font-semibold">${formatINR(product.price)}</span>
+                <button onclick="addToCart(${product.id})" class="px-4 py-2 rounded-full border border-gold/40 text-[11px] uppercase tracking-wider text-ivory hover:bg-gold hover:text-obsidian font-medium transition-all">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Cart Management
+    function addToCart(id, qty = 1) {
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id, qty });
+      }
+      saveState();
+      updateBadgesAndCart();
+      const prod = PRODUCTS.find(p => p.id === id);
+      showToast(`Added "${prod.name}" to bag`);
+    }
+
+    function updateQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      updateBadgesAndCart();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      updateBadgesAndCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * (CONFIG.promoDiscountPercent / 100)) : 0;
+      const afterDiscount = subtotal - discount;
+      const shipping = subtotal === 0 ? 0 : (afterDiscount >= CONFIG.freeShippingThreshold ? 0 : CONFIG.shippingFee);
+      return { subtotal, discount, shipping, total: afterDiscount + shipping };
+    }
+
+    function updateBadgesAndCart() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-subtitle').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'} selected`;
+
+      const wishBadge = document.getElementById('wishlist-badge');
+      wishBadge.textContent = state.wishlist.length;
+      wishBadge.classList.toggle('hidden', state.wishlist.length === 0);
+
+      const listEl = document.getElementById('cart-items-list');
+      const promoSec = document.getElementById('promo-section');
+      const summarySec = document.getElementById('cart-summary');
+      const formSec = document.getElementById('whatsapp-checkout-form');
+
+      const { subtotal, discount, shipping, total } = getCartTotals();
+
+      // Free shipping bar
+      const remaining = Math.max(0, CONFIG.freeShippingThreshold - (subtotal - discount));
+      const pct = Math.min(100, ((subtotal - discount) / CONFIG.freeShippingThreshold) * 100);
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-text').innerHTML = remaining === 0 && subtotal > 0
+        ? `<span class="text-emerald-400">You unlocked complimentary pan-India shipping!</span>`
+        : `Add <span class="text-gold-light font-semibold">${formatINR(remaining)}</span> more for complimentary shipping`;
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-12 text-ivory/50 text-sm">Your royal bag is currently empty.<br/>Explore the collection to add pieces.</div>`;
+        promoSec.classList.add('hidden');
+        summarySec.classList.add('hidden');
+        formSec.classList.add('hidden');
+        return;
+      }
+
+      promoSec.classList.remove('hidden');
+      summarySec.classList.remove('hidden');
+      formSec.classList.remove('hidden');
+
+      listEl.innerHTML = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl bg-charcoal border border-gold/15">
+            <div class="w-16 h-16 rounded-xl bg-obsidian p-1.5 shrink-0">${getProductArtwork(p)}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between gap-2">
+                <h4 class="font-serif text-base text-ivory truncate">${p.name}</h4>
+                <button onclick="removeFromCart(${p.id})" class="text-ivory/40 hover:text-rose-400 text-xs">✕</button>
+              </div>
+              <div class="text-xs text-gold-light mt-0.5">${formatINR(p.price)}</div>
+              <div class="mt-2 flex items-center gap-2">
+                <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 rounded-full border border-gold/30 text-xs hover:bg-gold/15">−</button>
+                <span class="text-xs w-5 text-center">${item.qty}</span>
+                <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 rounded-full border border-gold/30 text-xs hover:bg-gold/15">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summary-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('summary-discount-row').classList.toggle('hidden', discount === 0);
+      document.getElementById('summary-discount').textContent = '-' + formatINR(discount);
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'Complimentary' : formatINR(shipping);
+      document.getElementById('summary-total').textContent = formatINR(total);
+    }
+
+    // Wishlist
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter(x => x !== id);
+        showToast('Removed from wishlist');
+      } else {
+        state.wishlist.push(id);
+        showToast('Saved to wishlist');
+      }
+      saveState();
+      updateBadgesAndCart();
+      renderProducts();
+      renderWishlistDrawer();
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlist-items-list');
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-ivory/50 text-sm">No saved pieces yet. Tap the heart icon on any design you love.</div>`;
+        return;
+      }
+      container.innerHTML = state.wishlist.map(id => {
+        const p = PRODUCTS.find(prod => prod.id === id);
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-charcoal border border-gold/15 items-center">
+            <div class="w-16 h-16 rounded-xl bg-obsidian p-1.5 shrink-0">${getProductArtwork(p)}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-serif text-base text-ivory truncate">${p.name}</div>
+              <div class="text-xs text-gold-light">${formatINR(p.price)}</div>
+              <div class="flex gap-2 mt-2">
+                <button onclick="addToCart(${p.id}); openCartDrawer();" class="px-3 py-1 rounded-full bg-gold text-obsidian text-[10px] font-semibold uppercase tracking-wider">Move to Bag</button>
+                <button onclick="toggleWishlist(${p.id})" class="px-2 py-1 text-[10px] text-ivory/50 hover:text-rose-400">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Quick View Modal
+    function openQuickView(id) {
+      const p = PRODUCTS.find(prod => prod.id === id);
+      const modal = document.getElementById('quick-view-modal');
+      const dots = p.accentDots.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:${c}"></span>`).join('');
+      const waDirect = encodeURIComponent(`Hello ${CONFIG.brandName}! I would like to order:\n• ${p.name} (${formatINR(p.price)})\nPlease share availability & payment details.`);
+
+      document.getElementById('quick-view-content').innerHTML = `
+        <div class="p-8 bg-gradient-to-b from-[#1a1814] to-[#0e0e11] flex items-center justify-center rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+          <div class="w-full max-w-[280px] aspect-square">${getProductArtwork(p)}</div>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-gold-light">
+              <span>${p.category}</span>
+              <span class="text-emerald-400">${p.stock}</span>
+            </div>
+            <h2 class="font-serif text-3xl text-ivory mt-2 leading-tight">${p.name}</h2>
+            <div class="font-serif text-3xl text-gold-light font-semibold mt-3">${formatINR(p.price)}</div>
+            <p class="text-sm text-ivory/75 mt-4 font-light leading-relaxed">${p.description}</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-ivory/50 mr-1">Stone Palette:</span>
+              ${dots}
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-charcoal/80 border border-gold/15 text-xs text-ivory/70">${p.details}</div>
+          </div>
+
+          <div class="mt-6 space-y-2.5">
+            <button onclick="addToCart(${p.id}); closeQuickView(); openCartDrawer();" class="gold-btn w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold">
+              Add to Bag — ${formatINR(p.price)}
+            </button>
+            <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${waDirect}" target="_blank" rel="noopener" class="w-full py-3 rounded-full border border-[#25D366]/60 text-[#25D366] hover:bg-[#25D366]/10 text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2 transition-colors">
+              Order This Piece on WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuickView() {
+      document.getElementById('quick-view-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // WhatsApp Order Message Builder
+    function buildOrderSummaryText() {
+      const name = document.getElementById('cust-name').value.trim() || 'Guest';
+      const city = document.getElementById('cust-city').value.trim() || '-';
+      const address = document.getElementById('cust-address').value.trim() || '-';
+      const payment = document.getElementById('cust-payment').value;
+      const { subtotal, discount, shipping, total } = getCartTotals();
+
+      const lines = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        return `• ${p.name} x${item.qty} = ${formatINR(p.price * item.qty)}`;
+      }).join('\n');
+
+      return `Hello ${CONFIG.brandName}! I would like to place an order:\n\n*Items:*\n${lines}\n\n*Subtotal:* ${formatINR(subtotal)}\n${discount ? `*Discount (${CONFIG.promoCode}):* -${formatINR(discount)}\n` : ''}*Shipping:* ${shipping === 0 ? 'Complimentary' : formatINR(shipping)}\n*Total Payable:* ${formatINR(total)}\n\n*Delivery Details:*\nName: ${name}\nCity/State: ${city}\nAddress: ${address}\nPayment: ${payment}`;
+    }
+
+    // Drawer Controls
+    function openCartDrawer() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCartDrawer() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function openWishlistDrawer() {
+      renderWishlistDrawer();
+      document.getElementById('wishlist-backdrop').classList.remove('hidden');
+      document.getElementById('wishlist-drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeWishlistDrawer() {
+      document.getElementById('wishlist-backdrop').classList.add('hidden');
+      document.getElementById('wishlist-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Initialization & Events
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('hero-featured-art').innerHTML = getProductArtwork(PRODUCTS[0]);
+
+      renderCategories();
+      renderProducts();
+      updateBadgesAndCart();
+
+      // Sort
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      // Drawers & Modals
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      document.getElementById('open-wishlist-btn').addEventListener('click', openWishlistDrawer);
+      document.getElementById('close-wishlist-btn').addEventListener('click', closeWishlistDrawer);
+      document.getElementById('wishlist-backdrop').addEventListener('click', closeWishlistDrawer);
+
+      document.getElementById('close-quick-view').addEventListener('click', closeQuickView);
+      document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'quick-view-modal') closeQuickView();
+      });
+
+      // Search
+      const searchOverlay = document.getElementById('search-overlay');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+
+      document.getElementById('open-search-btn').addEventListener('click', () => {
+        searchOverlay.classList.remove('hidden');
+        setTimeout(() => searchInput.focus(), 100);
+      });
+      document.getElementById('close-search-btn').addEventListener('click', () => searchOverlay.classList.add('hidden'));
+
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) { searchResults.innerHTML = ''; return; }
+        const matches = PRODUCTS.filter(p =>
+          p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+        );
+        searchResults.innerHTML = matches.length
+          ? matches.map(p => `
+              <div onclick="document.getElementById('search-overlay').classList.add('hidden'); openQuickView(${p.id})" class="flex items-center gap-4 p-3 rounded-2xl bg-charcoal border border-gold/20 hover:border-gold cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-obsidian p-1 shrink-0">${getProductArtwork(p)}</div>
+                <div class="flex-1">
+                  <div class="font-serif text-lg text-ivory">${p.name}</div>
+                  <div class="text-xs text-gold-light">${formatINR(p.price)} • ${p.category}</div>
+                </div>
+              </div>
+            `).join('')
+          : `<p class="text-sm text-ivory/50 text-center py-6">No matching jewellery found.</p>`;
+      });
+
+      // Promo code
+      document.getElementById('apply-promo-btn').addEventListener('click', () => {
+        const code = document.getElementById('promo-input').value.trim().toUpperCase();
+        if (code === CONFIG.promoCode) {
+          state.promoApplied = true;
+          updateBadgesAndCart();
+          showToast('ROYAL10 applied! 10% discount unlocked.');
+        } else {
+          showToast('Invalid promo code. Try ROYAL10');
+        }
+      });
+
+      // WhatsApp Checkout submit
+      document.getElementById('whatsapp-checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = encodeURIComponent(buildOrderSummaryText());
+        window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${text}`, '_blank', 'noopener');
+      });
+
+      // Copy Summary fallback (iFrame safe)
+      document.getElementById('copy-summary-btn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = buildOrderSummaryText();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Order summary copied to clipboard!');
+      });
+
+      // Hero & Floating WhatsApp Quick Chat
+      const openQuickChat = () => {
+        const msg = encodeURIComponent(`Hello ${CONFIG.brandName}! I would like assistance choosing jewellery.`);
+        window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank', 'noopener');
+      };
+      document.getElementById('hero-whatsapp-btn').addEventListener('click', openQuickChat);
+      document.getElementById('floating-whatsapp-btn').addEventListener('click', openQuickChat);
+
+      // Accordions
+      document.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.accordion-item').classList.toggle('open');
+        });
+      });
+
+      // Scroll-to-top visibility
+      const scrollBtn = document.getElementById('scroll-top-btn');
+      window.addEventListener('scroll', () => {
+        scrollBtn.classList.toggle('hidden', window.scrollY < 450);
+      });
+      scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
